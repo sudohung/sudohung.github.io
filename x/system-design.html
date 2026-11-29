@@ -93,6 +93,7 @@
     <a href="#remote-seq">08. 跨节点时序</a>
     <a href="#remote-lifecycle">08.5 会话生命周期优化 <span class="pill">NEW</span></a>
     <a href="#routing">09. 路由决策</a>
+    <a href="target-switching.html">09.5 Target 切换与补发 <span class="pill">NEW</span></a>
     <a href="#superagent">10. SuperAgent</a>
     <a href="#transport">11. 批量与可靠投递</a>
     <a href="#secure-frame">11.5 业务帧加密 <span class="pill">NEW</span></a>
@@ -447,6 +448,12 @@ flowchart TB
       <p><strong>路由解释</strong>会返回 candidates、reason、confidence、decisionSource，直接进入 Web 的 route 卡片。</p>
     </section>
 
+    <section id="target-switching-link">
+      <h2><span class="num">09.5</span>Target 切换与上下文补发 <span class="pill">NEW</span></h2>
+      <p class="lead">有进行中内容时 target 锁定；自动模式补发沿用 active target；内容完成后切换新 target 时补最近历史。</p>
+      <p><a href="target-switching.html">打开 Target 切换与上下文补发图谱 →</a></p>
+    </section>
+
     <section id="superagent">
       <h2><span class="num">10</span>SuperAgent 与 peer.describe</h2>
       <p class="lead">xagent.md 描述整个 X 节点；握手后先交换 summary，未 ready 不接受业务会话。</p>
@@ -713,7 +720,8 @@ erDiagram
   <a href="peer-reliability.html">Peer 可靠性</a> ·
   <a href="superagent-peer-routing.html">SuperAgent 路由</a> ·
   <a href="transport-performance.html">传输性能</a> ·
-  <a href="remote-session-architecture.html">远端会话生命周期优化</a>
+  <a href="remote-session-architecture.html">远端会话生命周期优化</a> ·
+  <a href="target-switching.html">Target 切换与上下文补发</a>
 </footer>
 
 <script type="module">
