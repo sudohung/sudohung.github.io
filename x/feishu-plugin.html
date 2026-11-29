@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X · 飞书机器人通道插件设计</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f6fb;--panel:#fff;--ink:#1a1d27;--muted:#5b6172;--line:#e2e5ef;--brand:#4c5bd4;--brand2:#7a5cf0;--accent:#00a37a;--warn:#c2410c;--danger:#b42318;--code-bg:#11141d;--code-ink:#d9e0f0;--radius:14px}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#1d254d 0%,#332d74 48%,#4c5bd4 100%);color:#fff;padding:60px 24px 52px}.hero .inner{max-width:1180px;margin:0 auto}.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.72}.hero h1{margin:10px 0 12px;font-size:clamp(28px,4vw,43px);font-weight:700;letter-spacing:-.5px}.hero p{margin:0;max-width:920px;color:#d9def7;font-size:16px}.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}.tag{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);padding:5px 12px;border-radius:999px;font-size:13px;color:#eceeff}
+  .layout{max-width:1180px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px}nav.toc{position:sticky;top:20px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;max-height:calc(100vh - 40px);overflow:auto}nav.toc h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:13.5px}nav.toc a:hover{background:#eef0fb;color:var(--brand);text-decoration:none}main{min-width:0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;margin-bottom:22px;scroll-margin-top:20px}section h2{margin:0 0 6px;font-size:22px;letter-spacing:-.2px}section h2 .num{color:var(--brand);font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums}section .lead{color:var(--muted);margin:0 0 16px;font-size:14.5px}h3{font-size:16px;margin:24px 0 10px}p{margin:10px 0}ul,ol{margin:10px 0;padding-left:22px}li{margin:6px 0}
+  code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#eef0f8;padding:2px 6px;border-radius:5px;color:#3a3f68}pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13px;line-height:1.65}pre code{background:none;padding:0;color:inherit}
+  .diagram{background:#0f1220;border-radius:12px;padding:18px;overflow:auto;margin:16px 0}.diagram .mermaid{display:flex;justify-content:center;min-width:720px}.callout{border-left:4px solid var(--brand);background:#f2f4ff;border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:14px}.callout.warn{border-left-color:var(--warn);background:#fff6ef}.callout.danger{border-left-color:var(--danger);background:#fff1f0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f2fa;color:#3a3f68;font-weight:600;font-size:13px}tr:last-child td{border-bottom:none}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfbfe}.card h4{margin:0 0 6px;font-size:14px;color:var(--brand)}.card p{margin:0;font-size:13.5px;color:var(--muted)}
+  .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#e8f6f0;color:var(--accent);font-weight:500;margin-left:8px;vertical-align:middle}footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);font-size:13px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr;padding-top:20px}nav.toc{position:static;order:2;max-height:none}section{padding:22px 18px}.diagram .mermaid{min-width:560px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+  <div class="eyebrow">Plugin Architecture · 2026-11-29</div>
+  <h1>X · 飞书机器人通道插件</h1>
+  <p>以最小 PluginHost 接入飞书长连接，打通入站消息、X 会话、Agent 执行、交互回填与出站可靠投递；第一版只做飞书，不先做通用插件生态。</p>
+  <div class="tags"><span class="tag">PluginHost</span><span class="tag">Feishu Long Connection</span><span class="tag">Session Binding</span><span class="tag">Outbox</span><span class="tag">Idempotency</span><span class="tag">Interaction</span></div>
+</div></header>
+<div class="layout">
+<nav class="toc"><h2>图谱目录</h2>
+  <a href="#arch">01. 总体架构</a>
+  <a href="#contract">02. 插件契约</a>
+  <a href="#lifecycle">03. 插件生命周期</a>
+  <a href="#inbound">04. 入站消息</a>
+  <a href="#new">05. /new 会话绑定</a>
+  <a href="#interaction">06. 交互桥接</a>
+  <a href="#outbound">07. 出站与 outbox</a>
+  <a href="#recovery">08. 漏事件恢复</a>
+  <a href="#deploy">09. 部署与约束</a>
+  <a href="#roadmap">10. 落地顺序</a>
+</nav>
+<main>
+
+<section id="arch"><h2><span class="num">01</span>总体架构</h2>
+  <p class="lead">X 核心不感知飞书协议；PluginHost 提供生命周期和事件分发；FeishuPlugin 负责飞书协议与会话映射。</p>
+  <div class="diagram"><div class="mermaid">
+flowchart TB
+    subgraph X["X 节点进程"]
+      WEB["AccessServer<br/>Web / HTTP / Admin"]
+      HOST["PluginHost<br/>生命周期 / 路由 / 事件"]
+      CORE["SessionManager<br/>Session / Turn / Queue / Interaction"]
+      STORE[("SQLite<br/>sessions / messages / plugin_outbox")]
+      AGENT["AgentPool / PeerManager"]
+      FS["FeishuPlugin<br/>events / REST / renderer / outbox"]
+    end
+    FEISHU["飞书开放平台"]
+    USER["飞书用户"]
+    WEB --> CORE
+    CORE --> AGENT
+    CORE --> STORE
+    HOST --> FS
+    CORE -->|"SessionEvent"| HOST
+    FS -->|"SessionCommandPort"| CORE
+    FS -->|"REST"| FEISHU
+    FEISHU -->|"长连接 / Webhook"| FS
+    USER --> FEISHU
+  </div></div>
+  <div class="cards">
+    <div class="card"><h4>Core</h4><p>SessionManager、Store、AccessServer、AgentPool、PeerManager。</p></div>
+    <div class="card"><h4>PluginHost</h4><p>插件生命周期、配置、事件过滤、插件路由、指标汇聚。</p></div>
+    <div class="card"><h4>FeishuPlugin</h4><p>消息解析、会话绑定、交互映射、卡片渲染、出站 outbox。</p></div>
+  </div>
+</section>
+
+<section id="contract"><h2><span class="num">02</span>插件契约</h2>
+  <p class="lead">插件只拿到收窄的 SessionCommandPort，不直接持有 SessionManager。</p>
+  <div class="diagram"><div class="mermaid">
+flowchart LR
+    PLUGIN["FeishuPlugin"] --> PORT["SessionCommandPort"]
+    PORT --> ENSURE["ensureSession"]
+    PORT --> RESET["resetChannelSession"]
+    PORT --> SEND["send(channel, externalRef)"]
+    PORT --> ABORT["abort / cancel"]
+    PORT --> INTER["getPendingInteractions(sessionId, channel)"]
+    PORT --> SUB["subscribeSession"]
+    PORT --> ANSWER["answerQuestion / respondInteraction / approve"]
+  </div></div>
+  <div class="callout warn">
+    <strong>与旧方案差异：</strong>增加 <code>resetChannelSession</code> 解决 <code>/new</code>；<code>send</code> 支持 channel/externalRef；interaction 查询强制 channel 过滤。
+  </div>
+</section>
+
+<section id="lifecycle"><h2><span class="num">03</span>插件生命周期</h2>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant M as main.cmdServe
+    participant H as PluginHost
+    participant F as FeishuPlugin
+    participant A as AccessServer
+    M->>H: load plugins.json / init()
+    H->>F: init(config, ctx)
+    alt init 失败
+      H-->>M: 标记 error，跳过插件，节点继续
+    end
+    M->>A: start()
+    M->>H: start()
+    H->>F: start()
+    F->>F: 建立飞书长连接 / 启动 outbox worker
+    H-->>M: health()
+    Note over M,F: shutdown: host.stop -> access.stop -> node.stop
+  </div></div>
+</section>
+
+<section id="inbound"><h2><span class="num">04</span>入站消息</h2>
+  <p class="lead">3 秒 ACK 只覆盖校验、去重和落库；真实执行在异步 worker。</p>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant U as Feishu User
+    participant S as Feishu SDK
+    participant F as FeishuPlugin
+    participant D as plugin_inbound
+    participant W as Worker
+    participant X as X SessionManager
+    participant A as Agent
+    U->>S: 单聊 / 群 @ 消息
+    S->>F: im.message.receive_v1
+    F->>F: schema + message_id 去重
+    F->>D: insert pending
+    F-->>S: 3s 内 ACK
+    W->>D: poll pending
+    W->>X: ensureSession(channel=feishu)
+    W->>X: waiting? answer interaction
+    W->>X: session.send(text)
+    X->>A: route / execute
+    A-->>X: chunks / done
+    X-->>W: SessionEvent
+  </div></div>
+  <div class="callout">重复事件按 <code>message_id</code> 去重；机器人自发消息、非文本消息和未过 allowlist 的消息直接丢弃并计数。</div>
+</section>
+
+<section id="new"><h2><span class="num">05</span>/new 会话绑定</h2>
+  <p class="lead">不能用同一个 externalRef 直接 ensureSession，否则关闭后仍会返回旧会话。</p>
+  <div class="diagram"><div class="mermaid">
+stateDiagram-v2
+    [*] --> Bound
+    Bound --> Closing: /new
+    Closing --> Bound: close 旧 session
+    Closing --> Rebind: generation + 1
+    Rebind --> Bound: 创建新 X session
+    Bound --> Cancelled: /cancel
+    Cancelled --> Bound: 用户重新发消息
+    note right of Rebind
+      externalRef:
+      chat:<chat_id>#g:<generation>
+    end note
+  </div></div>
+  <pre><code>channel_session_bindings(
+  plugin_id, channel, logical_ref,
+  generation, session_id, status
+)</code></pre>
+</section>
+
+<section id="interaction"><h2><span class="num">06</span>交互桥接</h2>
+  <p class="lead">飞书回复必须只落到 channel=feishu 的 interaction。</p>
+  <div class="diagram"><div class="mermaid">
+flowchart TB
+    MSG["飞书文本消息"] --> P{"session waiting?"}
+    P -->|"否"| SEND["session.send"]
+    P -->|"是"| Q["getPendingInteractions(sessionId, feishu)"]
+    Q --> C{"pending 数量"}
+    C -->|"0"| SEND
+    C -->|"1"| T{"interaction 类型"}
+    C -->|">1"| LIST["回复编号列表"]
+    T -->|"permission"| PERM["允许 / 拒绝"]
+    T -->|"question 文本"| TEXT["answerQuestion(text)"]
+    T -->|"question 选项"| OPT["1/2/3 -> option"]
+    T -->|"多字段表单"| FORM["M1 提示去 Web；M2 卡片"]
+  </div></div>
+</section>
+
+<section id="outbound"><h2><span class="num">07</span>出站与 outbox</h2>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant X as SessionManager
+    participant F as FeishuPlugin
+    participant O as plugin_outbox
+    participant W as Outbox Worker
+    participant API as Feishu API
+    X-->>F: SessionEvent(done/error/interaction)
+    F->>F: render + stable idempotency key
+    F->>O: insert pending
+    O-->>W: poll
+    W->>API: send message
+    alt 200
+      API-->>W: message_id
+      W->>O: sent
+    else 429 / network
+      W->>O: attempts + backoff
+      Note over W: maxAttempts=5
+    end
+  </div></div>
+  <h3>幂等键</h3>
+  <pre><code>sha1(pluginId + eventId/interactionId/messageId + kind + receiveId)</code></pre>
+  <div class="callout warn">不要只用 seq。legacy 事件、interaction 事件和迟到终态都可能没有稳定 seq。</div>
+</section>
+
+<section id="recovery"><h2><span class="num">08</span>漏事件恢复</h2>
+  <p class="lead">outbox 只恢复“已经入队”的事件；启动对账恢复“插件完全没收到”的事件。</p>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant H as PluginHost
+    participant F as FeishuPlugin
+    participant X as SessionManager
+    participant S as Store
+    participant O as plugin_outbox
+    H->>F: start
+    F->>X: listSessions('feishu')
+    F->>S: list recent messages / turns
+    F->>F: detect terminal without outbox
+    F->>O: rebuild pending
+    F->>O: worker resumes
+  </div></div>
+  <div class="callout">M1 先做启动对账；M2 再引入持久化 session_events/afterSeq 做完整重放。</div>
+</section>
+
+<section id="deploy"><h2><span class="num">09</span>部署与约束</h2>
+  <div class="diagram"><div class="mermaid">
+flowchart LR
+    USER["飞书用户"] --> CLOUD["飞书开放平台"]
+    CLOUD -->|"WSS 长连接"| PLUGIN["FeishuPlugin"]
+    PLUGIN --> HOST["X PluginHost"]
+    HOST --> CORE["X SessionManager"]
+    CORE --> AGENT["本地 Agent / Peer"]
+    CORE --> DB[("SQLite")]
+    PLUGIN -->|"REST 发送"| CLOUD
+  </div></div>
+  <ul>
+    <li>同一 app_id 只能在一个 X 节点启用；x-b 建议 enabled=false。</li>
+    <li>长连接方式无需公网回调和端口暴露。</li>
+    <li>webhook 模式需要公网 IPv4 + rawBody 验签/解密。</li>
+    <li>plugins.json 0600；secret 永远不写日志、不回显。</li>
+    <li>群聊默认 chat 共享会话；隐私场景切 chat+sender。</li>
+  </ul>
+</section>
+
+<section id="roadmap"><h2><span class="num">10</span>落地顺序</h2>
+  <div class="cards">
+    <div class="card"><h4>M1 闭环</h4><p>长连接、去重、/new binding、send 透传、done/error outbox、文本交互、启动对账。</p></div>
+    <div class="card"><h4>M2 体验</h4><p>卡片、多字段表单、webhook、流式更新、bind-session。</p></div>
+    <div class="card"><h4>M3 生态</h4><p>MCP feishu tools、第二通道、文件消息。</p></div>
+  </div>
+  <div class="callout">
+    <strong>一句话：</strong>先把“会话绑定、消息幂等、事件对账、channel 隔离”做扎实，再扩展卡片和 MCP。
+  </div>
+</section>
+</main></div>
+<footer>X Feishu Plugin · 2026-11-29 · <a href="index.html">返回 X 设计索引</a> · <a href="system-design.html">完整系统设计</a></footer>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({startOnLoad:true,theme:'base',fontFamily:'Roboto,"PingFang SC",sans-serif',themeVariables:{background:'#0f1220',primaryColor:'#242a45',primaryTextColor:'#e8ecff',primaryBorderColor:'#4c5bd4',lineColor:'#7d86c9',secondaryColor:'#2a2140',tertiaryColor:'#15201f',fontSize:'14px',clusterBkg:'#141830',clusterBorder:'#39406b',edgeLabelBackground:'#0f1220',actorBkg:'#242a45',actorBorder:'#4c5bd4',actorTextColor:'#e8ecff',signalColor:'#9aa3d8',signalTextColor:'#d9dff5',noteBkgColor:'#2a2140',noteTextColor:'#e3e6ff',noteBorderColor:'#5c4fa0',labelBoxBkgColor:'#1a1f38',labelBoxBorderColor:'#4c5bd4',labelTextColor:'#e8ecff'}});
+</script>
+</body></html>
