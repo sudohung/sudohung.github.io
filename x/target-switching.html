@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X · Target 切换与上下文补发</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f6fb;--panel:#fff;--ink:#1a1d27;--muted:#5b6172;--line:#e2e5ef;--brand:#4c5bd4;--brand2:#7a5cf0;--accent:#00a37a;--warn:#c2410c;--danger:#b42318;--code-bg:#11141d;--code-ink:#d9e0f0;--radius:14px}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#1d254d 0%,#332d74 48%,#4c5bd4 100%);color:#fff;padding:60px 24px 52px}.hero .inner{max-width:1180px;margin:0 auto}.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.72}.hero h1{margin:10px 0 12px;font-size:clamp(28px,4vw,43px);font-weight:700;letter-spacing:-.5px}.hero p{margin:0;max-width:900px;color:#d9def7;font-size:16px}.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}.tag{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);padding:5px 12px;border-radius:999px;font-size:13px;color:#eceeff}
+  .layout{max-width:1180px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px}nav.toc{position:sticky;top:20px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;max-height:calc(100vh - 40px);overflow:auto}nav.toc h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:13.5px}nav.toc a:hover{background:#eef0fb;color:var(--brand);text-decoration:none}main{min-width:0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;margin-bottom:22px;scroll-margin-top:20px}section h2{margin:0 0 6px;font-size:22px;letter-spacing:-.2px}section h2 .num{color:var(--brand);font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums}section .lead{color:var(--muted);margin:0 0 16px;font-size:14.5px}h3{font-size:16px;margin:24px 0 10px}p{margin:10px 0}ul,ol{margin:10px 0;padding-left:22px}li{margin:6px 0}
+  code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#eef0f8;padding:2px 6px;border-radius:5px;color:#3a3f68}pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13px;line-height:1.65}pre code{background:none;padding:0;color:inherit}
+  .diagram{background:#0f1220;border-radius:12px;padding:18px;overflow:auto;margin:16px 0}.diagram .mermaid{display:flex;justify-content:center;min-width:700px}.callout{border-left:4px solid var(--brand);background:#f2f4ff;border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:14px}.callout.warn{border-left-color:var(--warn);background:#fff6ef}.callout.danger{border-left-color:var(--danger);background:#fff1f0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f2fa;color:#3a3f68;font-weight:600;font-size:13px}tr:last-child td{border-bottom:none}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfbfe}.card h4{margin:0 0 6px;font-size:14px;color:var(--brand)}.card p{margin:0;font-size:13.5px;color:var(--muted)}
+  .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#e8f6f0;color:var(--accent);font-weight:500;margin-left:8px;vertical-align:middle}footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);font-size:13px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr;padding-top:20px}nav.toc{position:static;order:2;max-height:none}section{padding:22px 18px}.diagram .mermaid{min-width:560px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+  <div class="eyebrow">X Session Routing · 2026-11-29</div>
+  <h1>Target 切换与上下文补发</h1>
+  <p>当前规则：有进行中内容时锁定 target，自动路由补发不重新寻址；内容完成后允许切换，新 target 首次建会话时补历史上下文。</p>
+  <div class="tags"><span class="tag">Target Lock</span><span class="tag">Active Target Follow</span><span class="tag">History Replay</span><span class="tag">Local / Peer</span><span class="tag">Queue</span></div>
+</div></header>
+
+<div class="layout">
+<nav class="toc"><h2>目录</h2>
+  <a href="#rules">01. 核心规则</a>
+  <a href="#matrix">02. 场景矩阵</a>
+  <a href="#active">03. 进行中继续追问</a>
+  <a href="#reject">04. 进行中切换被拒</a>
+  <a href="#local">05. 完成后切本地</a>
+  <a href="#peer">06. 完成后切远端</a>
+  <a href="#abort">07. 中断后切换</a>
+  <a href="#state">08. Target 状态机</a>
+  <a href="#notes">09. 实现细节</a>
+</nav>
+<main>
+
+<section id="rules"><h2><span class="num">01</span>核心规则</h2>
+  <p class="lead">target 有两个维度：当前是否有进行中内容，以及是否显式切换 target。</p>
+  <div class="cards">
+    <div class="card"><h4>进行中</h4><p>target 锁定；显式切到其他 target 返回 <code>TARGET_LOCKED</code>。</p></div>
+    <div class="card"><h4>自动模式</h4><p>进行中补发消息直接沿用 active target，不调用 Router/LLM。</p></div>
+    <div class="card"><h4>完成后切换</h4><p>允许切换；首次进入的新 target 会创建新执行会话。</p></div>
+    <div class="card"><h4>历史补发</h4><p>新 local opencode session 补最近 100 条历史；新 remote open 同样补历史。</p></div>
+  </div>
+  <div class="callout warn"><strong>关键区别：</strong>append 追加到当前 turn；queue 进入当前会话队列；两者在有 active target 时都不能改变 target。</div>
+</section>
+
+<section id="matrix"><h2><span class="num">02</span>场景矩阵</h2>
+  <table>
+    <tr><th>当前状态</th><th>用户操作</th><th>结果</th><th>历史是否补发</th></tr>
+    <tr><td>无进行中，auto</td><td>发送消息</td><td>Router 选择 target</td><td>新 target 会补</td></tr>
+    <tr><td>无进行中，已选 oc1</td><td>继续发 oc1</td><td>复用 oc1 session</td><td>不重复补</td></tr>
+    <tr><td>无进行中，已选 oc1</td><td>切到 oc2 发送</td><td>新建 oc2 opencode session</td><td>补最近 100 条</td></tr>
+    <tr><td>无进行中，已选 local</td><td>切到 peer x-b</td><td>新建/复用远端会话</td><td>open 时带历史</td></tr>
+    <tr><td>oc1 正在执行</td><td>不选 target 继续发</td><td>强制继续 oc1，不走 LLM</td><td>不补</td></tr>
+    <tr><td>oc1 正在执行</td><td>显式切 oc2</td><td><code>TARGET_LOCKED</code></td><td>不发送</td></tr>
+    <tr><td>oc1 正在执行</td><td>append</td><td>追加到 oc1 当前 turn</td><td>不补</td></tr>
+    <tr><td>oc1 正在执行</td><td>先 abort 再切 oc2</td><td>oc2 新建 session</td><td>补历史</td></tr>
+  </table>
+</section>
+
+<section id="active"><h2><span class="num">03</span>进行中继续追问</h2>
+  <p class="lead">当前 turn 的 target 优先级高于自动路由，Router 不参与。</p>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant U as Web User
+    participant S as SessionManager
+    participant Q as Session Queue
+    participant T as Active Target
+    participant A as Agent
+    U->>S: message B (target 未显式指定)
+    S->>S: currentActiveTarget(session)
+    S->>S: activeTarget = local:oc1
+    S->>S: 生成 decision(continue active target)
+    S->>Q: enqueue(B, target=oc1)
+    Q-->>S: 当前 A 未结束，B 排队
+    A-->>S: A done / error / cancelled
+    S->>Q: startNext(B)
+    Q->>T: 发送到 oc1
+    T-->>S: B 的流式结果
+  </div></div>
+  <div class="callout">如果 A 正在执行，B 仍会排队，不会并发打断 A；但 B 的 target 已固定为 oc1。</div>
+</section>
+
+<section id="reject"><h2><span class="num">04</span>进行中切换被拒</h2>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant U as Web User
+    participant S as SessionManager
+    participant A as Active oc1
+    U->>S: message B target=local:oc2
+    S->>S: activeTarget = local:oc1
+    S-->>U: TARGET_LOCKED
+    Note over S: B 不写入 downstream，不创建 oc2 session
+    A-->>S: A 继续执行
+  </div></div>
+  <div class="callout danger">此时不会中断 A，也不会把 B 发到 oc2；用户需要等 A 结束，或者先 abort。</div>
+</section>
+
+<section id="local"><h2><span class="num">05</span>完成后切本地 target</h2>
+  <p class="lead">新本地 target 会创建新的 opencode session，并带历史最多 100 条。</p>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant U as Web User
+    participant S as SessionManager
+    participant R as Router
+    participant P as AgentPool
+    participant O as opencode oc2
+    U->>S: message B target=local:oc2
+    S->>S: 无 active turn
+    S->>R: route with explicit target
+    R-->>S: decision local:oc2
+    S->>P: acquire(oc2)
+    P-->>S: lease
+    S->>S: derive cacheP=oc1 != oc2
+    S->>S: build history (max 100)
+    S->>O: createSession(directory/model/agent)
+    S->>O: prompt(历史对话 + 当前消息)
+    O-->>S: stream
+    S-->>U: assistant reply
+  </div></div>
+  <h3>发给 oc2 的格式</h3>
+  <pre><code>【历史对话】
+user: ...
+assistant: ...
+...
+
+【当前消息】
+B</code></pre>
+</section>
+
+<section id="peer"><h2><span class="num">06</span>完成后切远端 target</h2>
+  <p class="lead">远端首次 open 时携带历史；如果远端绑定已存在，则复用远端 session。</p>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant U as Web User
+    participant S as SessionManager
+    participant R as Router
+    participant P as PeerLink
+    participant X as Remote X
+    participant O as Remote opencode
+    U->>S: message B target=peer:x-b
+    S->>R: route explicit peer target
+    R-->>S: decision peer:x-b
+    alt 首次 open
+      S->>P: session.open(context)
+      P->>X: open
+      X->>O: create remote session
+      X-->>P: accept
+    else 已有 remote binding
+      S->>S: 复用 remoteSessionId
+    end
+    S->>P: prompt(B)
+    P->>X: prompt
+    X->>O: prompt
+    O-->>X: chunks
+    X-->>S: chunk/done
+    S-->>U: assistant reply
+  </div></div>
+</section>
+
+<section id="abort"><h2><span class="num">07</span>中断后切换</h2>
+  <div class="diagram"><div class="mermaid">
+sequenceDiagram
+    participant U as Web User
+    participant S as SessionManager
+    participant A as oc1
+    participant B as oc2
+    U->>S: abort current turn
+    S->>A: abort
+    S->>S: release localSessions / terminal
+    U->>S: message B target=local:oc2
+    S->>S: target allowed
+    S->>B: create new opencode session
+    S->>B: prompt(history + B)
+    B-->>S: stream
+  </div></div>
+  <div class="callout">abort 只结束当前 turn；如果队列里已有消息，仍按队列规则继续。target 切换是否生效取决于队列中下一条消息的 target。</div>
+</section>
+
+<section id="state"><h2><span class="num">08</span>Target 状态机</h2>
+  <div class="diagram"><div class="mermaid">
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Active: turn started (local/peer)
+    Active --> Active: follow-up auto / same target
+    Active --> Locked: user selects other target
+    Locked --> Active: wait current content done
+    Active --> Idle: done / error / cancelled
+    Idle --> Switching: user selects new target
+    Switching --> Active: new target session created
+    Switching --> Idle: target unavailable
+    note right of Locked
+      TARGET_LOCKED
+      no downstream prompt
+    end note
+  </div></div>
+</section>
+
+<section id="notes"><h2><span class="num">09</span>实现细节</h2>
+  <ul>
+    <li>前端在 <code>running / queued / waiting</code> 时禁用 target 下拉框。</li>
+    <li>后端用 <code>currentActiveTarget()</code> 判断是否有 active target，不依赖前端。</li>
+    <li>active target 的 follow-up 不调用 Router，直接构造 <code>continue active target</code>。</li>
+    <li>local target 切换时优先使用新 decision 的 <code>agentId</code>，不会复用旧 profile 的 session。</li>
+    <li>local 新 session 补最近 100 条历史；remote open 也限制最近 100 条后按上下文预算裁剪。</li>
+    <li>append 不创建新 turn；queue 在当前 turn 结束后执行。</li>
+    <li>target 不可用时显式调用失败，不静默切换到其他 Agent。</li>
+  </ul>
+  <div class="callout warn"><strong>边界：</strong>target 切换不是“迁移正在执行的 opencode session”。A 永远在原 target 完成；切换只影响后续需要新执行的消息。</div>
+</section>
+</main></div>
+<footer>X Target Switch · 2026-11-29 · <a href="index.html">返回 X 设计索引</a> · <a href="architecture-v3.html">可靠性与扩展性架构 v3</a></footer>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({startOnLoad:true,theme:'base',fontFamily:'Roboto,"PingFang SC",sans-serif',themeVariables:{background:'#0f1220',primaryColor:'#242a45',primaryTextColor:'#e8ecff',primaryBorderColor:'#4c5bd4',lineColor:'#7d86c9',secondaryColor:'#2a2140',tertiaryColor:'#15201f',fontSize:'14px',clusterBkg:'#141830',clusterBorder:'#39406b',edgeLabelBackground:'#0f1220',actorBkg:'#242a45',actorBorder:'#4c5bd4',actorTextColor:'#e8ecff',signalColor:'#9aa3d8',signalTextColor:'#d9dff5',noteBkgColor:'#2a2140',noteTextColor:'#e3e6ff',noteBorderColor:'#5c4fa0',labelBoxBkgColor:'#1a1f38',labelBoxBorderColor:'#4c5bd4',labelTextColor:'#e8ecff'}});
+</script>
+</body></html>
