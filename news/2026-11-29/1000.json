@@ -1,0 +1,248 @@
+{
+  "date": "2026-11-29",
+  "time": "1000",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "24.98 万元起，2027 款坦克 400 上市，硬派越野车也开始卷 AI 了丨广州车展",
+      "link": "https://www.ifanr.com/1696077?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "「黑五」值得买：不容错过的数码硬件优惠",
+      "link": "https://sspai.com/post/119651",
+      "source": "少数派"
+    },
+    {
+      "title": "微信鸿蒙版 App 获 8.0.24.37 尝鲜升级，多人通话接入 Call Service Kit（通话服务）",
+      "link": "https://www.ithome.com/1/034/063.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "200亿美元…史上最贵AI自媒体",
+      "link": "https://www.qbitai.com/2026/11/513577.html",
+      "source": "量子位"
+    },
+    {
+      "title": "PocketBase has moved off GitHub",
+      "link": "https://github.com/pocketbase/pocketbase/issues/7872",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Almost every great Black Friday deal is still available",
+      "link": "https://www.theverge.com/gadgets/1045110/best-black-friday-still-happening-2026-deals-tech-gadgets-gift-ideas",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "24.98 万元起，2027 款坦克 400 上市，硬派越野车也开始卷 AI 了丨广州车展",
+          "link": "https://www.ifanr.com/1696077?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "在混动和纯电渐成主流的今天，长城为什么还在做 HEV？丨广州车展",
+          "link": "https://www.ifanr.com/1696066?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "对话蔚来李斌：传统汽车工业是打鼓，智能电动汽车工业是交响乐丨广州车展",
+          "link": "https://www.ifanr.com/1696049?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "德系最大 SUV 来了！奥迪 Q9 国内首秀，车长超 5 米 3，还有一台大 V6丨广州车展",
+          "link": "https://www.ifanr.com/1696001?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "24.99 万元起！宝马新世代 i3 正式上市，纯电续航高达 1028km丨广州车展",
+          "link": "https://www.ifanr.com/1695987?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "9.69 万元，奇瑞 QQ3 变身一辆可以开咖啡馆的「QQ 啡车」丨广州车展",
+          "link": "https://www.ifanr.com/1695964?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "「黑五」值得买：不容错过的数码硬件优惠",
+          "link": "https://sspai.com/post/119651"
+        },
+        {
+          "title": "本月玩什么｜GTA VI、塞尔达传说 时之笛、魔兽世界：无限",
+          "link": "https://sspai.com/post/119686"
+        },
+        {
+          "title": "本周看什么 | 最近值得一看的 8 部作品",
+          "link": "https://sspai.com/post/119658"
+        },
+        {
+          "title": "「黑五」值得买：不容错过的 App 和服务优惠",
+          "link": "https://sspai.com/post/119601"
+        },
+        {
+          "title": "派早报：1Password 确认内部系统遭入侵等",
+          "link": "https://sspai.com/post/119632"
+        },
+        {
+          "title": "App+1｜Agora：开源、易用、好用，给 Android 用户的 LLM 聊天工具",
+          "link": "https://sspai.com/post/116773"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "微信鸿蒙版 App 获 8.0.24.37 尝鲜升级，多人通话接入 Call Service Kit（通话服务）",
+          "link": "https://www.ithome.com/1/034/063.htm"
+        },
+        {
+          "title": "分析师估算《GTA 6》发售一周多销量达 5300 万份，逼近游戏史销量前十",
+          "link": "https://www.ithome.com/1/034/062.htm"
+        },
+        {
+          "title": "R 星：《GTA 6》荣誉系统确实借鉴了《荒野大镖客：救赎 2》",
+          "link": "https://www.ithome.com/1/034/061.htm"
+        },
+        {
+          "title": "金山办公陈旺：WPS 鸿蒙移动端安装量达 8219 万，PC 及平板端安装量达 600 万",
+          "link": "https://www.ithome.com/1/034/059.htm"
+        },
+        {
+          "title": "Kiwi Ears 带来入耳式耳机 Marcato：单 10mm 动圈，PET 振膜",
+          "link": "https://www.ithome.com/1/034/058.htm"
+        },
+        {
+          "title": "联想带来 ThinkBook 14 / 16 G10 IWC 笔电，采用第 3 代英特尔酷睿处理器",
+          "link": "https://www.ithome.com/1/034/057.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "200亿美元…史上最贵AI自媒体",
+          "link": "https://www.qbitai.com/2026/11/513577.html"
+        },
+        {
+          "title": "谷歌Tibo亲授Gemini 4 Neon内部打开方式！第一步：删光旧规则",
+          "link": "https://www.qbitai.com/2026/11/513555.html"
+        },
+        {
+          "title": "刚刚，8192张昇腾训出285B大模型！权重开源，32页训练手册全公开",
+          "link": "https://www.qbitai.com/2026/11/513535.html"
+        },
+        {
+          "title": "xAI联创张国栋戴自航创业，90天搓出互联网时光机",
+          "link": "https://www.qbitai.com/2026/11/513507.html"
+        },
+        {
+          "title": "最新：黎曼猜想证明通过独立验证！",
+          "link": "https://www.qbitai.com/2026/11/513484.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "PocketBase has moved off GitHub",
+          "link": "https://github.com/pocketbase/pocketbase/issues/7872"
+        },
+        {
+          "title": "Audible removes download option for purchased audiobooks",
+          "link": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks"
+        },
+        {
+          "title": "Show HN: I made a tiny live replica of SFO",
+          "link": "https://tinysfo.com/"
+        },
+        {
+          "title": "The importance of understanding what the fuck is going on",
+          "link": "https://blog.jsbarretto.com/post/understanding"
+        },
+        {
+          "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+          "link": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+        },
+        {
+          "title": "Computer Disease (2020)",
+          "link": "https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/"
+        },
+        {
+          "title": "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19",
+          "link": "https://github.com/Zabaca/peat"
+        },
+        {
+          "title": "Silently degrading the model's capabilities is sabotage",
+          "link": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Almost every great Black Friday deal is still available",
+          "link": "https://www.theverge.com/gadgets/1045110/best-black-friday-still-happening-2026-deals-tech-gadgets-gift-ideas"
+        },
+        {
+          "title": "Govee’s smart outdoor lights are 30 percent off just in time for the holidays",
+          "link": "https://www.theverge.com/gadgets/1044073/govee-permanent-outdoor-lights-2-black-friday-2026-deal-sale"
+        },
+        {
+          "title": "A tech girlie’s Black Friday guide to fabulous nails",
+          "link": "https://www.theverge.com/gadgets/1045324/tech-girlies-press-on-nail-sets-accessories-black-friday"
+        },
+        {
+          "title": "People are pissed about Shrek 5’s new look",
+          "link": "https://www.theverge.com/entertainment/1045450/people-are-pissed-about-shrek-5s-new-look"
+        },
+        {
+          "title": "Birdbuddy’s latest smart feeders are still at their low Black Friday prices",
+          "link": "https://www.theverge.com/gadgets/1042303/birdbuddy-nook-home-smart-bird-feeders-black-friday-2026-deal-sale"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Iran reportedly used Starlink in military operations against U.S.",
+          "link": "https://techcrunch.com/2026/11/28/iran-reportedly-used-starlink-in-military-operations-against-u-s/"
+        },
+        {
+          "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+          "link": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+        },
+        {
+          "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+          "link": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/"
+        },
+        {
+          "title": "This new sports app is designed specifically for women’s sports",
+          "link": "https://techcrunch.com/2026/11/28/this-new-sports-app-is-designed-specifically-for-womens-sports/"
+        },
+        {
+          "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
+          "link": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/"
+        }
+      ]
+    }
+  ]
+}
