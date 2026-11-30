@@ -1,0 +1,248 @@
+{
+  "date": "2026-11-30",
+  "time": "1400",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "早报｜iOS 27.3测试版收紧Siri AI额度/曝SpaceX与特斯拉接近达成合并协议/张朝阳：庆幸搜狐没做大模型",
+      "link": "https://www.ifanr.com/1696099?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "思维导图：要自己「画」，不要「读」别人的",
+      "link": "https://sspai.com/post/119533",
+      "source": "少数派"
+    },
+    {
+      "title": "消息称小米要自己建 5C 充电桩，工厂实物图同步曝光",
+      "link": "https://www.ithome.com/1/034/403.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "刚刚，黎曼猜想「升级版」也被AI攻破！00后华人女生创业公司成果",
+      "link": "https://www.qbitai.com/2026/11/513824.html",
+      "source": "量子位"
+    },
+    {
+      "title": "Sudoku's Hidden Rule",
+      "link": "https://cyrusjavan.com/posts/solving-with-uniqueness/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "The best Cyber Monday deals you can already shop",
+      "link": "https://www.theverge.com/gadgets/1045423/best-early-cyber-monday-2026-deals-tech-gadgets-gift-ideas",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "早报｜iOS 27.3测试版收紧Siri AI额度/曝SpaceX与特斯拉接近达成合并协议/张朝阳：庆幸搜狐没做大模型",
+          "link": "https://www.ifanr.com/1696099?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "24.98 万元起，2027 款坦克 400 上市，硬派越野车也开始卷 AI 了丨广州车展",
+          "link": "https://www.ifanr.com/1696077?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "在混动和纯电渐成主流的今天，长城为什么还在做 HEV？丨广州车展",
+          "link": "https://www.ifanr.com/1696066?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "对话蔚来李斌：传统汽车工业是打鼓，智能电动汽车工业是交响乐丨广州车展",
+          "link": "https://www.ifanr.com/1696049?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "德系最大 SUV 来了！奥迪 Q9 国内首秀，车长超 5 米 3，还有一台大 V6丨广州车展",
+          "link": "https://www.ifanr.com/1696001?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "早报｜OpenAI反诉苹果/曝小米第二代AI眼镜下月发布/李斌：「速成车」是对中国汽车产业的污名化",
+          "link": "https://www.ifanr.com/1696135?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "思维导图：要自己「画」，不要「读」别人的",
+          "link": "https://sspai.com/post/119533"
+        },
+        {
+          "title": "派早报：Anthropic 否认 Claude 故意破坏行为",
+          "link": "https://sspai.com/post/119766"
+        },
+        {
+          "title": "ArcZip：更关心「下一步」的解压工具",
+          "link": "https://sspai.com/post/119133"
+        },
+        {
+          "title": "「黑五」值得买：不容错过的数码硬件优惠",
+          "link": "https://sspai.com/post/119651"
+        },
+        {
+          "title": "本月玩什么｜GTA VI、塞尔达传说 时之笛、魔兽世界：无限",
+          "link": "https://sspai.com/post/119686"
+        },
+        {
+          "title": "本周看什么 | 最近值得一看的 8 部作品",
+          "link": "https://sspai.com/post/119658"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "消息称小米要自己建 5C 充电桩，工厂实物图同步曝光",
+          "link": "https://www.ithome.com/1/034/403.htm"
+        },
+        {
+          "title": "米哈游法务部：《原神》私服民事判决生效，适用惩罚性赔偿判赔私服制售者 230 万元",
+          "link": "https://www.ithome.com/1/034/402.htm"
+        },
+        {
+          "title": "卡普空《怪物猎人：荒野》任天堂 Switch 2 版本开启预载，游戏 12 月 4 日发售",
+          "link": "https://www.ithome.com/1/034/401.htm"
+        },
+        {
+          "title": "技嘉推出 Radeon RX 9060 GAMING OC 8G 显卡，三风扇散热",
+          "link": "https://www.ithome.com/1/034/399.htm"
+        },
+        {
+          "title": "索尼 PS5 版《无人深空》将支持 QSSR 功能，兼顾帧率与画面表现",
+          "link": "https://www.ithome.com/1/034/398.htm"
+        },
+        {
+          "title": "奕境汽车官宣与宇树科技战略合作，消息称机器人将进店帮忙卖车",
+          "link": "https://www.ithome.com/1/034/397.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "刚刚，黎曼猜想「升级版」也被AI攻破！00后华人女生创业公司成果",
+          "link": "https://www.qbitai.com/2026/11/513824.html"
+        },
+        {
+          "title": "范式智能开源Phai-A1/Phai-M1：权重上线Hugging Face与ModelScope",
+          "link": "https://www.qbitai.com/2026/11/513820.html"
+        },
+        {
+          "title": "3年20倍，自动驾驶卡车开始收「复利」",
+          "link": "https://www.qbitai.com/2026/11/513789.html"
+        },
+        {
+          "title": "o1之父劝优秀学生抓紧辍学，“等毕业再来搞AI就晚了！”",
+          "link": "https://www.qbitai.com/2026/11/513767.html"
+        },
+        {
+          "title": "无需Agent！Manifold AI流形空间登顶RoboDojo主榜，物理AI开始创造生产力",
+          "link": "https://www.qbitai.com/2026/11/513753.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Sudoku's Hidden Rule",
+          "link": "https://cyrusjavan.com/posts/solving-with-uniqueness/"
+        },
+        {
+          "title": "Claude and I found a dwarf planet candidate",
+          "link": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate"
+        },
+        {
+          "title": "Post-quantum encryption adoption",
+          "link": "https://radar.cloudflare.com/post-quantum"
+        },
+        {
+          "title": "If you want failover to work well, use it often",
+          "link": "https://bencane.com/posts/2026-11-25-failover-often/"
+        },
+        {
+          "title": "Ozempic indirectly boosts fertility, causing surprise pregnancies",
+          "link": "https://health.clevelandclinic.org/ozempic-babies"
+        },
+        {
+          "title": "Self-hosted software development factory",
+          "link": "https://kudmitry.com/articles/self-hosted-software-development-factory/"
+        },
+        {
+          "title": "Cyanobacterium can adapt to simulated Martian conditions",
+          "link": "https://bioengineer.org/simulated-martian-conditions-reshape-cyanobacterial-growth-and-lipid-metabolism-for-space-missions/"
+        },
+        {
+          "title": "Historic Great Lakes Bulker Departs for Boneyard",
+          "link": "https://maritime-executive.com/article/historic-great-lakes-bulker-set-to-depart-for-boneyard"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "The best Cyber Monday deals you can already shop",
+          "link": "https://www.theverge.com/gadgets/1045423/best-early-cyber-monday-2026-deals-tech-gadgets-gift-ideas"
+        },
+        {
+          "title": "Jensen Huang scheduled to testify before Congress this week",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week"
+        },
+        {
+          "title": "Lip Critic’s Theft World is a thrilling blast of electro-punk",
+          "link": "https://www.theverge.com/entertainment/1045986/lip-critic-theft-world-review"
+        },
+        {
+          "title": "My Frame TV died on Black Friday, so I bought a Hisense instead",
+          "link": "https://www.theverge.com/gadgets/1045877/why-i-bought-a-hisense-canvastv-over-a-samsung-frame-art-tv-black-friday-cyber-monday"
+        },
+        {
+          "title": "RuneScape breached, dev says change your password ASAP",
+          "link": "https://www.theverge.com/tech/1045947/runescape-breach"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "India’s Astrobase raises $75M to build SpaceX-style reusable rockets",
+          "link": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets/"
+        },
+        {
+          "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
+          "link": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/"
+        },
+        {
+          "title": "Whatever you do with AI, don’t use it to secretly record your dates",
+          "link": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/"
+        },
+        {
+          "title": "Is the newsletter business slowing down?",
+          "link": "https://techcrunch.com/2026/11/29/is-the-newsletter-business-slowing-down/"
+        },
+        {
+          "title": "SpaceX denies that Starlink was used by Iranian military against U.S.",
+          "link": "https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/"
+        }
+      ]
+    }
+  ]
+}
