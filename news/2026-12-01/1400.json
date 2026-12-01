@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-01",
+  "time": "1400",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "逐际动力提出机器人岗位价值的衡量标准，开始回答「一台机器人，究竟值多少钱？」",
+      "link": "https://www.ifanr.com/1696879?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "怀旧手记｜联想天玑 1000：一台试图「与世界同步」的国产 PDA",
+      "link": "https://sspai.com/post/119006",
+      "source": "少数派"
+    },
+    {
+      "title": "不惧此前两连败，曝印度计划明年 1 月再次发射主力运载火箭",
+      "link": "https://www.ithome.com/1/034/982.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "密码学突发大地震！Claude内部模型连发4篇论文，385个定理全部通过Lean验证",
+      "link": "https://www.qbitai.com/2026/12/514115.html",
+      "source": "量子位"
+    },
+    {
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "link": "https://cirg.org/statements/1/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "The best last-minute deals to grab before Cyber Monday ends",
+      "link": "https://www.theverge.com/gadgets/1046057/best-cyber-monday-deals-2026-tech-gadgets-gift-ideas",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "逐际动力提出机器人岗位价值的衡量标准，开始回答「一台机器人，究竟值多少钱？」",
+          "link": "https://www.ifanr.com/1696879?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "告别读屏「外挂」与按次烧算力，把 AI 塞进操作系统之后发生了什么？",
+          "link": "https://www.ifanr.com/1696832?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "突发！Claude连发4篇密码学论文，揭秘「互联网差点熔化」的48小时",
+          "link": "https://www.ifanr.com/1696846?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "48小时，150 个复杂具身任务，自变量举办的黑客松更像是一场开发者大会",
+          "link": "https://www.ifanr.com/1696839?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "早报｜曝iPhone Duo小幅减产/Claude宣布推迟新模型训练/AI素养将纳入中小学综合素质评价",
+          "link": "https://www.ifanr.com/1696015?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "刚刚，Claude 宣布推迟新模型训练，ChatGPT 也开始劝大家别卷了",
+          "link": "https://www.ifanr.com/1696778?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "怀旧手记｜联想天玑 1000：一台试图「与世界同步」的国产 PDA",
+          "link": "https://sspai.com/post/119006"
+        },
+        {
+          "title": "派早报：英伟达扩大国家安全与出口管制合规措施等",
+          "link": "https://sspai.com/post/119840"
+        },
+        {
+          "title": "派评 | 近期值得关注的 App",
+          "link": "https://sspai.com/post/119811"
+        },
+        {
+          "title": "秋冬的甜与糯：南瓜和栗子的 13 道食谱",
+          "link": "https://sspai.com/prime/story/pumpkin-chestnut-recipes-for-cold-days"
+        },
+        {
+          "title": "从「存起来」到「跑起来」：如何用 AI 卡片工作台盘活你的旧笔记？",
+          "link": "https://sspai.com/post/119669"
+        },
+        {
+          "title": "思维导图：要自己「画」，不要「读」别人的",
+          "link": "https://sspai.com/post/119533"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "不惧此前两连败，曝印度计划明年 1 月再次发射主力运载火箭",
+          "link": "https://www.ithome.com/1/034/982.htm"
+        },
+        {
+          "title": "松口气：21 位顶尖专家评估 Anthropic 量子加密研究，具有学术价值、尚无现实威胁",
+          "link": "https://www.ithome.com/1/034/975.htm"
+        },
+        {
+          "title": "小米蓝牙音箱 Max 发布：全新幻彩触控条、防尘防水，首发价 1199 元",
+          "link": "https://www.ithome.com/1/034/973.htm"
+        },
+        {
+          "title": "Counterpoint：今年 Q3 全球 NAND 闪存营收环比增 23% 创新高，三星领跑",
+          "link": "https://www.ithome.com/1/034/951.htm"
+        },
+        {
+          "title": "字节火山引擎推出新一代豆包语音合成模型 Seed TTS 3.0，三大能力全面升级",
+          "link": "https://www.ithome.com/1/034/953.htm"
+        },
+        {
+          "title": "Counterpoint：长期协议已锁定 NAND 厂商 2027-2028 年过半产能",
+          "link": "https://www.ithome.com/1/034/949.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "密码学突发大地震！Claude内部模型连发4篇论文，385个定理全部通过Lean验证",
+          "link": "https://www.qbitai.com/2026/12/514115.html"
+        },
+        {
+          "title": "让物理AI走进车间，亿脑万象工业大模型在联合国全球首发",
+          "link": "https://www.qbitai.com/2026/12/514071.html"
+        },
+        {
+          "title": "赛场煮饺子、机器人求签卜卦，自变量这届具身黑客松有点超前…",
+          "link": "https://www.qbitai.com/2026/12/514038.html"
+        },
+        {
+          "title": "AI游戏狂飙后，我在武汉看到了游戏工业新的方向",
+          "link": "https://www.qbitai.com/2026/12/514008.html"
+        },
+        {
+          "title": "请以我的名字呼唤我，从这一年的变化追问商业的下一程丨WISE2026圆满落幕",
+          "link": "https://www.qbitai.com/2026/11/513962.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+          "link": "https://cirg.org/statements/1/"
+        },
+        {
+          "title": "Best Buy will officially sell physical media in stores again",
+          "link": "https://media4k.pages.dev/best-buy-will-officially-sell-physical-media-in-stores-again/"
+        },
+        {
+          "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
+          "link": "https://blog.cloudflare.com/open-clairic/"
+        },
+        {
+          "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]",
+          "link": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf"
+        },
+        {
+          "title": "Red heads are linked to a mutation that makes them resistant to anesthesia (2024)",
+          "link": "https://health.clevelandclinic.org/why-do-redheads-need-more-anesthesia"
+        },
+        {
+          "title": "CrowdGPT – A Collaboratively Trained AI",
+          "link": "https://www.crowdgpt.net/"
+        },
+        {
+          "title": "Usb2shell: Root on Linux from a USB Plug-In",
+          "link": "https://usb2shell.com/"
+        },
+        {
+          "title": "Advent of Puzzles – An advent calendar with 25 logic puzzles",
+          "link": "https://adventofpuzzles.io/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "The best last-minute deals to grab before Cyber Monday ends",
+          "link": "https://www.theverge.com/gadgets/1046057/best-cyber-monday-deals-2026-tech-gadgets-gift-ideas"
+        },
+        {
+          "title": "Bose’s latest QuietComfort Headphones are still nearly half off for Cyber Monday",
+          "link": "https://www.theverge.com/gadgets/1047576/bose-quietcomfort-headphones-gen-2-cyber-monday-2026-deal-sale"
+        },
+        {
+          "title": "These are the Switch 2 deals we’d pick up before Cyber Monday closes out",
+          "link": "https://www.theverge.com/gadgets/1047327/nintendo-switch-2-cyber-monday-2026-accessory-console-deals-sale"
+        },
+        {
+          "title": "Many of our favorite holiday gifts are heavily discounted for Cyber Monday",
+          "link": "https://www.theverge.com/gadgets/1046897/best-cyber-monday-gift-deals-2026"
+        },
+        {
+          "title": "The SE 3 is the Apple Watch most people should buy on Cyber Monday",
+          "link": "https://www.theverge.com/gadgets/1040313/apple-watch-se-3-black-friday-2026-deal-sale"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Allstate’s tech outage enters second week as some systems come back online",
+          "link": "https://techcrunch.com/2026/11/30/allstates-tech-outage-enters-second-week-as-some-systems-come-back-online/"
+        },
+        {
+          "title": "Nine European gadgets worth gifting this holiday season",
+          "link": "https://techcrunch.com/2026/11/30/nine-european-gadgets-worth-gifting-this-holiday-season/"
+        },
+        {
+          "title": "OpenAI echoes Anthropic’s call to pace AI, minus the details",
+          "link": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/"
+        },
+        {
+          "title": "Nvidia is reportedly considering ‘sweeping changes’ to its board following the Jensen Huang crisis",
+          "link": "https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/"
+        },
+        {
+          "title": "OpenAI’s latest model cracked a  historical mystery. That’s a warning for the future.",
+          "link": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/"
+        }
+      ]
+    }
+  ]
+}
