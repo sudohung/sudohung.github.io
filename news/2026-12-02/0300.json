@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-02",
+  "time": "0300",
+  "label": "海外科技资讯快报",
+  "total": 43,
+  "sources": [
+    "Hacker News",
+    "The Verge",
+    "Ars Technica",
+    "Engadget",
+    "InfoQ",
+    "MIT Technology Review",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "Advent of Code 2026",
+      "link": "https://adventofcode.com/2026",
+      "source": "Hacker News"
+    },
+    {
+      "title": "On the eve of a lockout, MLB is running influencer-driven pro-salary cap ads",
+      "link": "https://www.theverge.com/report/1048298/mlb-union-negotiations-salary-cap-influencers-ads",
+      "source": "The Verge"
+    },
+    {
+      "title": "Jensen Huang: \"I do not believe that I ever provided\" secret info to Alice Huang",
+      "link": "https://arstechnica.com/tech-policy/2026/12/jensen-huang-doesnt-think-he-gave-secret-info-to-chinese-spy-he-tells-congress/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Meta's Muse Charm is on sale now for $299, but you have to ask your agent to buy one",
+      "link": "https://www.engadget.com/2332605/metas-muse-charm-is-on-sale-now-for-dollar299-but-you-have-to-ask-your-agent-to-buy-one/",
+      "source": "Engadget"
+    },
+    {
+      "title": "QCon San Francisco 2026: Kent Beck on Features With Futures",
+      "link": "https://www.infoq.com/news/2026/12/qcon-sf-kent-beck-features/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ"
+    },
+    {
+      "title": "Building the next cognitive network",
+      "link": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
+      "source": "MIT Technology Review"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Advent of Code 2026",
+          "link": "https://adventofcode.com/2026"
+        },
+        {
+          "title": "Claude's 5-minute timer is 23% of your coding bill",
+          "link": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+        },
+        {
+          "title": "Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+          "link": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/"
+        },
+        {
+          "title": "Ty 1.0: an extremely fast Python type checker and language server",
+          "link": "https://astral.sh/blog/ty-1.0"
+        },
+        {
+          "title": "Michael Caine has died",
+          "link": "https://www.nytimes.com/2026/12/01/movies/michael-caine-dead.html"
+        },
+        {
+          "title": "Micromorts – visualizing your chances of dying doing everyday activities",
+          "link": "https://hugo0.com/micromorts"
+        },
+        {
+          "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+        },
+        {
+          "title": "Anthropic suspended us in the most critical time of the year",
+          "link": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/"
+        },
+        {
+          "title": "Amazon releases its first open-weight model, Ergo",
+          "link": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+        },
+        {
+          "title": "Goals don't work. Rely on your values",
+          "link": "https://adam.ci/train/goals-do-not-work/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "On the eve of a lockout, MLB is running influencer-driven pro-salary cap ads",
+          "link": "https://www.theverge.com/report/1048298/mlb-union-negotiations-salary-cap-influencers-ads"
+        },
+        {
+          "title": "Beats’ fitness-focused Powerbeats Pro 2 are still at their Cyber Monday low",
+          "link": "https://www.theverge.com/gadgets/1048189/beats-powerbeats-pro-2-earbuds-cyber-monday-2026-deal-sale"
+        },
+        {
+          "title": "Muse Charm launches this week, and it’s going on sale today",
+          "link": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
+        },
+        {
+          "title": "Xbox finds a way forward for its Blade game and Arkane",
+          "link": "https://www.theverge.com/tech/1047869/xbox-arkane-lyon-blade-buyer-notepad"
+        },
+        {
+          "title": "Threads will let you suggest and vote for new communities",
+          "link": "https://www.theverge.com/tech/1048128/threads-vote-new-communities"
+        },
+        {
+          "title": "Disney Plus finishes adding Hulu’s biggest features",
+          "link": "https://www.theverge.com/streaming/1048107/disney-plus-hulu-combined-app-launch"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "items": [
+        {
+          "title": "Jensen Huang: \"I do not believe that I ever provided\" secret info to Alice Huang",
+          "link": "https://arstechnica.com/tech-policy/2026/12/jensen-huang-doesnt-think-he-gave-secret-info-to-chinese-spy-he-tells-congress/"
+        },
+        {
+          "title": "Best Buy confirms Blu-ray discs are returning to most of its stores",
+          "link": "https://arstechnica.com/gadgets/2026/12/best-buy-is-selling-blu-rays-again-because-of-growing-collector-interest/"
+        },
+        {
+          "title": "Behold, the trailer for Amazon MGM's live-action Voltron",
+          "link": "https://arstechnica.com/culture/2026/12/behold-the-trailer-for-amazon-mgms-live-action-voltron/"
+        },
+        {
+          "title": "RFK Jr. announces MAHA mom will take over at FDA as acting commissioner",
+          "link": "https://arstechnica.com/health/2026/12/maha-mom-and-rfk-jr-ally-named-as-acting-fda-head-after-trumps-pick-flamed-out/"
+        },
+        {
+          "title": "Is accountability coming for Trump administration's war on science?",
+          "link": "https://arstechnica.com/science/2026/12/is-accountability-coming-for-trump-administrations-war-on-science/"
+        },
+        {
+          "title": "Earth just spent a full week above 2° C of warming for the first time",
+          "link": "https://arstechnica.com/science/2026/12/earth-just-spent-a-full-week-above-2-c-of-warming-for-the-first-time/"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "items": [
+        {
+          "title": "Meta's Muse Charm is on sale now for $299, but you have to ask your agent to buy one",
+          "link": "https://www.engadget.com/2332605/metas-muse-charm-is-on-sale-now-for-dollar299-but-you-have-to-ask-your-agent-to-buy-one/"
+        },
+        {
+          "title": "Here's the first trailer for the live-action Voltron movie, coming to Prime Video May 5",
+          "link": "https://www.engadget.com/2332495/heres-the-first-trailer-for-the-live-action-voltron-movie-coming-to-prime-video-may-5/"
+        },
+        {
+          "title": "These Samsung Galaxy phones will get software support until 2033",
+          "link": "https://www.engadget.com/2329302/samsung-galaxy-phones-software-support-until-2033/"
+        },
+        {
+          "title": "What is Smart Stack on your Apple Watch and how should you use it?",
+          "link": "https://www.engadget.com/2329297/apple-watch-smart-stack-how-use-explained/"
+        },
+        {
+          "title": "Why you shouldn't rely on Outlook's ability to recall emails",
+          "link": "https://www.engadget.com/2329286/why-outlook-email-recall-unreliable/"
+        },
+        {
+          "title": "Breville Spiral Luxe review: A pricey pour-over machine that needs fine-tuning",
+          "link": "https://www.engadget.com/2332178/breville-spiral-luxe-review/"
+        }
+      ]
+    },
+    {
+      "name": "InfoQ",
+      "items": [
+        {
+          "title": "QCon San Francisco 2026: Kent Beck on Features With Futures",
+          "link": "https://www.infoq.com/news/2026/12/qcon-sf-kent-beck-features/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Optimizely Supply-Chain Attack Delivers Malware Through Websites of Major Global Brands",
+          "link": "https://www.infoq.com/news/2026/12/optimizely-malware-attack/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Presentation: AI First, Quality Always: Agentic SDLC Adoption Case Study",
+          "link": "https://www.infoq.com/presentations/red-hat-agentic-ai-sdlc/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes",
+          "link": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "CNCF Accepts KubeRay as a Sandbox Project",
+          "link": "https://www.infoq.com/news/2026/11/kuberay-cncf-sandbox/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ]
+    },
+    {
+      "name": "MIT Technology Review",
+      "items": [
+        {
+          "title": "Building the next cognitive network",
+          "link": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/"
+        },
+        {
+          "title": "The Download: AI’s impacts on cryptography and medicine",
+          "link": "https://www.technologyreview.com/2026/12/01/1150269/the-download-anthropic-cryptography-ai-medicine/"
+        },
+        {
+          "title": "Securing the enterprise with AI detection and response",
+          "link": "https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/"
+        },
+        {
+          "title": "Raising the stakes for enterprise networks with AI modernization",
+          "link": "https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/"
+        },
+        {
+          "title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+          "link": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+          "link": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/"
+        },
+        {
+          "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’",
+          "link": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+        },
+        {
+          "title": "US judge admonishes lawyer who ‘almost entirely depended’ on real-time AI use in court",
+          "link": "https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/"
+        },
+        {
+          "title": "Meta’s next social app, IRL, is designed to get people offline",
+          "link": "https://techcrunch.com/2026/12/01/metas-next-social-app-irl-is-designed-to-get-people-offline/"
+        },
+        {
+          "title": "Google fixes Authenticator bug that locked iPhone users out of their accounts",
+          "link": "https://techcrunch.com/2026/12/01/google-fixes-authenticator-bug-that-locked-iphone-users-out-of-their-accounts/"
+        }
+      ]
+    }
+  ]
+}
