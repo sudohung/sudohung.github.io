@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-02",
+  "time": "1400",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "骁龙与野生生物影像年赛合作的第 7 年，我看到了影像创作的自由边界被再一次拓宽了",
+      "link": "https://www.ifanr.com/1697383?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "久违的金属机身，重回 6 英寸的便携感受：Kindle 2026 体验",
+      "link": "https://sspai.com/post/119867",
+      "source": "少数派"
+    },
+    {
+      "title": "英伟达 CEO 黄仁勋经受近 12 小时美国闭门听证，在安保人员护送下沉默离场",
+      "link": "https://www.ithome.com/1/035/634.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "倒计时7天！一年一度的AI年度大戏，不要错过！",
+      "link": "https://www.qbitai.com/2026/12/514391.html",
+      "source": "量子位"
+    },
+    {
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "link": "https://www.aboutamazon.com/amazon-ergo",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Congress passed a giant infrastructure bill",
+      "link": "https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "骁龙与野生生物影像年赛合作的第 7 年，我看到了影像创作的自由边界被再一次拓宽了",
+          "link": "https://www.ifanr.com/1697383?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "保时捷纯电 718 即将发布，用上模拟换挡，就能留住老车迷吗？",
+          "link": "https://www.ifanr.com/1697178?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "「股神」巴菲特去世，享年 96 岁：他用一生证明了长期主义",
+          "link": "https://www.ifanr.com/1697143?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "早报｜巴菲特逝世，享年96岁/「词元」「手搓」领衔十大流行语/追觅否认业务停摆两个月",
+          "link": "https://www.ifanr.com/1697104?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "实测 LibTV APP：把「无限画布」装进口袋，随时随地都能开始创作",
+          "link": "https://www.ifanr.com/1697071?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "后 AI 时代，创造力即生产力",
+          "link": "https://www.ifanr.com/1697035?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "久违的金属机身，重回 6 英寸的便携感受：Kindle 2026 体验",
+          "link": "https://sspai.com/post/119867"
+        },
+        {
+          "title": "派早报：影石发布 Ace Pro 3、Google 调整 Antigravity 用户条款等",
+          "link": "https://sspai.com/post/119902"
+        },
+        {
+          "title": "社区速递 168｜PITAKA 手机壳、苹果年度打分与双十一退烧",
+          "link": "https://sspai.com/post/119862"
+        },
+        {
+          "title": "往返日本数次，这是我的东京购物地图",
+          "link": "https://sspai.com/post/119848"
+        },
+        {
+          "title": "怀旧手记｜联想天玑 1000：一台试图「与世界同步」的国产 PDA",
+          "link": "https://sspai.com/post/119006"
+        },
+        {
+          "title": "派早报：英伟达扩大国家安全与出口管制合规措施等",
+          "link": "https://sspai.com/post/119840"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "英伟达 CEO 黄仁勋经受近 12 小时美国闭门听证，在安保人员护送下沉默离场",
+          "link": "https://www.ithome.com/1/035/634.htm"
+        },
+        {
+          "title": "加拿大总理卡尼确认：黑客利用 AI 工具窃取了部分政府数据",
+          "link": "https://www.ithome.com/1/035/633.htm"
+        },
+        {
+          "title": "微软宣布 Copilot AI 可单独购买，不再必须订阅 Microsoft 365",
+          "link": "https://www.ithome.com/1/035/632.htm"
+        },
+        {
+          "title": "东风日产回应启辰销售公司将注销：正常经营管理举措，启辰品牌本身不注销",
+          "link": "https://www.ithome.com/1/035/629.htm"
+        },
+        {
+          "title": "在《GTA 6》里找到撞脸 Turtle Beach 标的棕榈树，就能赢 25000 美元现金",
+          "link": "https://www.ithome.com/1/035/628.htm"
+        },
+        {
+          "title": "面向 6G 卫星网络，我国完成 Tbps 级星地激光通信地面无线实验验证",
+          "link": "https://www.ithome.com/1/035/627.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "倒计时7天！一年一度的AI年度大戏，不要错过！",
+          "link": "https://www.qbitai.com/2026/12/514391.html"
+        },
+        {
+          "title": "蔚来盈利不再是新闻，但这季度投资长鑫多赚了8.4亿",
+          "link": "https://www.qbitai.com/2026/12/514369.html"
+        },
+        {
+          "title": "黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent",
+          "link": "https://www.qbitai.com/2026/12/514331.html"
+        },
+        {
+          "title": "万台无人车集体变身老司机！九识世界模型+VLA上车，专治马路“鬼探头”",
+          "link": "https://www.qbitai.com/2026/12/514312.html"
+        },
+        {
+          "title": "让怪兽在游戏中跳“闪身步”，总共分几步？",
+          "link": "https://www.qbitai.com/2026/12/514272.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+          "link": "https://www.aboutamazon.com/amazon-ergo"
+        },
+        {
+          "title": "Can we stop with the vulnerability fear, uncertainty and doubt, please",
+          "link": "https://shubs.io/can-we-stop-with-the-vulnerability-fear-uncertainty-and-doubt-please/"
+        },
+        {
+          "title": "Repository Is Maintained by the New Official Heretic Community",
+          "link": "https://github.com/Vinay-Umrethe/heretic"
+        },
+        {
+          "title": "TinyGo 0.45.0 Released",
+          "link": "https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0"
+        },
+        {
+          "title": "OpenMono: The open-source mono font",
+          "link": "https://openmono.com/"
+        },
+        {
+          "title": "Advent of Code 2026",
+          "link": "https://adventofcode.com/"
+        },
+        {
+          "title": "Cognitive Surrender – Addyosmani.com",
+          "link": "https://addyosmani.com/blog/cognitive-surrender/"
+        },
+        {
+          "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
+          "link": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Congress passed a giant infrastructure bill",
+          "link": "https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers"
+        },
+        {
+          "title": "Jensen Huang’s congressional gauntlet is just getting started",
+          "link": "https://www.theverge.com/policy/1048479/nvidia-ceo-jensen-huang-capitol-hill"
+        },
+        {
+          "title": "Itch.io announces indie game festival after Steam cancellation",
+          "link": "https://www.theverge.com/games/1048474/itch-io-indie-game-festival-steam-next-fest"
+        },
+        {
+          "title": "Google will allow you to opt out of AI training without losing your search history",
+          "link": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history"
+        },
+        {
+          "title": "Best Buy is selling physical movies in stores again",
+          "link": "https://www.theverge.com/entertainment/1048429/best-buy-physical-movies-films-stores"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "The unfolding Jensen Huang scandal: a timeline",
+          "link": "https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/"
+        },
+        {
+          "title": "You can now use Claude by talking to your Apple Watch",
+          "link": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/"
+        },
+        {
+          "title": "Tariffs and taxes push battery prices up, but maybe not for long",
+          "link": "https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/"
+        },
+        {
+          "title": "Bolt moves in as Bird pulls scooters from dozens of cities",
+          "link": "https://techcrunch.com/2026/12/01/bolt-moves-in-as-bird-pulls-scooters-from-dozens-of-cities/"
+        },
+        {
+          "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+          "link": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/"
+        }
+      ]
+    }
+  ]
+}
