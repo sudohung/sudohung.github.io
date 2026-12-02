@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-03",
+  "time": "0300",
+  "label": "海外科技资讯快报",
+  "total": 43,
+  "sources": [
+    "Hacker News",
+    "The Verge",
+    "Ars Technica",
+    "Engadget",
+    "InfoQ",
+    "MIT Technology Review",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "NSA advises immediate transition to post-quantum cryptography",
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "This big and bold Bose Bluetooth speaker is $120 off right now",
+      "link": "https://www.theverge.com/gadgets/1048776/bose-soundlink-max-lego-fortnite-battle-bus-deal-sale",
+      "source": "The Verge"
+    },
+    {
+      "title": "How new materials can beat copper for internal chip wiring",
+      "link": "https://arstechnica.com/science/2026/12/building-nanowires-that-conduct-better-as-they-get-thinner/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Sony has integrated newfangled Walkman tech into its latest external DAC",
+      "link": "https://www.engadget.com/2333839/sony-has-integrated-newfangled-walkman-tech-into-its-latest-external-dac/",
+      "source": "Engadget"
+    },
+    {
+      "title": "AWS Context Goes Generally Available With Free Shared Graphs for Business Agents",
+      "link": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ"
+    },
+    {
+      "title": "How renewables can work together for cheaper power",
+      "link": "https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/",
+      "source": "MIT Technology Review"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "NSA advises immediate transition to post-quantum cryptography",
+          "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "title": "The end of freelance web development",
+          "link": "https://marcarea.com/weblog/2026/11/04/ai-and-me"
+        },
+        {
+          "title": "Subminute CI",
+          "link": "https://engineering.moab.com/posts/subminute-ci/"
+        },
+        {
+          "title": "Ask HN: Who is hiring? (December 2026)",
+          "link": "https://news.ycombinator.com/item?id=50716606"
+        },
+        {
+          "title": "Amber Eye: a Slay the Spire engine approaching top-level play",
+          "link": "https://8e9f.github.io/amber_eye/"
+        },
+        {
+          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+          "link": "https://deepmind.google/models/gemma/cellgemma/"
+        },
+        {
+          "title": "Finding faster quantum algorithms with agents and formal verification",
+          "link": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
+        },
+        {
+          "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
+          "link": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+        },
+        {
+          "title": "Kagi Us-East4 Outage",
+          "link": "https://status.kagi.com/cmx6g51q90c2t1bp7gdhw9x95"
+        },
+        {
+          "title": "Don't Trust People Who Talk Like This",
+          "link": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "This big and bold Bose Bluetooth speaker is $120 off right now",
+          "link": "https://www.theverge.com/gadgets/1048776/bose-soundlink-max-lego-fortnite-battle-bus-deal-sale"
+        },
+        {
+          "title": "Jensen Huang’s 11-hour crash course on how to lose friends and alienate Congress",
+          "link": "https://www.theverge.com/policy/1048879/jensen-huang-tim-teter-nvidia-congress"
+        },
+        {
+          "title": "Want to do your own peptide research? There’s a data problem",
+          "link": "https://www.theverge.com/column/1048823/optimizer-gray-market-peptide-data-gap"
+        },
+        {
+          "title": "Twitch’s CEO is stepping down",
+          "link": "https://www.theverge.com/tech/1048855/twitch-ceo-dan-clancy-stepping-down"
+        },
+        {
+          "title": "Mastodon launches a big update with pop-out composer and a visual refresh",
+          "link": "https://www.theverge.com/tech/1048839/mastodon-redesign-5-update"
+        },
+        {
+          "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations",
+          "link": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "items": [
+        {
+          "title": "How new materials can beat copper for internal chip wiring",
+          "link": "https://arstechnica.com/science/2026/12/building-nanowires-that-conduct-better-as-they-get-thinner/"
+        },
+        {
+          "title": "Amazon agrees to stop dumping hazardous waste in California, pay $20M in fines",
+          "link": "https://arstechnica.com/tech-policy/2026/12/amazon-to-pay-20m-to-settle-california-fight-over-hazardous-waste-dumping/"
+        },
+        {
+          "title": "Professor says West Point fired him for challenging climate science censorship",
+          "link": "https://arstechnica.com/tech-policy/2026/12/professor-says-west-point-fired-him-for-challenging-climate-science-censorship/"
+        },
+        {
+          "title": "You can now hail a robotaxi through Uber in Las Vegas",
+          "link": "https://arstechnica.com/cars/2026/12/you-can-now-hail-a-robotaxi-through-uber-in-las-vegas/"
+        },
+        {
+          "title": "Do adults need a measles booster vaccine? It's complicated.",
+          "link": "https://arstechnica.com/health/2026/12/the-quick-guide-for-protecting-yourself-against-measles-now-that-its-back/"
+        },
+        {
+          "title": "FAA's root-cause analysis of nationwide ground stop may neglect bigger problem",
+          "link": "https://arstechnica.com/gadgets/2026/12/us-plan-to-fix-root-cause-of-air-traffic-ground-stop-misses-need-for-oversight/"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "items": [
+        {
+          "title": "Sony has integrated newfangled Walkman tech into its latest external DAC",
+          "link": "https://www.engadget.com/2333839/sony-has-integrated-newfangled-walkman-tech-into-its-latest-external-dac/"
+        },
+        {
+          "title": "OpenAI's GPT-6.2 Astra cracks UK's hardest cybersecurity test in five hours",
+          "link": "https://www.engadget.com/2333722/openais-gpt-62-astra-cracks-uks-hardest-cybersecurity-test-in-five-hours/"
+        },
+        {
+          "title": "We just crossed an ominous global warming threshold",
+          "link": "https://www.engadget.com/2333658/we-just-crossed-an-ominous-global-warming-threshold/"
+        },
+        {
+          "title": "Meta will start penalizing accounts that don't label 'realistic' AI content",
+          "link": "https://www.engadget.com/2333080/meta-will-start-penalizing-accounts-that-dont-label-realistic-ai-content/"
+        },
+        {
+          "title": "OpenAI brings its Dots personal agents to users of its $20 per month Plus tier",
+          "link": "https://www.engadget.com/2333031/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier/"
+        },
+        {
+          "title": "Facebook adds Messenger support to CarPlay",
+          "link": "https://www.engadget.com/2333368/facebook-adds-messenger-support-to-carplay/"
+        }
+      ]
+    },
+    {
+      "name": "InfoQ",
+      "items": [
+        {
+          "title": "AWS Context Goes Generally Available With Free Shared Graphs for Business Agents",
+          "link": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Datadog State of Java Report",
+          "link": "https://www.infoq.com/news/2026/12/datadog-java-report-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "e2e: Runs Agent Test Steps Through Your Own Claude Code or Codex Login over ACP",
+          "link": "https://www.infoq.com/news/2026/12/e2e-agent-tests/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Uber Redesigns Ads Marketplace with Modular Architecture and Isolated Fleets",
+          "link": "https://www.infoq.com/news/2026/12/uber-generalized-ads-marketplace/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Lessons Learned from Migrating Unit Tests from XCTest to Swift Testing",
+          "link": "https://www.infoq.com/news/2026/12/xctest-swift-testing-migration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ]
+    },
+    {
+      "name": "MIT Technology Review",
+      "items": [
+        {
+          "title": "How renewables can work together for cheaper power",
+          "link": "https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/"
+        },
+        {
+          "title": "The Download: Nvidia’s chip smuggling admission and the noise hurting animals",
+          "link": "https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/"
+        },
+        {
+          "title": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
+          "link": "https://www.technologyreview.com/2026/12/02/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/"
+        },
+        {
+          "title": "Building the next cognitive network",
+          "link": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/"
+        },
+        {
+          "title": "The Download: AI’s impacts on cryptography and medicine",
+          "link": "https://www.technologyreview.com/2026/12/01/1150269/the-download-anthropic-cryptography-ai-medicine/"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Twitch CEO Dan Clancy is stepping down after nearly four years at the helm",
+          "link": "https://techcrunch.com/2026/12/02/twitch-ceo-dan-clancy-is-stepping-down-after-nearly-four-years-at-the-helm/"
+        },
+        {
+          "title": "AI software factories still need human help, says Sonar CEO Tariq Shaukat",
+          "link": "https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/"
+        },
+        {
+          "title": "Android’s new voice broadcasting feature could make noisy places more accessible",
+          "link": "https://techcrunch.com/2026/12/02/androids-new-voice-broadcasting-feature-could-make-noisy-places-more-accessible/"
+        },
+        {
+          "title": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes",
+          "link": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/"
+        },
+        {
+          "title": "Instagram cracks down on undisclosed realistic AI-generated content",
+          "link": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/"
+        }
+      ]
+    }
+  ]
+}
