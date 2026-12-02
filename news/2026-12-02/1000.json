@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-02",
+  "time": "1000",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "「股神」巴菲特去世，享年 96 岁：他用一生证明了长期主义",
+      "link": "https://www.ifanr.com/1697143?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "派早报：影石发布 Ace Pro 3、Google 调整 Antigravity 用户条款等",
+      "link": "https://sspai.com/post/119902",
+      "source": "少数派"
+    },
+    {
+      "title": "Meta 拟推线下社交应用 IRL，主打本地活动发现与好友邀约",
+      "link": "https://www.ithome.com/1/035/437.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent",
+      "link": "https://www.qbitai.com/2026/12/514331.html",
+      "source": "量子位"
+    },
+    {
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "link": "https://www.aboutamazon.com/amazon-ergo",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Congress passed a giant infrastructure bill",
+      "link": "https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "「股神」巴菲特去世，享年 96 岁：他用一生证明了长期主义",
+          "link": "https://www.ifanr.com/1697143?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "早报｜巴菲特逝世，享年96岁/「词元」「手搓」领衔十大流行语/追觅否认业务停摆两个月",
+          "link": "https://www.ifanr.com/1697104?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "实测 LibTV APP：把「无限画布」装进口袋，随时随地都能开始创作",
+          "link": "https://www.ifanr.com/1697071?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "后 AI 时代，创造力即生产力",
+          "link": "https://www.ifanr.com/1697035?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "逐际动力提出机器人岗位价值的衡量标准，开始回答「一台机器人，究竟值多少钱？」",
+          "link": "https://www.ifanr.com/1696879?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "告别读屏「外挂」与按次烧算力，把 AI 塞进操作系统之后发生了什么？",
+          "link": "https://www.ifanr.com/1696832?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "派早报：影石发布 Ace Pro 3、Google 调整 Antigravity 用户条款等",
+          "link": "https://sspai.com/post/119902"
+        },
+        {
+          "title": "社区速递 168｜PITAKA 手机壳、苹果年度打分与双十一退烧",
+          "link": "https://sspai.com/post/119862"
+        },
+        {
+          "title": "往返日本数次，这是我的东京购物地图",
+          "link": "https://sspai.com/post/119848"
+        },
+        {
+          "title": "怀旧手记｜联想天玑 1000：一台试图「与世界同步」的国产 PDA",
+          "link": "https://sspai.com/post/119006"
+        },
+        {
+          "title": "派早报：英伟达扩大国家安全与出口管制合规措施等",
+          "link": "https://sspai.com/post/119840"
+        },
+        {
+          "title": "派评 | 近期值得关注的 App",
+          "link": "https://sspai.com/post/119811"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "Meta 拟推线下社交应用 IRL，主打本地活动发现与好友邀约",
+          "link": "https://www.ithome.com/1/035/437.htm"
+        },
+        {
+          "title": "华境首款换电车型官宣 2027 年第二季度亮相，上汽通用五菱与宁德时代、时代电服合作",
+          "link": "https://www.ithome.com/1/035/436.htm"
+        },
+        {
+          "title": "R 星刚推《GTA 6》更新封堵第一人称模式不到一天，玩家就找到新触发方法",
+          "link": "https://www.ithome.com/1/035/435.htm"
+        },
+        {
+          "title": "机器人上岗倒计时：英伟达物理 AI 新进展，看 5 次示范就能上手、成功率高达 95%",
+          "link": "https://www.ithome.com/1/035/426.htm"
+        },
+        {
+          "title": "亚马逊发布开放权重 AI 模型 Ergo，宣称比 Kimi K3.1 Pro 更快更便宜",
+          "link": "https://www.ithome.com/1/035/434.htm"
+        },
+        {
+          "title": "华为智驾 + 宁德换电：华境官宣接入巧克力换电生态，首车定档 2027 年第二季度亮相",
+          "link": "https://www.ithome.com/1/035/433.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent",
+          "link": "https://www.qbitai.com/2026/12/514331.html"
+        },
+        {
+          "title": "万台无人车集体变身老司机！九识世界模型+VLA上车，专治马路“鬼探头”",
+          "link": "https://www.qbitai.com/2026/12/514312.html"
+        },
+        {
+          "title": "让怪兽在游戏中跳“闪身步”，总共分几步？",
+          "link": "https://www.qbitai.com/2026/12/514272.html"
+        },
+        {
+          "title": "自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry",
+          "link": "https://www.qbitai.com/2026/12/514239.html"
+        },
+        {
+          "title": "阶跃发布全新旗舰Step 5，1T以下全球第一！5块钱直出《饥饿游戏》宣传片",
+          "link": "https://www.qbitai.com/2026/12/514193.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+          "link": "https://www.aboutamazon.com/amazon-ergo"
+        },
+        {
+          "title": "Advent of Code 2026",
+          "link": "https://adventofcode.com/"
+        },
+        {
+          "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
+          "link": "https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers"
+        },
+        {
+          "title": "Ty 1.0: Fast Python type checker and language server",
+          "link": "https://astral.sh/blog/ty-1.0"
+        },
+        {
+          "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
+          "link": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/"
+        },
+        {
+          "title": "ATProto's private data protocol is now in beta",
+          "link": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+        },
+        {
+          "title": "Warren Buffett has died",
+          "link": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html"
+        },
+        {
+          "title": "Caveling-2-Mini (post-trained/fine-tuned Inkling-2-Mini)",
+          "link": "https://caveman.so/news/introducing-caveling-2-mini"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Congress passed a giant infrastructure bill",
+          "link": "https://www.theverge.com/policy/1048405/bipartisan-infrastructure-bill-baaja-passes-energy-data-centers"
+        },
+        {
+          "title": "Jensen Huang’s congressional gauntlet is just getting started",
+          "link": "https://www.theverge.com/policy/1048479/nvidia-ceo-jensen-huang-capitol-hill"
+        },
+        {
+          "title": "Itch.io announces indie game festival after Steam cancellation",
+          "link": "https://www.theverge.com/games/1048474/itch-io-indie-game-festival-steam-next-fest"
+        },
+        {
+          "title": "Google will allow you to opt out of AI training without losing your search history",
+          "link": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history"
+        },
+        {
+          "title": "Best Buy is selling physical movies in stores again",
+          "link": "https://www.theverge.com/entertainment/1048429/best-buy-physical-movies-films-stores"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "The unfolding Jensen Huang scandal: a timeline",
+          "link": "https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/"
+        },
+        {
+          "title": "You can now use Claude by talking to your Apple Watch",
+          "link": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/"
+        },
+        {
+          "title": "Tariffs and taxes push battery prices up, but maybe not for long",
+          "link": "https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/"
+        },
+        {
+          "title": "Bolt moves in as Bird pulls scooters from dozens of cities",
+          "link": "https://techcrunch.com/2026/12/01/bolt-moves-in-as-bird-pulls-scooters-from-dozens-of-cities/"
+        },
+        {
+          "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+          "link": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/"
+        }
+      ]
+    }
+  ]
+}
