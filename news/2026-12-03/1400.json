@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-03",
+  "time": "1400",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "入职要老板审批，上班是个「e 人」，豆包工作 AI 同事让我们离不开了",
+      "link": "https://www.ifanr.com/1698035?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "Oura Ring 5 体验：一枚替代不了手表的戒指",
+      "link": "https://sspai.com/post/119957",
+      "source": "少数派"
+    },
+    {
+      "title": "生命起源新线索，小行星贝努样本首次发现“生命化学零件”",
+      "link": "https://www.ithome.com/1/036/245.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "上海创智学院：一群学生，从零训出千亿级开源基模",
+      "link": "https://www.qbitai.com/2026/12/514531.html",
+      "source": "量子位"
+    },
+    {
+      "title": "NSA advises immediate transition to post-quantum cryptography",
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Nvidia’s head lawyer just made Jensen Huang look even worse",
+      "link": "https://www.theverge.com/policy/1049204/tim-teter-jensen-huang-congress-interview",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "入职要老板审批，上班是个「e 人」，豆包工作 AI 同事让我们离不开了",
+          "link": "https://www.ifanr.com/1698035?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "ChatGPT 四岁了，OpenAI 却迎来最糟糕的一年",
+          "link": "https://www.ifanr.com/1697716?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "「豆包版 Vision Pro」发布，能超越苹果吗？",
+          "link": "https://www.ifanr.com/1697756?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "早报｜华为给6.2万人升档涨薪/黄仁勋突然现身GTC大会，回应短暂离职/GTA6获评《时代》年度最佳游戏",
+          "link": "https://www.ifanr.com/1697968?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "以前修图靠手艺，现在还能靠小艺？",
+          "link": "https://www.ifanr.com/1697741?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "密码学要完了，你的密码也要完了｜附防范指南",
+          "link": "https://www.ifanr.com/1697692?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "Oura Ring 5 体验：一枚替代不了手表的戒指",
+          "link": "https://sspai.com/post/119957"
+        },
+        {
+          "title": "派早报：PICO 发布旗舰 MR 头显 Space Pro、富士推出 X-T6 相机等",
+          "link": "https://sspai.com/post/119930"
+        },
+        {
+          "title": "一日一技｜在 Windows 11 上手动启用新版搜索和运行对话框",
+          "link": "https://sspai.com/post/119918"
+        },
+        {
+          "title": "入门到精通：从今天开始成为感冒专家",
+          "link": "https://sspai.com/post/84574"
+        },
+        {
+          "title": "久违的金属机身，重回 6 英寸的便携感受：Kindle 2026 体验",
+          "link": "https://sspai.com/post/119867"
+        },
+        {
+          "title": "派早报：影石发布 Ace Pro 3、Google 调整 Antigravity 用户条款等",
+          "link": "https://sspai.com/post/119902"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "生命起源新线索，小行星贝努样本首次发现“生命化学零件”",
+          "link": "https://www.ithome.com/1/036/245.htm"
+        },
+        {
+          "title": "2026 字节跳动奖学金名单公布：平均年龄 25 岁，每人 20 万元，首次出现一位本科生",
+          "link": "https://www.ithome.com/1/036/244.htm"
+        },
+        {
+          "title": "OpenAI、苹果、微软、Anthropic 等美国八巨头联合呼吁，尽快迁往 NIST 后量子密码标准",
+          "link": "https://www.ithome.com/1/036/243.htm"
+        },
+        {
+          "title": "OpenAI 称 ChatGPT AI 周活用户超 12 亿，付费用户超过 1 亿",
+          "link": "https://www.ithome.com/1/036/242.htm"
+        },
+        {
+          "title": "蔚来李斌：乐道不会进入 10-15 万市场，坚定 20 万以上区间，明年有战略级新产品",
+          "link": "https://www.ithome.com/1/036/241.htm"
+        },
+        {
+          "title": "像素最高、连拍速度最强的 APS‑C 相机尼康 Z70 发布：首搭转盘操控键，13999 元",
+          "link": "https://www.ithome.com/1/036/240.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "上海创智学院：一群学生，从零训出千亿级开源基模",
+          "link": "https://www.qbitai.com/2026/12/514531.html"
+        },
+        {
+          "title": "太初元碁与北航杭研院共建异构智能计算联合实验室",
+          "link": "https://www.qbitai.com/2026/12/514527.html"
+        },
+        {
+          "title": "刚刚，马斯克AI拿“FSD”直播打《暗黑4》，自动驾驶变自动代打！",
+          "link": "https://www.qbitai.com/2026/12/514522.html"
+        },
+        {
+          "title": "先把名单摆上桌｜12月的成都，藏着中国AI超硬的一张牌",
+          "link": "https://www.qbitai.com/2026/12/514512.html"
+        },
+        {
+          "title": "啥？连影视飓风也开始做benchmark了？",
+          "link": "https://www.qbitai.com/2026/12/514496.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "NSA advises immediate transition to post-quantum cryptography",
+          "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+          "link": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html"
+        },
+        {
+          "title": "Agent harnesses need their eBPF",
+          "link": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/"
+        },
+        {
+          "title": "What to Make of the NSA Advisory",
+          "link": "https://words.filippo.io/nsa-advisory/"
+        },
+        {
+          "title": "The E-ink Computing Challenge",
+          "link": "https://riddle.press/the-e-ink-computing-challenge/"
+        },
+        {
+          "title": "The end of freelance web development",
+          "link": "https://marcarea.com/weblog/2026/11/04/ai-and-me"
+        },
+        {
+          "title": "Jeff Dean's startup raises $1.2B Seed Round",
+          "link": "https://www.discoveryloop.com/blog/our-seed-round/"
+        },
+        {
+          "title": "Nvidia partners with SpaceX to launch datacenters into space",
+          "link": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Nvidia’s head lawyer just made Jensen Huang look even worse",
+          "link": "https://www.theverge.com/policy/1049204/tim-teter-jensen-huang-congress-interview"
+        },
+        {
+          "title": "GameStop is auctioning off the ‘Game Informer Vault’",
+          "link": "https://www.theverge.com/games/1049178/gamestop-game-informer-vault-auction"
+        },
+        {
+          "title": "The iPhone Duo might have more hinge issues",
+          "link": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs"
+        },
+        {
+          "title": "Google Meet’s new ‘Capturing’ badge shows a call is being recorded",
+          "link": "https://www.theverge.com/tech/1049126/google-meet-capturing-badge-call-recorded-transcribed"
+        },
+        {
+          "title": "Cricut’s Joy 2 is $60 off and comes with enough supplies for 150 projects",
+          "link": "https://www.theverge.com/gadgets/1048894/cricut-joy-2-bundle-cyber-monday-2026-deal-sale"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Tiger Global in talks to back India’s BharatPe at a steep valuation cut",
+          "link": "https://techcrunch.com/2026/12/02/tiger-global-in-talks-to-back-indias-bharatpe-at-a-steep-valuation-cut/"
+        },
+        {
+          "title": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
+          "link": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+        },
+        {
+          "title": "AI legal startup Manifest buys a boutique law firm, launching what could be a bigger roll-up trend",
+          "link": "https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/"
+        },
+        {
+          "title": "Apple’s rocky iPhone Duo rollout continues with screen shortage at retail stores",
+          "link": "https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores/"
+        },
+        {
+          "title": "Jeff Dean’s new startup Discovery Loop raises whopping $1.2B seed",
+          "link": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/"
+        }
+      ]
+    }
+  ]
+}
