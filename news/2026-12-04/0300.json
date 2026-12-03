@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-04",
+  "time": "0300",
+  "label": "海外科技资讯快报",
+  "total": 42,
+  "sources": [
+    "Hacker News",
+    "The Verge",
+    "Ars Technica",
+    "Engadget",
+    "InfoQ",
+    "MIT Technology Review",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "Prelude 9B open European model",
+      "link": "https://openeurollm.eu/blog/prelude-announcement",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Amazon and Best Buy are running ‘buy two get one free’ video game sales",
+      "link": "https://www.theverge.com/gadgets/1048206/amazon-best-buy-buy-two-get-one-game-deal-sale",
+      "source": "The Verge"
+    },
+    {
+      "title": "Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing",
+      "link": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Meta won't rule out a phone-like device for Muse AI",
+      "link": "https://www.engadget.com/2335192/meta-wont-rule-out-a-phone-like-device-for-muse-ai/",
+      "source": "Engadget"
+    },
+    {
+      "title": "Devframe: A Framework-Neutral Foundation for Pluggable DevTools",
+      "link": "https://www.infoq.com/news/2026/12/devframe-dev-tools/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ"
+    },
+    {
+      "title": "Rethinking governance for AI at scale",
+      "link": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
+      "source": "MIT Technology Review"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Prelude 9B open European model",
+          "link": "https://openeurollm.eu/blog/prelude-announcement"
+        },
+        {
+          "title": "Laravel for COBOL",
+          "link": "https://github.com/pihedy/laravel-cobol"
+        },
+        {
+          "title": "How Far Behind Are Open-Weight Models?",
+          "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"
+        },
+        {
+          "title": "Cloudflare will be fully post-quantum in 2027",
+          "link": "https://blog.cloudflare.com/project-quantum-leap/"
+        },
+        {
+          "title": "Rex is now available to everyone",
+          "link": "https://www.superlogical.com/updates/rex-available-to-everyone"
+        },
+        {
+          "title": "Post-quantum key exchange in Tailscale v1.106",
+          "link": "https://tailscale.com/blog/pqc-key-exchange"
+        },
+        {
+          "title": "Steller's sea cow: First historical extinction of a marine mammal at human hands",
+          "link": "https://www.nhm.ac.uk/discover/stellers-sea-cow-first-historical-extinction-of-marine-mammal-at-human-hands.html"
+        },
+        {
+          "title": "Launching S3 Wormhole",
+          "link": "https://www.daemonology.net/blog/2026-12-02-Launching-S3-Wormhole.html"
+        },
+        {
+          "title": "This Lady Is Hitting Every Shop in NYC (2024)",
+          "link": "https://annekadet.substack.com/p/locavore"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Amazon and Best Buy are running ‘buy two get one free’ video game sales",
+          "link": "https://www.theverge.com/gadgets/1048206/amazon-best-buy-buy-two-get-one-game-deal-sale"
+        },
+        {
+          "title": "Google tapped the studio behind Monument Valley for its new AI game-making tool",
+          "link": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming"
+        },
+        {
+          "title": "My AI shopping agent failed me on Black Friday",
+          "link": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test"
+        },
+        {
+          "title": "LinkedIn still has a ton of AI posts",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1049640/linkedin-ai-generated-posts-increase"
+        },
+        {
+          "title": "Aura’s best digital photo frame is cheaper than ever ahead of the holidays",
+          "link": "https://www.theverge.com/gadgets/1049415/aura-carver-digital-photo-frame-deal-sale"
+        },
+        {
+          "title": "Xbox’s next Halo game is being built by Fortnite and Call of Duty veterans",
+          "link": "https://www.theverge.com/news/1049267/activision-next-halo-game-methodical-games-xbox"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "items": [
+        {
+          "title": "Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing",
+          "link": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/"
+        },
+        {
+          "title": "Ford issues massive recall after exhaust leaks kill two",
+          "link": "https://arstechnica.com/cars/2026/12/ford-recalls-704000-light-trucks-after-two-deaths-from-carbon-monoxide/"
+        },
+        {
+          "title": "Flock's cameras are everywhere. Its customers are starting to disappear.",
+          "link": "https://arstechnica.com/tech-policy/2026/12/flock-cuts-28-of-its-workforce-as-surveillance-backlash-grows/"
+        },
+        {
+          "title": "Cheaper, better, more efficient? Ford’s next hands-free assist.",
+          "link": "https://arstechnica.com/cars/2026/12/cheaper-better-more-efficient-fords-next-hands-free-assist/"
+        },
+        {
+          "title": "AMD gives Ryzen 8000 lineup a second run with 7 new variants",
+          "link": "https://arstechnica.com/gadgets/2026/12/amd-gives-ryzen-8000-lineup-a-second-run-with-seven-new-variants/"
+        },
+        {
+          "title": "Amazon just broke its own record for the largest launch contract in history",
+          "link": "https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "items": [
+        {
+          "title": "Meta won't rule out a phone-like device for Muse AI",
+          "link": "https://www.engadget.com/2335192/meta-wont-rule-out-a-phone-like-device-for-muse-ai/"
+        },
+        {
+          "title": "YouTube TV's base plan now costs $90 per month after the latest price hike",
+          "link": "https://www.engadget.com/2335101/youtube-tvs-base-plan-now-costs-90-per-month-after-the-latest-price-hike/"
+        },
+        {
+          "title": "Gaia telescope maps thousands of possible exoplanets and 23 new dormant black holes in the Milky Way",
+          "link": "https://www.engadget.com/2334980/gaia-telescope-maps-thousands-of-possible-exoplanets-and-23-new-dormant-black-holes-in-the-milky-way/"
+        },
+        {
+          "title": "Snap Specs review: Standalone AR glasses are neat, all the bugs are not",
+          "link": "https://www.engadget.com/2334218/snap-specs-review/"
+        },
+        {
+          "title": "Motorola Signature 27 review: Technical superiority",
+          "link": "https://www.engadget.com/2334436/motorola-signature-27-review-technical-superiority/"
+        },
+        {
+          "title": "Plaud One review: AI earbuds (almost) done right",
+          "link": "https://www.engadget.com/2331559/plaud-one-review/"
+        }
+      ]
+    },
+    {
+      "name": "InfoQ",
+      "items": [
+        {
+          "title": "Devframe: A Framework-Neutral Foundation for Pluggable DevTools",
+          "link": "https://www.infoq.com/news/2026/12/devframe-dev-tools/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "DigitalOcean MicroVMs Simplify Agentic Workflows with Isolated, Resumable Virtual Machines",
+          "link": "https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Looks Good to Me: Why Judging AI Output Takes Knowledge of Your Own",
+          "link": "https://www.infoq.com/news/2026/12/judging-ai-output/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Article: Beyond Pass Rate: Scoring AI Test Automation on Reliability, Perception, and Intent",
+          "link": "https://www.infoq.com/articles/scoring-ai-test-automation/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "AWS Context Goes Generally Available With Free Shared Graphs for Business Agents",
+          "link": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ]
+    },
+    {
+      "name": "MIT Technology Review",
+      "items": [
+        {
+          "title": "Rethinking governance for AI at scale",
+          "link": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/"
+        },
+        {
+          "title": "Building for two complementary modes of AI work",
+          "link": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/"
+        },
+        {
+          "title": "The Download: A renewables power couple and encryption alarm bells",
+          "link": "https://www.technologyreview.com/2026/12/03/1150629/the-download-wind-solar-renewables-ai-encryption-fears/"
+        },
+        {
+          "title": "How renewables can work together for cheaper power",
+          "link": "https://www.technologyreview.com/2026/12/02/1150434/wind-and-solar-combo/"
+        },
+        {
+          "title": "The Download: Nvidia’s chip smuggling admission and the noise hurting animals",
+          "link": "https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Google’s newest app is a collaborative game builder, Pillowfort",
+          "link": "https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/"
+        },
+        {
+          "title": "Sorry, folks, you might not be your Spotify Wrapped Audio Twin’s twin",
+          "link": "https://techcrunch.com/2026/12/03/sorry-folks-you-might-not-be-your-spotify-wrapped-audio-twins-twin/"
+        },
+        {
+          "title": "‘The board did not ask me to leave,’ Jensen Huang says",
+          "link": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/"
+        },
+        {
+          "title": "Backbone expands into PC gaming and debuts its new PlayStation-style controller",
+          "link": "https://techcrunch.com/2026/12/03/backbone-expands-into-pc-gaming-and-debuts-its-new-playstation-style-controller/"
+        },
+        {
+          "title": "Huang explains why Nvidia banned Megaspeed in June 2025",
+          "link": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/"
+        }
+      ]
+    }
+  ]
+}
