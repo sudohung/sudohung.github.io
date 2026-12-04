@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-04",
+  "time": "1000",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "早报｜防范量子计算破解密码，八家巨头呼吁升级标准/MiniMax M4发布，跑通国产算力训推/曝Meta考虑重新做手机",
+      "link": "https://www.ifanr.com/1698418?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "派早报：微信适配液态玻璃和 iPhone Duo 等",
+      "link": "https://sspai.com/post/119998",
+      "source": "少数派"
+    },
+    {
+      "title": "苹果 CEO 特努斯：微信已为 iPhone Duo 完成进一步优化",
+      "link": "https://www.ithome.com/1/036/744.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "对标200亿美元独角兽Mercor，高阶数据被中国玩家做成了“10倍增长”",
+      "link": "https://www.qbitai.com/2026/12/514545.html",
+      "source": "量子位"
+    },
+    {
+      "title": "NixOS 26.11",
+      "link": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Tesla shareholders lavish praise on Elon Musk and his robots — and avoid SpaceX merger talks",
+      "link": "https://www.theverge.com/transportation/1049833/tesla-shareholder-meeting-spacex-merger-silence",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "早报｜防范量子计算破解密码，八家巨头呼吁升级标准/MiniMax M4发布，跑通国产算力训推/曝Meta考虑重新做手机",
+          "link": "https://www.ifanr.com/1698418?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "2026 苹果年度 App 发布：AI 退居幕后，「古法手搓」获大奖",
+          "link": "https://www.ifanr.com/1698237?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "新王 MiniMax M4 突袭！3T，谁说国模掉队了？",
+          "link": "https://www.ifanr.com/1698206?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "刚刚！微信完美适配 iPhone Duo，终于没有「公摊面积」",
+          "link": "https://www.ifanr.com/1698183?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "跨越油电边界，奔驰造出了一套「最适合奔驰车主」的智能系统",
+          "link": "https://www.ifanr.com/1698142?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "刚刚，OpenAI、Anthropic罕见联手，八大巨头紧急呼吁升级密码体系",
+          "link": "https://www.ifanr.com/1698121?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "派早报：微信适配液态玻璃和 iPhone Duo 等",
+          "link": "https://sspai.com/post/119998"
+        },
+        {
+          "title": "又一年 App Store Awards 年度应用揭晓，我们和获奖开发者聊了聊",
+          "link": "https://sspai.com/post/119984"
+        },
+        {
+          "title": "新玩意 257｜少数派的编辑们最近买了啥？",
+          "link": "https://sspai.com/post/119988"
+        },
+        {
+          "title": "Oura Ring 5 体验：一枚替代不了手表的戒指",
+          "link": "https://sspai.com/post/119957"
+        },
+        {
+          "title": "派早报：PICO 发布旗舰 MR 头显 Space Pro、富士推出 X-T6 相机等",
+          "link": "https://sspai.com/post/119930"
+        },
+        {
+          "title": "一日一技｜在 Windows 11 上手动启用新版搜索和运行对话框",
+          "link": "https://sspai.com/post/119918"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "苹果 CEO 特努斯：微信已为 iPhone Duo 完成进一步优化",
+          "link": "https://www.ithome.com/1/036/744.htm"
+        },
+        {
+          "title": "华为 Mate 90 Air 手机发售：薄至 6.58mm、麒麟 9020 处理器，4999 元起（国补后 4499 元起）",
+          "link": "https://www.ithome.com/1/036/743.htm"
+        },
+        {
+          "title": "TCL 华星 2027 年 IJP OLED 显示器面板爆料：UHD 240Hz、QHD 500Hz 齐上",
+          "link": "https://www.ithome.com/1/036/742.htm"
+        },
+        {
+          "title": "全球限 3 辆：宝马下月将展示 M2 Edition #20，致敬 20 号勒芒赛车",
+          "link": "https://www.ithome.com/1/036/741.htm"
+        },
+        {
+          "title": "美国正式立法放宽电力设施建设监管，特朗普称将赶上中国",
+          "link": "https://www.ithome.com/1/036/739.htm"
+        },
+        {
+          "title": "2027 款 HMD 102 4G 功能机曝光：1.77 英寸彩屏、QVGA 摄像头",
+          "link": "https://www.ithome.com/1/036/738.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "对标200亿美元独角兽Mercor，高阶数据被中国玩家做成了“10倍增长”",
+          "link": "https://www.qbitai.com/2026/12/514545.html"
+        },
+        {
+          "title": "魏牌三车齐发！首款纯电旗舰开启预订，混合固液电池5分钟补能260km",
+          "link": "https://www.qbitai.com/2026/12/514540.html"
+        },
+        {
+          "title": "上海创智学院：一群学生，从零训出千亿级开源基模",
+          "link": "https://www.qbitai.com/2026/12/514531.html"
+        },
+        {
+          "title": "太初元碁与北航杭研院共建异构智能计算联合实验室",
+          "link": "https://www.qbitai.com/2026/12/514527.html"
+        },
+        {
+          "title": "刚刚，马斯克AI拿“FSD”直播打《暗黑4》，自动驾驶变自动代打！",
+          "link": "https://www.qbitai.com/2026/12/514522.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "NixOS 26.11",
+          "link": "https://nixos.org/blog/announcements/2026/nixos-2611/"
+        },
+        {
+          "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+          "link": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
+        },
+        {
+          "title": "How Far Behind Are Open-Weight Models?",
+          "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"
+        },
+        {
+          "title": "Rex is now available to everyone",
+          "link": "https://www.superlogical.com/updates/rex-available-to-everyone"
+        },
+        {
+          "title": "Post-quantum key exchange in Tailscale v1.106",
+          "link": "https://tailscale.com/blog/pqc-key-exchange"
+        },
+        {
+          "title": "macOS 27.3: New \"Accessibility\" Permission Warning",
+          "link": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/"
+        },
+        {
+          "title": "I Quit Big Tech to Build with AI – Both the Doomers and Hype Crowd Are Wrong",
+          "link": "https://drawsolve.com/blog/building-with-ai"
+        },
+        {
+          "title": "Cloudflare will be fully post-quantum in 2027",
+          "link": "https://blog.cloudflare.com/project-quantum-leap/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Tesla shareholders lavish praise on Elon Musk and his robots — and avoid SpaceX merger talks",
+          "link": "https://www.theverge.com/transportation/1049833/tesla-shareholder-meeting-spacex-merger-silence"
+        },
+        {
+          "title": "Silicon Valley, is this your king?",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress"
+        },
+        {
+          "title": "Rumors of the encryption AI apocalypse keep coming",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors"
+        },
+        {
+          "title": "9 big moments from Jensen Huang’s hearing",
+          "link": "https://www.theverge.com/tech/1049951/jensen-huang-congress-testimony-biggest-moments"
+        },
+        {
+          "title": "Congress to Jensen: Seriously?",
+          "link": "https://www.theverge.com/policy/1049918/jensen-huang-nvidia-senate-banking-hearing"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "T. Rowe Price raises $880M for late-stage startups",
+          "link": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/"
+        },
+        {
+          "title": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
+          "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
+        },
+        {
+          "title": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
+          "link": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/"
+        },
+        {
+          "title": "Inference startup Baseten raises $3B at $30B valuation",
+          "link": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/"
+        },
+        {
+          "title": "Trump backs congressional investigation into Nvidia CEO Jensen Huang",
+          "link": "https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/"
+        }
+      ]
+    }
+  ]
+}
