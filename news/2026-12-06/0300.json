@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-06",
+  "time": "0300",
+  "label": "海外科技资讯快报",
+  "total": 43,
+  "sources": [
+    "Hacker News",
+    "The Verge",
+    "Ars Technica",
+    "Engadget",
+    "InfoQ",
+    "MIT Technology Review",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Hallmark’s PlayStation ornament is a great console replica for just $20",
+      "link": "https://www.theverge.com/gadgets/1050844/hallmark-keepsake-sony-playstation-console-ornament-deal-sale",
+      "source": "The Verge"
+    },
+    {
+      "title": "How TikTok turns teenage insecurity into an algorithmic rabbit hole",
+      "link": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "6 products and services Microsoft discontinued in 2026",
+      "link": "https://www.engadget.com/2331681/microsoft-products-services-discontinued-2026/",
+      "source": "Engadget"
+    },
+    {
+      "title": "Google Open-Sources ABFS to Accelerate Development in Large Git Repositories",
+      "link": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ"
+    },
+    {
+      "title": "The Download: Air-breathing satellites and AI’s drug industry takeover",
+      "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
+      "source": "MIT Technology Review"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+          "link": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+          "link": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+        },
+        {
+          "title": "Mistral Vibe: The coding agent for chonky codebases",
+          "link": "https://mistral.ai/products/vibe/"
+        },
+        {
+          "title": "Google Play Integrity locks out alternative operating systems",
+          "link": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems"
+        },
+        {
+          "title": "Why not rewrite ESLint in Rust?",
+          "link": "https://github.com/eslint/eslint/discussions/21626"
+        },
+        {
+          "title": "OpenEMR Electronic Health Record Platform Under Siege",
+          "link": "https://www.vulncheck.com/blog/openemr-under-siege"
+        },
+        {
+          "title": "Reinforcement Learning from Verifiable Rewards (eBook)",
+          "link": "https://rlvrbook.com/"
+        },
+        {
+          "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+          "link": "https://journals.sagepub.com/doi/10.1177/10949968261487442"
+        },
+        {
+          "title": "OpenAI mcpfs: MCP Filesystem Tools",
+          "link": "https://github.com/openai/mcpfs"
+        },
+        {
+          "title": "Just know stuff. (Or, how to achieve success in a machine learning PhD)",
+          "link": "https://kidger.site/thoughts/just-know-stuff/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Hallmark’s PlayStation ornament is a great console replica for just $20",
+          "link": "https://www.theverge.com/gadgets/1050844/hallmark-keepsake-sony-playstation-console-ornament-deal-sale"
+        },
+        {
+          "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
+          "link": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+        },
+        {
+          "title": "Solitaire is having a moment",
+          "link": "https://www.theverge.com/entertainment/1050453/solitaire-games-2026"
+        },
+        {
+          "title": "A great new app for saving almost anything",
+          "link": "https://www.theverge.com/tech/1050578/basicclips-bookmarking-ray-gunn-installer"
+        },
+        {
+          "title": "Chamberlain is giving itself a permanent license to your data and may use it to train AI",
+          "link": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license"
+        },
+        {
+          "title": "TSMC breaks ground on fifth Arizona chipmaking plant",
+          "link": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "items": [
+        {
+          "title": "How TikTok turns teenage insecurity into an algorithmic rabbit hole",
+          "link": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/"
+        },
+        {
+          "title": "California to chatbot-weary customers: Starting in 2027, you can demand a human agent",
+          "link": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/"
+        },
+        {
+          "title": "Canadian moron enrages LA Fire Department, gets nabbed by ICE after social media stunt",
+          "link": "https://arstechnica.com/tech-policy/2026/12/canadian-moron-enrages-la-fire-department-gets-nabbed-by-ice-after-social-media-stunt/"
+        },
+        {
+          "title": "“Unbelievable”: Jensen Huang’s biggest stumbles at the Senate hearing",
+          "link": "https://arstechnica.com/tech-policy/2026/12/10-times-nvidias-jensen-huang-looked-dumb-during-senate-hearing/"
+        },
+        {
+          "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+          "link": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/"
+        },
+        {
+          "title": "Chrome will stop trusting popular HTTPS certificates in March",
+          "link": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "items": [
+        {
+          "title": "6 products and services Microsoft discontinued in 2026",
+          "link": "https://www.engadget.com/2331681/microsoft-products-services-discontinued-2026/"
+        },
+        {
+          "title": "How to set up X-Mouse Button Control on your Windows PC",
+          "link": "https://www.engadget.com/2331680/how-to-set-up-x-mouse-button-controls-windows-pc/"
+        },
+        {
+          "title": "What is the 80-20 charging rule for your phone battery?",
+          "link": "https://www.engadget.com/2331678/phone-battery-80-20-charging-rule-meaning/"
+        },
+        {
+          "title": "The pros and cons of using a Fitbit instead of a full smartwatch",
+          "link": "https://www.engadget.com/2331676/pros-and-cons-using-fitbit-instead-of-full-smartwatch/"
+        },
+        {
+          "title": "5 useful apps you can use on your new Mac mini",
+          "link": "https://www.engadget.com/2331674/useful-mac-mini-apps/"
+        },
+        {
+          "title": "eBay shuts down GameStop's $100 million auction of the Game Informer Vault",
+          "link": "https://www.engadget.com/2337104/ebay-shuts-down-gamestops-100-million-auction-of-the-game-informer-vault/"
+        }
+      ]
+    },
+    {
+      "name": "InfoQ",
+      "items": [
+        {
+          "title": "Google Open-Sources ABFS to Accelerate Development in Large Git Repositories",
+          "link": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Cloudflare Adopts QuePaxa, a Leaderless Consensus Algorithm",
+          "link": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Firefox 159 Enables CSS Scroll-Driven Animations, Completing Baseline Support Across Major Browsers",
+          "link": "https://www.infoq.com/news/2026/12/firefox-159-scroll-animations/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Uber Autoclean Removes 1 Million Lines of Stale Code and 16,000 Feature Flags",
+          "link": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "CircleCI Expands Smarter Testing to Reduce CI/CD Costs and Accelerate AI-Driven Development",
+          "link": "https://www.infoq.com/news/2026/12/circleci-ai-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ]
+    },
+    {
+      "name": "MIT Technology Review",
+      "items": [
+        {
+          "title": "The Download: Air-breathing satellites and AI’s drug industry takeover",
+          "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/"
+        },
+        {
+          "title": "Here’s how AI is hijacking the drug industry from the inside",
+          "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/"
+        },
+        {
+          "title": "Air-breathing engines are in a race for the lowest Earth orbits",
+          "link": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/"
+        },
+        {
+          "title": "Rethinking governance for AI at scale",
+          "link": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/"
+        },
+        {
+          "title": "Building for two complementary modes of AI work",
+          "link": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+          "link": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+        },
+        {
+          "title": "XGIMI Elfin Flip 4K projector review: Impressive  picture quality in a compact package",
+          "link": "https://techcrunch.com/2026/12/05/xgimi-elfin-flip-4k-projector-review-impressive-picture-quality-in-a-compact-package/"
+        },
+        {
+          "title": "Jensen Huang does not recall",
+          "link": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+        },
+        {
+          "title": "Pebble’s $75 ring puts AI agents at your fingertips",
+          "link": "https://techcrunch.com/2026/12/05/pebbles-75-ring-puts-ai-agents-at-your-fingertips/"
+        },
+        {
+          "title": "8 more iPhone Duo apps that put its foldable screen to good use",
+          "link": "https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/"
+        }
+      ]
+    }
+  ]
+}
