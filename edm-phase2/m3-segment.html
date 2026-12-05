@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M3 · 独立 Segment 圈选系统（PRD 原型）</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand-weak:#eff6ff;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b;text-transform:uppercase}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:9px;align-items:center}
+  .rail .avatar{width:26px;height:26px;border-radius:50%;background:#1e293b;display:grid;place-items:center;font-size:11px;color:#93c5fd}
+  .rail .foot small{display:block;color:#64748b;font-size:10.5px}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .tabs{height:48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;gap:4px;padding:0 16px}
+  .tab{height:36px;padding:0 14px;border:0;background:transparent;color:#475569;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
+  .tab.on{color:var(--brand);font-weight:600;border-bottom-color:var(--brand)}
+  .tab .badge{background:#e2e8f0;color:#475569;border-radius:999px;padding:0 6px;font-size:10px}
+  .tab.on .badge{background:#dbeafe;color:#1d4ed8}
+  .toolbar{height:52px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .search{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 10px;font-size:12px;width:230px;outline:none}
+  .search:focus{border-color:var(--brand)}
+  select,input[type=text],input[type=number],input[type=date]{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:12px;background:#fff;color:#334155;outline:none}
+  select:focus,input:focus{border-color:var(--brand)}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:#1d4ed8}
+  .btn.danger{color:var(--danger);border-color:#fecaca}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .spacer{flex:1}
+  .content{flex:1;overflow:auto;padding:16px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat .k{font-size:11px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:700;margin-top:4px}
+  .stat .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:11px;color:var(--muted);text-align:left;font-weight:600;padding:10px 12px;background:#f8fafc;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 12px;border-bottom:1px solid #f1f5f9;font-size:12px;vertical-align:middle}
+  tbody tr:hover{background:#f8fafc;cursor:pointer}
+  tbody tr:last-child td{border-bottom:0}
+  .sname b{display:block;font-size:12.5px}
+  .sname small{color:var(--muted);font-size:10.5px}
+  .pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;white-space:nowrap}
+  .pill.dyn{background:#dbeafe;color:#1d4ed8}
+  .pill.sta{background:#f3e8ff;color:#7e22ce}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.warn{background:#fef3c7;color:#92400e}
+  .pill.arch{background:#e2e8f0;color:#475569}
+  .chip{display:inline-block;padding:1px 6px;border-radius:5px;background:#f1f5f9;color:#475569;font-size:10px;margin-right:4px}
+  .chip.blue{background:#eff6ff;color:#1d4ed8}
+  .chip.green{background:#ecfdf5;color:#047857}
+  .rowacts{display:flex;gap:4px;justify-content:flex-end}
+  .iconbtn{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:13px;color:#475569;display:grid;place-items:center}
+  .iconbtn:hover{background:#f1f5f9}
+
+  /* builder */
+  .builder{display:grid;grid-template-columns:1fr 360px;gap:14px;height:100%;min-height:0}
+  .bcard{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .bhead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bhead input[type=text]{height:32px;width:260px;font-size:13px;font-weight:600}
+  .bbody{padding:14px;overflow:auto;flex:1}
+  .bfoot{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .formrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .formrow label{font-size:11px;color:var(--muted)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;height:30px}
+  .seg button{border:0;background:#fff;padding:0 11px;font-size:11.5px;color:#475569;cursor:pointer}
+  .seg button + button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--brand-weak);color:var(--brand);font-weight:600}
+  .group{border:1px solid #dbeafe;background:#f8fbff;border-radius:9px;padding:8px;margin-bottom:8px}
+  .group.d1{background:#f8fafc;border-color:#e2e8f0}
+  .group.d2{background:#fff;border-color:#e2e8f0}
+  .ghead{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+  .logic{display:inline-flex;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;height:24px}
+  .logic button{border:0;background:#fff;padding:0 9px;font-size:10.5px;color:#475569;cursor:pointer}
+  .logic button + button{border-left:1px solid #e2e8f0}
+  .logic button.on{background:#1d4ed8;color:#fff;font-weight:600}
+  .ghead .glabel{font-size:10.5px;color:var(--muted)}
+  .ghead .spacer{flex:1}
+  .ghead .mini{height:24px;padding:0 8px;font-size:10.5px}
+  .rule{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+  .rule select{height:28px;font-size:11.5px}
+  .rule .obj{width:110px}
+  .rule .fld{width:150px}
+  .rule .op{width:110px}
+  .rule .val{flex:1;min-width:140px}
+  .rule .val input{width:100%;height:28px;font-size:11.5px}
+  .rule .del{width:24px;height:24px;border:0;background:transparent;color:#94a3b8;cursor:pointer;font-size:14px}
+  .rule .del:hover{color:var(--danger)}
+  .summary{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:9px 11px;font-size:11.5px;line-height:1.7;color:#334155}
+  .summary b{color:#1d4ed8}
+  .est{text-align:center;padding:8px 0 4px}
+  .est .num{font-size:34px;font-weight:800;letter-spacing:-.5px}
+  .est .unit{font-size:12px;color:var(--muted);margin-left:4px}
+  .estgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .estcell{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  .estcell .k{font-size:10.5px;color:var(--muted)}
+  .estcell .v{font-size:15px;font-weight:700;margin-top:2px}
+  .progress{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:10px}
+  .progress > i{display:block;height:100%;background:var(--brand);width:0;transition:.15s}
+  .hint{font-size:10.5px;color:var(--muted);line-height:1.6}
+  .rules{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:9px 11px;font-size:11px;line-height:1.65}
+  .kv{display:grid;grid-template-columns:100px 1fr;gap:5px 8px;font-size:11.5px}
+  .kv span:nth-child(odd){color:var(--muted)}
+  .kv code{background:#f8fafc;padding:1px 5px;border-radius:4px;font-size:10.5px;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+
+  /* drawer/modal/api */
+  .drawer{position:fixed;top:0;right:0;height:100%;width:540px;background:#fff;border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(15,23,42,.12);transform:translateX(105%);transition:.2s;z-index:30;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .dhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:10px}
+  .dhead h3{margin:0;font-size:15px}
+  .dhead p{margin:3px 0 0;color:var(--muted);font-size:11px}
+  .dbody{overflow:auto;padding:14px 16px 24px;flex:1}
+  .sec{margin-bottom:16px}
+  .sec h4{margin:0 0 7px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .vrow{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:11.5px}
+  .vrow .no{font-weight:700;width:42px;margin-right:6px}
+  .vrow .meta{flex:1;color:var(--muted);font-size:10.5px}
+  .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:24px}
+  .modal-back.open{display:flex}
+  .modal{background:#fff;border-radius:12px;width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+  .mh{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .mh h3{margin:0;font-size:14px}
+  .mb{padding:16px;overflow:auto}
+  .mf{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+  .toast{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:8px;z-index:60}
+  .toast > div{background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+  .toast > div.ok{background:#15803d}
+  .toast > div.warn{background:#b45309}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .fcard h4{margin:0;font-size:13px}
+  .fcard .tag{align-self:flex-start;font-size:10px;background:#eff6ff;color:#1d4ed8;padding:2px 7px;border-radius:5px}
+  .fcard pre{margin:0;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:9px;font-size:10px;line-height:1.5;overflow:auto;flex:1;max-height:300px;white-space:pre-wrap;word-break:break-all}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="logo"><span class="mark">XP</span><b>XPENG CRM</b></div>
+    <div class="group">Main</div>
+    <a href="#">▦ 工作台</a>
+    <a href="#">◎ 线索 / 商机</a>
+    <a href="#">☺ 客户</a>
+    <a href="#">◈ 试驾</a>
+    <div class="group">Marketing</div>
+    <a href="#">✉ 邮件营销</a>
+    <a href="#" class="active">◍ 人群 Segment</a>
+    <a href="#">◔ 自动化触发器</a>
+    <div class="group">Insights</div>
+    <a href="#">▤ 报表</a>
+    <div class="foot"><span class="avatar">YH</span><div>伍耀鸿<small>Marketing Ops</small></div></div>
+  </aside>
+
+  <div class="main">
+    <div class="crumb">营销中心 <span>/</span> 基础能力 <span>/</span> <b>人群 Segment</b>
+      <span style="margin-left:auto;color:#94a3b8">Demo · 不实现计算引擎，人数为模拟估算</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="list">人群列表 <span class="badge" id="tabCount">0</span></button>
+      <button class="tab" data-tab="builder">新建 / 编辑人群</button>
+      <button class="tab" data-tab="api">对外复用 API</button>
+    </div>
+
+    <!-- 列表 -->
+    <div id="view-list" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="toolbar">
+        <input class="search" id="segSearch" placeholder="搜索人群名称 / 编码" />
+        <select id="segType"><option value="">全部类型</option><option value="DYNAMIC">动态人群</option><option value="STATIC">静态快照</option></select>
+        <select id="segStatus"><option value="">全部状态</option><option value="ACTIVE">生效中</option><option value="DRAFT">草稿</option><option value="ARCHIVED">已归档</option></select>
+        <select id="segSource"><option value="">全部数据源</option><option value="CRM_LEAD">CRM 线索</option><option value="CRM_CUSTOMER">CRM 客户</option><option value="CRM_CONTACT">CRM 联系人</option><option value="CHEETAH">猎豹</option><option value="DMP">DMP</option></select>
+        <div class="spacer"></div>
+        <button class="btn" id="btnRefreshAll">↻ 刷新全部动态人群</button>
+        <button class="btn primary" id="btnNewSeg">+ 新建人群</button>
+      </div>
+      <div class="content">
+        <div class="stats">
+          <div class="stat"><div class="k">人群总数</div><div class="v" id="stTotal">0</div><div class="s">跨 5 个数据源</div></div>
+          <div class="stat"><div class="k">动态人群</div><div class="v" id="stDyn">0</div><div class="s">按策略自动重算</div></div>
+          <div class="stat"><div class="k">静态快照</div><div class="v" id="stSta">0</div><div class="s">保存时冻结成员</div></div>
+          <div class="stat"><div class="k">渠道引用</div><div class="v" id="stRef">0</div><div class="s">Email / SMS / 外呼</div></div>
+        </div>
+        <div class="panel">
+          <table>
+            <thead><tr>
+              <th style="width:26%">人群</th><th>类型</th><th>数据源</th><th>命中人数</th>
+              <th>版本</th><th>刷新策略</th><th>渠道复用</th><th>状态</th><th style="width:96px;text-align:right">操作</th>
+            </tr></thead>
+            <tbody id="segBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 构建器 -->
+    <div id="view-builder" style="display:none;flex:1;min-height:0;padding:14px">
+      <div class="builder">
+        <div class="bcard">
+          <div class="bhead">
+            <input type="text" id="bName" placeholder="人群名称，如：近30天试驾完成（EU）" />
+            <div class="seg" id="bTypeSeg">
+              <button data-type="DYNAMIC" class="on">动态人群</button>
+              <button data-type="STATIC">静态快照</button>
+            </div>
+            <select id="bPolicy" title="刷新策略"><option value="REALTIME">每次请求实时计算</option><option value="EVERY_6H">每 6 小时</option><option value="DAILY">每日 02:00</option><option value="MANUAL">仅手动刷新</option></select>
+            <select id="bSource" title="主数据源"><option value="CRM_LEAD">CRM 线索</option><option value="CRM_CUSTOMER">CRM 客户</option><option value="CRM_CONTACT">CRM 联系人（门店客户）</option><option value="CHEETAH">猎豹</option><option value="DMP">DMP</option></select>
+          </div>
+          <div class="bbody">
+            <div class="formrow">
+              <label>数据源（可多选）</label>
+              <span class="chip blue">CRM 线索</span><span class="chip blue">CRM 客户</span><span class="chip blue">CRM 联系人</span>
+              <span class="chip">猎豹（P1）</span><span class="chip">DMP（P1）</span>
+              <span class="hint" style="margin-left:auto">去重口径：email（小写）；同一人多渠道只保留 1 条</span>
+            </div>
+            <div id="tree"></div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn" id="btnAddRule">+ 添加条件</button>
+              <button class="btn" id="btnAddGroup">+ 添加条件组（嵌套）</button>
+            </div>
+            <div style="margin-top:14px">
+              <div class="hint" style="margin-bottom:5px">条件摘要</div>
+              <div class="summary" id="summary">—</div>
+            </div>
+            <div class="rules" style="margin-top:12px">
+              合规过滤（强制，不可关闭）：排除 <b>anonymize_flag=1</b>；要求 <b>privacy_policy_agreement=1</b>；
+              生成人群时标记 <b>subscription_agreement</b>，发送前由渠道再按营销同意过滤。
+            </div>
+          </div>
+          <div class="bfoot">
+            <button class="btn" id="btnSaveDraft">保存草稿</button>
+            <button class="btn primary" id="btnSaveSeg">保存人群</button>
+            <span class="spacer"></span>
+            <span class="hint" id="bStatus">未保存</span>
+          </div>
+        </div>
+
+        <div class="bcard" style="min-height:0">
+          <div class="bhead" style="display:block">
+            <div style="font-size:12.5px;font-weight:700">预估命中</div>
+            <div class="hint" style="margin-top:2px">基于当前条件模拟，不调用计算引擎</div>
+          </div>
+          <div class="bbody" style="display:flex;flex-direction:column">
+            <div class="est">
+              <div class="num" id="estNum">—</div>
+              <div class="unit">人（去重后）</div>
+            </div>
+            <div class="progress"><i id="estBar"></i></div>
+            <div class="hint" id="estHint" style="text-align:center;margin-top:6px">点击「预估人数」开始</div>
+            <div class="estgrid">
+              <div class="estcell"><div class="k">邮箱可触达</div><div class="v" id="estEmail">—</div></div>
+              <div class="estcell"><div class="k">手机可触达</div><div class="v" id="estPhone">—</div></div>
+              <div class="estcell"><div class="k">条件数</div><div class="v" id="estRules">0</div></div>
+              <div class="estcell"><div class="k">预计耗时</div><div class="v" id="estCost">—</div></div>
+            </div>
+            <button class="btn primary" id="btnEstimate" style="margin-top:12px;justify-content:center">预估人数</button>
+            <div style="margin-top:16px">
+              <div class="hint" style="margin-bottom:5px">版本与消费</div>
+              <div class="kv">
+                <span>segmentId</span><code id="kSegId">保存后生成</code>
+                <span>versionId</span><code id="kVerId">—</code>
+                <span>消费方</span><span>Email / SMS / 外呼</span>
+                <span>预留 API</span><code>reserve → commit / release</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- API -->
+    <div id="view-api" style="display:none;flex:1;overflow:auto;padding:16px">
+      <div class="flow">
+        <div class="fcard">
+          <span class="tag">定义与预估</span>
+          <h4>① 创建 / 预估 / 查询</h4>
+          <pre>POST /segment/create
+{
+  "name": "近30天试驾完成（EU）",
+  "type": "DYNAMIC",
+  "sourceCodes": ["CRM_LEAD","CRM_TESTDRIVE"],
+  "condition": {
+    "logic": "AND",
+    "rules": [
+      { "object":"lead", "field":"stage", "op":"in", "value":[50] },
+      { "object":"testdrive", "field":"status", "op":"=", "value":4 },
+      { "logic":"OR", "rules":[
+        { "object":"customer","field":"countryCode","op":"in","value":["GB","DE"] },
+        { "object":"contact","field":"storeCountryCode","op":"in","value":["GB","DE"] }
+      ]}
+    ]
+  },
+  "refreshPolicy": "EVERY_6H"
+}
+→ { "segmentId":"seg_2001" }
+
+POST /segment/estimate
+{ "condition": {...}, "sourceCodes": [...] }
+→ { "estimateId":"est_1", "status":"RUNNING" }
+GET /segment/estimate/{id}
+→ { "status":"DONE", "total":12840,
+    "reachableEmail":11920, "reachablePhone":9840 }
+
+POST /segment/list  { keyword, type, status, page }
+GET  /segment/{segmentId}
+→ { 定义, currentVersionId, memberCount, lastRefresh }</pre>
+        </div>
+        <div class="fcard">
+          <span class="tag">成员与版本</span>
+          <h4>② 成员 / 刷新 / 版本</h4>
+          <pre>POST /segment/{id}/refresh
+{ "trigger":"MANUAL" }
+→ { "taskId":"t_1", "versionId":"seg_2001_v6" }
+
+POST /segment/{id}/members/page
+{ "versionId":"seg_2001_v6",
+  "identityType":"EMAIL",
+  "page":1, "pageSize":100 }
+→ { "total":12840, "items":[
+    { "identityHash":"sha256:...",
+      "identityMasked":"a***@x.com",
+      "countryCode":"GB",
+      "sourceMemberId":"opp_88" }] }
+
+GET /segment/{id}/versions
+→ [ { "versionId":"v6","memberCount":12840,
+      "createdAt":"...","status":"READY" } ]
+
+说明：动态人群按 refreshPolicy 自动生成新
+version；静态人群仅在保存/手动刷新时生成。
+渠道永远引用 versionId，不引用可变当前态。</pre>
+        </div>
+        <div class="fcard">
+          <span class="tag">渠道消费</span>
+          <h4>③ 预留 / 提交 / 释放</h4>
+          <pre>POST /segment/reserve
+{ "segmentId":"seg_2001",
+  "versionId":"seg_2001_v6",   // 可空=取当前
+  "channelCode":"EMAIL",
+  "bizType":"CAMPAIGN",
+  "bizId":"camp_8821",
+  "expectCount":12000 }
+→ { "reservationId":"rsv_1",
+    "versionId":"seg_2001_v6",
+    "expireAt":"2026-12-05T12:00:00Z" }
+
+POST /segment/commit
+{ "reservationId":"rsv_1", "consumedCount":11800 }
+POST /segment/release
+{ "reservationId":"rsv_1", "reason":"USER_CANCEL" }
+
+渠道取人：
+- EMail：按 EMAIL 身份取人 + 营销同意过滤
+- SMS：按 PHONE 身份取人 + 频控
+- 外呼：按 PHONE 身份 + 呼叫时段
+
+同一 version 可被 N 个渠道/N 个活动引用，
+通过 reservation 做并发配额与幂等。</pre>
+        </div>
+      </div>
+      <div class="rules" style="margin-top:12px">
+        契约原则：① 渠道只依赖 <b>segmentId + versionId</b>，不直连 CRM 表；② 人群身份只用
+        <b>email / phone / hash</b>，不做跨类型合并；③ 退订/匿名化由渠道发送前二次过滤；
+        ④ 猎豹 / DMP 通过 <b>SegmentSourceAdapter</b> SPI 接入，不改核心。
+      </div>
+    </div>
+  </div>
+
+  <!-- 详情抽屉 -->
+  <aside class="drawer" id="drawer">
+    <div class="dhead">
+      <div style="flex:1"><h3 id="dTitle">人群</h3><p id="dMeta">—</p></div>
+      <button class="iconbtn" id="btnCloseDrawer">×</button>
+    </div>
+    <div class="dbody">
+      <div class="sec">
+        <h4>条件摘要</h4>
+        <div class="summary" id="dSummary">—</div>
+      </div>
+      <div class="sec">
+        <h4>版本历史</h4>
+        <div id="dVersions"></div>
+      </div>
+      <div class="sec">
+        <h4>刷新日志</h4>
+        <div id="dLogs"></div>
+      </div>
+      <div class="sec">
+        <h4>渠道复用</h4>
+        <div id="dChannels"></div>
+      </div>
+      <div class="sec">
+        <h4>人群信息</h4>
+        <div class="kv" id="dKv"></div>
+      </div>
+      <div class="sec" style="display:flex;gap:6px">
+        <button class="btn primary" id="dRefresh">立即刷新</button>
+        <button class="btn" id="dCopy">复制人群</button>
+        <button class="btn danger" id="dArchive">归档</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 保存弹窗 -->
+  <div class="modal-back" id="saveModal">
+    <div class="modal">
+      <div class="mh"><h3>保存人群</h3><div class="spacer"></div><button class="iconbtn" data-close="saveModal">×</button></div>
+      <div class="mb">
+        <div class="kv" style="margin-bottom:12px">
+          <span>名称</span><b id="smName">—</b>
+          <span>类型</span><span id="smType">—</span>
+          <span>预估人数</span><b id="smCount">—</b>
+          <span>刷新策略</span><span id="smPolicy">—</span>
+        </div>
+        <div class="rules">静态快照：保存时冻结成员，后续需手动刷新；动态人群：按策略重算并生成新版本。渠道只引用 versionId。</div>
+      </div>
+      <div class="mf"><button class="btn" data-close="saveModal">取消</button><button class="btn primary" id="btnConfirmSave">确认保存</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const $ = (s)=>document.querySelector(s);
+  const $$ = (s)=>[...document.querySelectorAll(s)];
+  const el=(t,c,h)=>{const n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n;};
+  function toast(t,k){const b=$('#toast');const d=el('div',k||'',t);b.appendChild(d);setTimeout(()=>d.remove(),2600);}
+  function fmt(n){return n==null?'—':Number(n).toLocaleString('en-US');}
+
+  /* ---------- 字段目录 ---------- */
+  const FIELDS = {
+    lead: { label:'线索 / 商机', fields:{
+      stage:{label:'阶段',type:'enum',options:[['10','待分配'],['20','待跟进'],['30','跟进中'],['40','已预约试驾'],['50','试驾完成'],['60','已下单'],['80','暂败'],['90','无效']]},
+      stageCategory:{label:'阶段大类',type:'enum',options:[['1','线索'],['2','商机']]},
+      status:{label:'状态',type:'enum',options:[['1','正常'],['2','已转化'],['3','已关闭']]},
+      sourceType:{label:'来源类型',type:'number'},
+      vehicleSeries:{label:'意向车系',type:'enum',options:[['G6','G6'],['G9','G9'],['G9L','G9L'],['P7','P7'],['X9','X9']]},
+      rating:{label:'评级',type:'enum',options:[['1','A'],['2','B'],['3','C'],['4','D']]},
+      testdriveInterest:{label:'试驾意向',type:'enum',options:[['1','高'],['2','中'],['3','低']]},
+      ownerOrgId:{label:'所属门店/组织',type:'string'},
+      createTime:{label:'创建时间',type:'date'},
+      lastFollowTime:{label:'最近跟进时间',type:'date'}
+    }},
+    customer: { label:'客户', fields:{
+      countryCode:{label:'国家',type:'enum',options:[['GB','英国'],['DE','德国'],['FR','法国'],['NL','荷兰'],['ES','西班牙']]},
+      cityCode:{label:'城市',type:'string'},
+      gender:{label:'性别',type:'enum',options:[['1','男'],['2','女'],['0','未知']]},
+      age:{label:'年龄',type:'number'},
+      customerSourceCode:{label:'客户来源',type:'string'},
+      subscriptionAgreement:{label:'营销订阅同意',type:'boolean'},
+      privacyPolicyAgreement:{label:'隐私协议同意',type:'boolean'},
+      createTime:{label:'创建时间',type:'date'}
+    }},
+    contact: { label:'联系人（门店客户）', fields:{
+      storeCountryCode:{label:'门店国家',type:'enum',options:[['GB','英国'],['DE','德国'],['FR','法国'],['NL','荷兰'],['ES','西班牙']]},
+      storeId:{label:'门店',type:'string'},
+      stage:{label:'门店客户阶段',type:'number'},
+      gender:{label:'性别',type:'enum',options:[['1','男'],['2','女'],['0','未知']]},
+      age:{label:'年龄',type:'number'},
+      anonymizeFlag:{label:'是否匿名化',type:'boolean'},
+      createTime:{label:'创建时间',type:'date'}
+    }},
+    testdrive: { label:'试驾', fields:{
+      status:{label:'试驾状态',type:'enum',options:[['1','已预约'],['2','已确认'],['6','进行中'],['4','已完成'],['5','已取消'],['7','已逾期']]},
+      driveType:{label:'试驾类型',type:'enum',options:[['1','到店'],['2','上门']]},
+      vehicleSeriesCode:{label:'试驾车系',type:'enum',options:[['G6','G6'],['G9','G9'],['G9L','G9L'],['P7','P7'],['X9','X9']]},
+      bookedStartTime:{label:'预约开始时间',type:'date'},
+      actualEndTime:{label:'实际结束时间',type:'date'},
+      category:{label:'试驾类别',type:'number'}
+    }},
+    behavior: { label:'行为事件', fields:{
+      followEvent:{label:'事件类型',type:'enum',options:[['10','线索跟进'],['13','试驾预约'],['15','试驾确认'],['20','试驾完成回访'],['30','试驾取消'],['50','邮件打开'],['60','邮件点击']]},
+      times:{label:'发生次数',type:'number'},
+      windowDays:{label:'最近 N 天',type:'number'}
+    }}
+  };
+  const OPS = {
+    enum:[['=','等于'],['!=','不等于'],['in','属于'],['not_in','不属于']],
+    string:[['=','等于'],['!=','不等于'],['contains','包含'],['not_contains','不包含'],['empty','为空']],
+    number:[['=','等于'],['!=','不等于'],['gt','大于'],['gte','大于等于'],['lt','小于'],['lte','小于等于'],['between','介于']],
+    date:[['last_n','最近 N 天'],['before','早于'],['after','晚于'],['between','介于']],
+    boolean:[['is_true','是'],['is_false','否']],
+    behavior:[['happened','发生过'],['not_happened','未发生'],['times_gte','次数 ≥'],['last_n','最近 N 天发生过']]
+  };
+
+  /* ---------- 初始数据 ---------- */
+  const state = {
+    segments: [
+      { id:'seg_2001', name:'近30天试驾完成（EU）', type:'DYNAMIC', sources:['CRM_LEAD','CRM_TESTDRIVE'],
+        count:12840, email:11920, phone:9840, status:'ACTIVE', version:6, policy:'每 6 小时',
+        channels:['EMAIL','SMS'], updatedAt:'2026-12-04 18:20',
+        condition:{logic:'AND',rules:[
+          {object:'lead',field:'stage',op:'=',value:'50'},
+          {object:'testdrive',field:'status',op:'=',value:'4'},
+          {logic:'OR',rules:[
+            {object:'customer',field:'countryCode',op:'in',value:'GB,DE,FR'},
+            {object:'contact',field:'storeCountryCode',op:'in',value:'GB,DE,FR'}
+          ]}
+        ]},
+        versions:[{v:6,count:12840,at:'2026-12-04 18:20',status:'READY'},{v:5,count:12410,at:'2026-12-04 12:20',status:'READY'},{v:4,count:11980,at:'2026-12-04 06:20',status:'READY'}],
+        logs:[{at:'2026-12-04 18:20',trigger:'SCHEDULE',cost:'42s',result:'OK'},{at:'2026-12-04 12:20',trigger:'SCHEDULE',cost:'39s',result:'OK'}]
+      },
+      { id:'seg_2002', name:'高意向未下单（G9L）', type:'DYNAMIC', sources:['CRM_LEAD'],
+        count:3760, email:3540, phone:2910, status:'ACTIVE', version:3, policy:'每次请求实时',
+        channels:['EMAIL'], updatedAt:'2026-12-05 09:10',
+        condition:{logic:'AND',rules:[
+          {object:'lead',field:'vehicleSeries',op:'=',value:'G9L'},
+          {object:'lead',field:'rating',op:'in',value:'1,2'},
+          {object:'lead',field:'stage',op:'not_in',value:'60,80,90'}
+        ]},
+        versions:[{v:3,count:3760,at:'2026-12-05 09:10',status:'READY'}],
+        logs:[{at:'2026-12-05 09:10',trigger:'REALTIME',cost:'<1s',result:'OK'}]
+      },
+      { id:'seg_2003', name:'12月打开未点击（Newsletter）', type:'STATIC', sources:['CRM_LEAD'],
+        count:5820, email:5820, phone:0, status:'ACTIVE', version:1, policy:'手动刷新',
+        channels:['EMAIL'], updatedAt:'2026-12-01 10:00',
+        condition:{logic:'AND',rules:[
+          {object:'behavior',field:'followEvent',op:'=',value:'50'},
+          {object:'behavior',field:'windowDays',op:'last_n',value:'30'},
+          {logic:'AND',rules:[{object:'behavior',field:'followEvent',op:'not_happened',value:'60'}]}
+        ]},
+        versions:[{v:1,count:5820,at:'2026-12-01 10:00',status:'READY'}],
+        logs:[{at:'2026-12-01 10:00',trigger:'MANUAL',cost:'18s',result:'OK'}]
+      },
+      { id:'seg_2004', name:'英国订阅客户（全量）', type:'DYNAMIC', sources:['CRM_CUSTOMER'],
+        count:45210, email:43880, phone:31200, status:'ACTIVE', version:12, policy:'每日 02:00',
+        channels:['EMAIL','SMS','OUTBOUND'], updatedAt:'2026-12-05 02:00',
+        condition:{logic:'AND',rules:[
+          {object:'customer',field:'countryCode',op:'=',value:'GB'},
+          {object:'customer',field:'subscriptionAgreement',op:'is_true',value:''}
+        ]},
+        versions:[{v:12,count:45210,at:'2026-12-05 02:00',status:'READY'},{v:11,count:44890,at:'2026-12-04 02:00',status:'READY'}],
+        logs:[{at:'2026-12-05 02:00',trigger:'SCHEDULE',cost:'2m10s',result:'OK'}]
+      },
+      { id:'seg_2005', name:'已退订黑名单（内部）', type:'STATIC', sources:['CRM_CUSTOMER'],
+        count:1930, email:1930, phone:0, status:'ACTIVE', version:1, policy:'手动刷新',
+        channels:[], updatedAt:'2026-11-20 15:30',
+        condition:{logic:'AND',rules:[{object:'customer',field:'subscriptionAgreement',op:'is_false',value:''}]},
+        versions:[{v:1,count:1930,at:'2026-11-20 15:30',status:'READY'}],
+        logs:[{at:'2026-11-20 15:30',trigger:'MANUAL',cost:'9s',result:'OK'}]
+      },
+      { id:'seg_2006', name:'DMP 高净值人群（灰度）', type:'DYNAMIC', sources:['DMP'],
+        count:0, email:0, phone:0, status:'DRAFT', version:0, policy:'仅手动刷新',
+        channels:[], updatedAt:'2026-12-03 16:40',
+        condition:{logic:'AND',rules:[{object:'lead',field:'rating',op:'=',value:'1'}]},
+        versions:[], logs:[]
+      }
+    ],
+    tree: null,
+    editingType:'DYNAMIC',
+    estimate:null,
+    selected:null
+  };
+
+  function defaultTree(){
+    return {logic:'AND',rules:[
+      {object:'lead',field:'stage',op:'in',value:'50'},
+      {object:'testdrive',field:'status',op:'=',value:'4'},
+      {logic:'OR',rules:[
+        {object:'customer',field:'countryCode',op:'in',value:'GB,DE'},
+        {object:'contact',field:'storeCountryCode',op:'in',value:'GB,DE'}
+      ]}
+    ]};
+  }
+  state.tree = defaultTree();
+
+  /* ---------- Tabs ---------- */
+  $$('.tab').forEach(t=>t.addEventListener('click',()=>{
+    $$('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+    const tab=t.dataset.tab;
+    $('#view-list').style.display = tab==='list'?'flex':'none';
+    $('#view-builder').style.display = tab==='builder'?'block':'none';
+    $('#view-api').style.display = tab==='api'?'block':'none';
+  }));
+  $('#btnNewSeg').addEventListener('click',()=>{
+    state.tree=defaultTree(); state.estimate=null; $('#bName').value='';
+    $('#kSegId').textContent='保存后生成'; $('#kVerId').textContent='—';
+    $('#estNum').textContent='—'; $('#estEmail').textContent='—'; $('#estPhone').textContent='—';
+    $('#estRules').textContent='0'; $('#estCost').textContent='—';
+    $('#bStatus').textContent='未保存';
+    $$('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelector('.tab[data-tab="builder"]').classList.add('on');
+    $('#view-list').style.display='none'; $('#view-builder').style.display='block'; $('#view-api').style.display='none';
+    renderTree();
+  });
+
+  /* ---------- 条件树 ---------- */
+  function fieldDef(obj,field){ return FIELDS[obj] && FIELDS[obj].fields[field]; }
+  function opsFor(rule,def){ return rule.object==='behavior' ? OPS.behavior : opList(def); }
+  function opList(def){
+    if(!def) return OPS.string;
+    if(def.type==='enum') return OPS.enum;
+    if(def.type==='number') return OPS.number;
+    if(def.type==='date') return OPS.date;
+    if(def.type==='boolean') return OPS.boolean;
+    return OPS.string;
+  }
+  function renderTree(){
+    const box=$('#tree'); box.innerHTML='';
+    box.appendChild(buildGroup(state.tree,0,true));
+    updateSummary();
+  }
+  function buildGroup(group, depth, isRoot){
+    const g=el('div','group'+(depth?' d'+Math.min(depth,2):''));
+    const head=el('div','ghead');
+    const logic=el('div','logic');
+    ['AND','OR'].forEach(l=>{
+      const b=el('button',group.logic===l?'on':'',l);
+      b.addEventListener('click',()=>{ group.logic=l; renderTree(); });
+      logic.appendChild(b);
+    });
+    head.appendChild(logic);
+    head.appendChild(el('span','glabel', isRoot?'根条件组':'嵌套条件组'));
+    head.appendChild(el('span','spacer'));
+    const addR=el('button','btn mini','+ 条件');
+    addR.addEventListener('click',()=>{
+      group.rules.push(newRule());
+      renderTree();
+    });
+    const addG=el('button','btn mini','+ 条件组');
+    addG.addEventListener('click',()=>{
+      group.rules.push({logic:'AND',rules:[newRule()]});
+      renderTree();
+    });
+    head.appendChild(addR); head.appendChild(addG);
+    if(!isRoot){
+      const del=el('button','btn mini danger','×');
+      del.addEventListener('click',()=>{ removeNode(group); renderTree(); });
+      head.appendChild(del);
+    }
+    g.appendChild(head);
+
+    group.rules.forEach(rule=>{
+      if(rule.rules){ g.appendChild(buildGroup(rule,depth+1,false)); }
+      else { g.appendChild(buildRule(rule,group)); }
+    });
+    return g;
+  }
+  function newRule(){ return {object:'lead',field:'stage',op:'in',value:'10'}; }
+  let removeTarget=null;
+  function removeNode(node){
+    // 深度查找并移除
+    (function walk(g){
+      g.rules = g.rules.filter(r=>r!==node);
+      g.rules.forEach(r=>{ if(r.rules) walk(r); });
+    })(state.tree);
+  }
+  function buildRule(rule,parentGroup){
+    const row=el('div','rule');
+    const objSel=el('select','obj');
+    Object.entries(FIELDS).forEach(([k,v])=>{
+      const o=el('option',null,v.label); o.value=k; if(rule.object===k)o.selected=true; objSel.appendChild(o);
+    });
+    objSel.addEventListener('change',()=>{
+      rule.object=objSel.value;
+      const first=Object.keys(FIELDS[rule.object].fields)[0];
+      rule.field=first; rule.op=opsFor(rule,fieldDef(rule.object,first))[0][0]; rule.value='';
+      renderTree();
+    });
+    row.appendChild(objSel);
+
+    const fldSel=el('select','fld');
+    Object.entries(FIELDS[rule.object].fields).forEach(([k,v])=>{
+      const o=el('option',null,v.label); o.value=k; if(rule.field===k)o.selected=true; fldSel.appendChild(o);
+    });
+    fldSel.addEventListener('change',()=>{
+      rule.field=fldSel.value; rule.op=opsFor(rule,fieldDef(rule.object,rule.field))[0][0]; rule.value='';
+      renderTree();
+    });
+    row.appendChild(fldSel);
+
+    const def=fieldDef(rule.object,rule.field);
+    const opSel=el('select','op');
+    opsFor(rule,def).forEach(([k,v])=>{
+      const o=el('option',null,v); o.value=k; if(rule.op===k)o.selected=true; opSel.appendChild(o);
+    });
+    opSel.addEventListener('change',()=>{ rule.op=opSel.value; renderTree(); });
+    row.appendChild(opSel);
+
+    const valWrap=el('div','val');
+    valWrap.appendChild(buildValue(rule,def));
+    row.appendChild(valWrap);
+
+    const del=el('button','del','×');
+    del.title='删除条件';
+    del.addEventListener('click',()=>{
+      parentGroup.rules=parentGroup.rules.filter(r=>r!==rule);
+      renderTree();
+    });
+    row.appendChild(del);
+    return row;
+  }
+  function buildValue(rule,def){
+    if(rule.op==='empty'||rule.op==='is_true'||rule.op==='is_false'||rule.op==='happened'||rule.op==='not_happened'){
+      const s=el('span','hint','—');
+      return s;
+    }
+    if(def && def.type==='enum' && (rule.op==='='||rule.op==='!=')){
+      const sel=el('select'); sel.style.width='100%'; sel.style.height='28px';
+      const empty=el('option',null,'请选择'); empty.value=''; sel.appendChild(empty);
+      def.options.forEach(([v,l])=>{ const o=el('option',null,l); o.value=v; if(String(rule.value)===v)o.selected=true; sel.appendChild(o); });
+      sel.addEventListener('change',()=>{ rule.value=sel.value; updateSummary(); });
+      return sel;
+    }
+    if(def && def.type==='boolean'){
+      const sel=el('select'); sel.style.width='100%'; sel.style.height='28px';
+      [['','请选择'],['1','是'],['0','否']].forEach(([v,l])=>{ const o=el('option',null,l); o.value=v; if(String(rule.value)===v)o.selected=true; sel.appendChild(o); });
+      sel.addEventListener('change',()=>{ rule.value=sel.value; updateSummary(); });
+      return sel;
+    }
+    const inp=el('input'); inp.type = (def&&def.type==='number')?'number':'text';
+    inp.placeholder = placeholderFor(rule,def);
+    inp.value = rule.value==null?'':rule.value;
+    inp.addEventListener('input',()=>{ rule.value=inp.value; updateSummary(); });
+    return inp;
+  }
+  function placeholderFor(rule,def){
+    if(rule.op==='last_n') return 'N 天，如 30';
+    if(rule.op==='between') return '最小值,最大值';
+    if(rule.op==='times_gte') return '次数，如 2';
+    if(def&&def.type==='enum') return '多个值用逗号分隔，如 GB,DE';
+    if(def&&def.type==='date') return 'YYYY-MM-DD';
+    return '输入值';
+  }
+
+  /* ---------- 摘要与统计 ---------- */
+  function ruleText(r){
+    if(r.rules) return '('+groupText(r)+')';
+    const def=fieldDef(r.object,r.field);
+    const objLabel=FIELDS[r.object]?FIELDS[r.object].label:r.object;
+    const fLabel=def?def.label:r.field;
+    const opLabel=(opsFor(r,def).find(x=>x[0]===r.op)||['',''])[1];
+    let val=r.value;
+    if(def&&def.type==='enum'&&def.options&&r.value){
+      val=String(r.value).split(',').map(v=>{const hit=def.options.find(x=>x[0]===String(v));return hit?hit[1]:v;}).join('、');
+    }
+    if(r.op==='is_true'||r.op==='is_false'||r.op==='happened'||r.op==='not_happened'||r.op==='empty') val='';
+    return objLabel+'.'+fLabel+' <b>'+opLabel+'</b>'+(val!==''?' ['+val+']':'');
+  }
+  function groupText(g){
+    return g.rules.map(r=>r.rules?ruleText(r):ruleText(r)).join(' <b>'+g.logic+'</b> ');
+  }
+  function countRules(g){
+    let n=0; g.rules.forEach(r=>{ if(r.rules) n+=countRules(r); else n++; }); return n;
+  }
+  function updateSummary(){
+    $('#summary').innerHTML = groupText(state.tree) || '—';
+    $('#estRules').textContent = countRules(state.tree);
+    if(state.selected){ /* noop */ }
+  }
+
+  /* ---------- 预估 ---------- */
+  function estimate(){
+    const rules=countRules(state.tree);
+    if(!rules){ toast('请先添加条件','warn'); return; }
+    // 校验空值
+    let empty=0;
+    (function walk(g){ g.rules.forEach(r=>{ if(r.rules) walk(r); else if(r.value===''&&!['empty','is_true','is_false','happened','not_happened'].includes(r.op)) empty++; }); })(state.tree);
+    if(empty){ toast('有 '+empty+' 个条件未填值','warn'); return; }
+    $('#btnEstimate').disabled=true;
+    $('#estHint').textContent='正在扫描线索/客户/联系人…';
+    let p=0;
+    const timer=setInterval(()=>{
+      p=Math.min(100,p+Math.random()*17);
+      $('#estBar').style.width=p+'%';
+      if(p>=100){
+        clearInterval(timer);
+        const base = 186000;
+        const factor = Math.pow(0.72, Math.min(rules,6));
+        const jitter = 0.92 + Math.random()*0.16;
+        const total = Math.max(120, Math.round(base*factor*jitter/10)*10);
+        const email = Math.round(total*(0.82+Math.random()*0.1));
+        const phone = Math.round(total*(0.55+Math.random()*0.2));
+        state.estimate={total,email,phone,rules};
+        $('#estNum').textContent=fmt(total);
+        $('#estEmail').textContent=fmt(email);
+        $('#estPhone').textContent=fmt(phone);
+        $('#estCost').textContent=(0.8+Math.random()*2.2).toFixed(1)+'s';
+        $('#estHint').textContent='模拟完成（真实引擎未接入）';
+        $('#btnEstimate').disabled=false;
+        toast('预估完成：'+fmt(total)+' 人','ok');
+      }
+    },140);
+  }
+  $('#btnEstimate').addEventListener('click',estimate);
+  $('#btnAddRule').addEventListener('click',()=>{ state.tree.rules.push(newRule()); renderTree(); });
+  $('#btnAddGroup').addEventListener('click',()=>{ state.tree.rules.push({logic:'AND',rules:[newRule()]}); renderTree(); });
+
+  $$('#bTypeSeg button').forEach(b=>b.addEventListener('click',()=>{
+    $$('#bTypeSeg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    state.editingType=b.dataset.type;
+    $('#bPolicy').disabled = state.editingType==='STATIC';
+    if(state.editingType==='STATIC') $('#bPolicy').value='MANUAL';
+  }));
+
+  /* ---------- 保存 ---------- */
+  function openSave(){
+    const name=$('#bName').value.trim();
+    if(!name){ toast('请填写人群名称','warn'); return; }
+    if(!state.estimate){ toast('请先预估人数','warn'); return; }
+    $('#smName').textContent=name;
+    $('#smType').textContent=state.editingType==='DYNAMIC'?'动态人群':'静态快照';
+    $('#smCount').textContent=fmt(state.estimate.total);
+    $('#smPolicy').textContent=state.editingType==='DYNAMIC'?$('#bPolicy').selectedOptions[0].text:'手动刷新';
+    $('#saveModal').classList.add('open');
+  }
+  $('#btnSaveSeg').addEventListener('click',openSave);
+  $('#btnSaveDraft').addEventListener('click',()=>{
+    const name=$('#bName').value.trim()||'未命名人群';
+    state.segments.unshift({id:'seg_'+Math.floor(2100+Math.random()*800),name,type:state.editingType,
+      sources:['CRM_LEAD'],count:state.estimate?state.estimate.total:0,
+      email:state.estimate?state.estimate.email:0,phone:state.estimate?state.estimate.phone:0,
+      status:'DRAFT',version:0,policy:'仅手动刷新',channels:[],updatedAt:nowStr(),
+      condition:JSON.parse(JSON.stringify(state.tree)),versions:[],logs:[]});
+    renderList(); toast('已保存草稿','ok'); switchTab('list');
+  });
+  $('#btnConfirmSave').addEventListener('click',()=>{
+    const name=$('#bName').value.trim()||'未命名人群';
+    const id='seg_'+Math.floor(2100+Math.random()*800);
+    const version=1;
+    const seg={id,name,type:state.editingType,sources:['CRM_LEAD'],count:state.estimate.total,
+      email:state.estimate.email,phone:state.estimate.phone,status:'ACTIVE',version,
+      policy:state.editingType==='DYNAMIC'?$('#bPolicy').selectedOptions[0].text:'手动刷新',
+      channels:[],updatedAt:nowStr(),condition:JSON.parse(JSON.stringify(state.tree)),
+      versions:[{v:version,count:state.estimate.total,at:nowStr(),status:'READY'}],
+      logs:[{at:nowStr(),trigger:'MANUAL',cost:'1.2s',result:'OK'}]};
+    state.segments.unshift(seg);
+    $('#saveModal').classList.remove('open');
+    $('#kSegId').textContent=id; $('#kVerId').textContent=id+'_v1';
+    renderList(); toast('人群已保存：'+id+' v1','ok'); switchTab('list');
+  });
+
+  function nowStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+
+  /* ---------- 列表 ---------- */
+  function typePill(t){ return t==='DYNAMIC'?'<span class="pill dyn">动态</span>':'<span class="pill sta">静态</span>'; }
+  function statusPill(s){
+    if(s==='ACTIVE') return '<span class="pill ok">● 生效中</span>';
+    if(s==='DRAFT') return '<span class="pill warn">● 草稿</span>';
+    return '<span class="pill arch">● 已归档</span>';
+  }
+  function renderList(){
+    const q=($('#segSearch').value||'').toLowerCase();
+    const ty=$('#segType').value, st=$('#segStatus').value, src=$('#segSource').value;
+    const list=state.segments.filter(s=>{
+      if(q && !(s.name.toLowerCase().includes(q)||s.id.includes(q))) return false;
+      if(ty && s.type!==ty) return false;
+      if(st && s.status!==st) return false;
+      if(src && !s.sources.includes(src)) return false;
+      return true;
+    });
+    const body=$('#segBody'); body.innerHTML='';
+    if(!list.length) body.innerHTML='<tr><td colspan="9"><div class="empty">没有匹配的人群</div></td></tr>';
+    list.forEach(s=>{
+      const tr=el('tr');
+      tr.innerHTML='<td><div class="sname"><b>'+esc(s.name)+'</b><small>'+esc(s.id)+'</small></div></td>'+
+        '<td>'+typePill(s.type)+'</td>'+
+        '<td>'+s.sources.map(x=>'<span class="chip">'+esc(srcLabel(x))+'</span>').join('')+'</td>'+
+        '<td><b>'+fmt(s.count)+'</b></td>'+
+        '<td>'+(s.version?('v'+s.version):'—')+'</td>'+
+        '<td style="font-size:11px;color:#64748b">'+esc(s.policy)+'</td>'+
+        '<td>'+(s.channels.length?s.channels.map(c=>'<span class="chip green">'+esc(c)+'</span>').join(''):'<span style="color:#94a3b8">—</span>')+'</td>'+
+        '<td>'+statusPill(s.status)+'</td>'+
+        '<td><div class="rowacts"><button class="iconbtn" title="详情">◉</button></div></td>';
+      tr.addEventListener('click',()=>openDetail(s.id));
+      body.appendChild(tr);
+    });
+    $('#stTotal').textContent=state.segments.length;
+    $('#stDyn').textContent=state.segments.filter(s=>s.type==='DYNAMIC').length;
+    $('#stSta').textContent=state.segments.filter(s=>s.type==='STATIC').length;
+    $('#stRef').textContent=state.segments.reduce((a,s)=>a+(s.channels? s.channels.length:0),0);
+    $('#tabCount').textContent=state.segments.length;
+  }
+  function srcLabel(x){ return ({CRM_LEAD:'CRM线索',CRM_CUSTOMER:'CRM客户',CRM_CONTACT:'CRM联系人',CRM_TESTDRIVE:'CRM试驾',CHEETAH:'猎豹',DMP:'DMP'})[x]||x; }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+  /* ---------- 详情 ---------- */
+  function openDetail(id){
+    const s=state.segments.find(x=>x.id===id); if(!s) return;
+    state.selected=s;
+    $('#dTitle').textContent=s.name;
+    $('#dMeta').textContent=s.id+' · '+(s.type==='DYNAMIC'?'动态人群':'静态快照')+' · '+s.policy;
+    $('#dSummary').innerHTML=groupText(s.condition);
+    const vb=$('#dVersions'); vb.innerHTML=s.versions.length?'':'<div class="hint">暂无版本</div>';
+    s.versions.forEach(v=>{
+      const row=el('div','vrow');
+      row.innerHTML='<span class="no">v'+v.v+'</span><span class="meta">'+v.at+' · '+fmt(v.count)+' 人</span><span class="pill ok">'+esc(v.status)+'</span>';
+      vb.appendChild(row);
+    });
+    const lb=$('#dLogs'); lb.innerHTML=s.logs.length?'':'<div class="hint">暂无刷新记录</div>';
+    s.logs.forEach(l=>{
+      const row=el('div','vrow');
+      row.innerHTML='<span class="no" style="width:60px;font-size:10px">'+esc(l.trigger)+'</span><span class="meta">'+l.at+' · 耗时 '+esc(l.cost)+'</span><span class="pill ok">'+esc(l.result)+'</span>';
+      lb.appendChild(row);
+    });
+    const cb=$('#dChannels'); cb.innerHTML='';
+    if(!s.channels.length){ cb.innerHTML='<div class="hint">暂无渠道引用</div>'; }
+    s.channels.forEach(c=>{
+      const row=el('div','vrow');
+      row.innerHTML='<span class="no" style="width:60px">'+esc(c)+'</span><span class="meta">引用版本 v'+s.version+' · reserve/commit</span><span class="pill ok">生效</span>';
+      cb.appendChild(row);
+    });
+    $('#dKv').innerHTML='<span>segmentId</span><code>'+esc(s.id)+'</code>'+
+      '<span>当前版本</span><code>'+(s.version?esc(s.id)+'_v'+s.version:'—')+'</code>'+
+      '<span>数据源</span><span>'+s.sources.map(srcLabel).join('、')+'</span>'+
+      '<span>去重口径</span><code>email / phone / hash</code>'+
+      '<span>最近更新</span><span>'+esc(s.updatedAt)+'</span>';
+    $('#dRefresh').disabled = s.type!=='DYNAMIC';
+    $('#dRefresh').title = s.type!=='DYNAMIC'?'静态人群请使用手动刷新（原型模拟）':'';
+    $('#dArchive').disabled = s.channels.length>0;
+    $('#dArchive').title = s.channels.length>0?'被渠道引用中，禁止归档':'';
+    $('#drawer').classList.add('open');
+  }
+  $('#btnCloseDrawer').addEventListener('click',()=>$('#drawer').classList.remove('open'));
+  $('#dRefresh').addEventListener('click',()=>{
+    const s=state.selected; if(!s) return;
+    toast('正在刷新 '+s.name+'…');
+    setTimeout(()=>{
+      s.version+=1;
+      const delta=Math.round((Math.random()-0.45)*0.06*s.count);
+      s.count=Math.max(0,s.count+delta);
+      s.updatedAt=nowStr();
+      s.versions.unshift({v:s.version,count:s.count,at:nowStr(),status:'READY'});
+      s.logs.unshift({at:nowStr(),trigger:'MANUAL',cost:'12s',result:'OK'});
+      renderList(); openDetail(s.id); toast('刷新完成：v'+s.version+' · '+fmt(s.count)+' 人','ok');
+    },900);
+  });
+  $('#dCopy').addEventListener('click',()=>{
+    const s=state.selected; const copy=JSON.parse(JSON.stringify(s));
+    copy.id='seg_'+Math.floor(2100+Math.random()*800); copy.name=s.name+' (copy)';
+    copy.status='DRAFT'; copy.version=0; copy.channels=[]; copy.versions=[]; copy.logs=[];
+    copy.updatedAt=nowStr();
+    state.segments.unshift(copy); renderList(); openDetail(copy.id); toast('已复制人群','ok');
+  });
+  $('#dArchive').addEventListener('click',()=>{
+    const s=state.selected;
+    if(s.channels.length){ toast('被渠道引用中，禁止归档','warn'); return; }
+    s.status='ARCHIVED'; renderList(); openDetail(s.id); toast('已归档','ok');
+  });
+  $('#btnRefreshAll').addEventListener('click',()=>{
+    const dyn=state.segments.filter(s=>s.type==='DYNAMIC'&&s.status==='ACTIVE').length;
+    toast('已提交 '+dyn+' 个动态人群刷新任务');
+    setTimeout(()=>toast('刷新任务已排队（原型模拟）','ok'),700);
+  });
+
+  /* ---------- 绑定 ---------- */
+  ['segSearch','segType','segStatus','segSource'].forEach(id=>{
+    const n=$('#'+id); n.addEventListener('input',renderList); n.addEventListener('change',renderList);
+  });
+  $$('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).classList.remove('open')));
+  $$('.modal-back').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }));
+
+  function switchTab(tab){
+    $$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));
+    $('#view-list').style.display=tab==='list'?'flex':'none';
+    $('#view-builder').style.display=tab==='builder'?'block':'none';
+    $('#view-api').style.display=tab==='api'?'block':'none';
+  }
+
+  renderList(); renderTree();
+})();
+</script>
+</body>
+</html>

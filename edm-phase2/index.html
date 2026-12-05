@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>营销邮件二期 · PRD 与原型</title>
+<style>
+  :root{--bg:#0b1220;--card:#111c2e;--line:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--brand:#3b82f6;--brand2:#22d3ee;--ok:#34d399}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1e3a8a33,transparent),var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 22px 80px}
+  .kicker{color:var(--brand2);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  h1{font-size:34px;margin:10px 0 8px;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:760px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .tag{font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:#0f172a}
+  h2{font-size:15px;margin:36px 0 14px;color:#cbd5e1;display:flex;align-items:center;gap:10px}
+  h2:after{content:'';flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .card{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#121e31,#0f172a);
+        border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;
+        transition:.15s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-2px);border-color:#3b82f655;box-shadow:0 12px 30px #0006}
+  .card .no{font-size:11px;color:var(--brand2);font-family:ui-monospace,Menlo,monospace}
+  .card b{font-size:15px}
+  .card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6;flex:1}
+  .card .go{font-size:11.5px;color:var(--brand);margin-top:6px}
+  .card.demo{border-left:3px solid var(--brand)}
+  .card.doc{border-left:3px solid #8b5cf6}
+  .note{margin-top:30px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:12px;line-height:1.8;background:#0f172a}
+  .note b{color:#e2e8f0}
+  code{background:#1e293b;padding:1px 5px;border-radius:4px;font-size:11px}
+  .footer{margin-top:36px;color:#475569;font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">XPENG · International CRM · EDM Phase 2</div>
+  <h1>营销邮件二期 · PRD 与交互原型</h1>
+  <p class="sub">
+    4 个模块：HTML 邮件编辑器、模板库与素材库、独立 Segment 圈选、事件触发事务邮件。
+    下方为可交互 HTML 原型与飞书 PRD 文档（文档为私有，需飞书账号有权限）。
+  </p>
+  <div class="meta">
+    <span class="tag">GrapesJS + MJML</span>
+    <span class="tag">模板版本 / 素材索引</span>
+    <span class="tag">静态 + 动态人群</span>
+    <span class="tag">事件驱动事务邮件</span>
+    <span class="tag">2026-12</span>
+  </div>
+
+  <h2>交互原型</h2>
+  <div class="grid">
+    <a class="card demo" href="m1-editor.html">
+      <span class="no">M1 / EDITOR</span><b>邮件编辑器工作台</b>
+      <p>真实嵌入 GrapesJS + MJML：15 个区块、变量、素材库、双端预览、HTML 导出与 102KB 门禁、保存版本回执。</p>
+      <span class="go">打开原型 →</span>
+    </a>
+    <a class="card demo" href="m2-template-asset.html">
+      <span class="no">M2 / TEMPLATE &amp; ASSET</span><b>模板库 + 素材库</b>
+      <p>模板列表/筛选/预览/版本/发布/引用保护；素材筛选、上传（预签名流程）、插入回填 assetId。</p>
+      <span class="go">打开原型 →</span>
+    </a>
+    <a class="card demo" href="m3-segment.html">
+      <span class="no">M3 / SEGMENT</span><b>独立 Segment 圈选</b>
+      <p>5 类对象条件、AND/OR 嵌套、人数预估、静态快照/动态重算、版本、渠道 reserve/commit 契约。</p>
+      <span class="go">打开原型 →</span>
+    </a>
+    <a class="card demo" href="m4-trigger.html">
+      <span class="no">M4 / TRANSACTIONAL</span><b>事件触发事务邮件</b>
+      <p>状态事件上报、触发器规则（事件/过滤/动作）、邮件+短信编排、变量绑定、日志/重试/DLQ、试驾完成样例。</p>
+      <span class="go">打开原型 →</span>
+    </a>
+  </div>
+
+  <h2>飞书 PRD</h2>
+  <div class="grid">
+    <a class="card doc" href="https://bytedance.larkoffice.com/docx/GxqydmaTMo5FXpxaid2c9tZUn08" target="_blank" rel="noopener">
+      <span class="no">OVERVIEW</span><b>集成验收与最终交付汇总</b>
+      <p>一致性核验、6 处冲突修复、50 条效果点、实施顺序与依赖、Gate 状态。</p><span class="go">打开文档 →</span>
+    </a>
+    <a class="card doc" href="https://bytedance.larkoffice.com/docx/KEI9dmi44oXWoLxh2Vvc8xl0nXc" target="_blank" rel="noopener">
+      <span class="no">PLAN</span><b>总体模块规划与 Agent 分工</b>
+      <p>M1-M4 边界、跨模块契约 IF-01~10、Agent 分工、执行顺序。</p><span class="go">打开文档 →</span>
+    </a>
+    <a class="card doc" href="https://bytedance.larkoffice.com/docx/RNEFdZYXaojtLExiETicJwRfnId" target="_blank" rel="noopener">
+      <span class="no">M1</span><b>邮件编辑器选型 PRD</b>
+      <p>5 个开源候选对比、GrapesJS + MJML 结论、iframe/postMessage 集成方案。</p><span class="go">打开文档 →</span>
+    </a>
+    <a class="card doc" href="https://bytedance.larkoffice.com/docx/I7vGdq7oBoisqyxQbHOcWQU9nof" target="_blank" rel="noopener">
+      <span class="no">M2</span><b>模板库与素材库 PRD</b>
+      <p>9 张表、模板/素材生命周期、16 个接口、base-service 文件服务接入。</p><span class="go">打开文档 →</span>
+    </a>
+    <a class="card doc" href="https://bytedance.larkoffice.com/docx/AGbpdXcn8oRxtfxERPUcV4rpnPh" target="_blank" rel="noopener">
+      <span class="no">M3</span><b>Segment 圈选系统 PRD</b>
+      <p>条件模型、静态/动态生命周期、8 张表、11 个 API、Email/SMS 消费。</p><span class="go">打开文档 →</span>
+    </a>
+    <a class="card doc" href="https://bytedance.larkoffice.com/docx/IS6xd0jiEo0miTx15Z0cQN8Hn4b" target="_blank" rel="noopener">
+      <span class="no">M4</span><b>事件触发事务邮件 PRD</b>
+      <p>事件模型、触发器、变量绑定、去重/频控/重试/DLQ、试驾完成端到端。</p><span class="go">打开文档 →</span>
+    </a>
+  </div>
+
+  <div class="note">
+    <b>说明</b><br/>
+    ① 本页原型为纯前端 Mock，<b>不连接真实后端</b>，不产生真实邮件/短信。<br/>
+    ② 图片素材复用本站 <code>/editors/resources/</code>；编辑器为真实 GrapesJS + MJML 构建产物。<br/>
+    ③ 飞书文档为私有文档，已转移给 <code>wuyh28@xiaopeng.com</code>，需该账号登录访问。<br/>
+    ④ 文档为设计稿，接口与表结构需研发联调后定稿。
+  </div>
+
+  <div class="footer">XPENG International CRM · EDM Phase 2 · Prototype build 2026-12-05</div>
+</div>
+</body>
+</html>

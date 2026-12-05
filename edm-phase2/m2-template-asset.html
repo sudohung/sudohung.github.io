@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 · 邮件模板库 + 素材库（PRD 原型）</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{
+    --bg:#f1f5f9; --panel:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#2563eb; --brand-weak:#eff6ff; --ok:#16a34a; --warn:#d97706; --danger:#dc2626;
+    --nav:#0b1220;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b;text-transform:uppercase}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:9px;align-items:center}
+  .rail .avatar{width:26px;height:26px;border-radius:50%;background:#1e293b;display:grid;place-items:center;font-size:11px;color:#93c5fd}
+  .rail .foot small{display:block;color:#64748b;font-size:10.5px}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .tabs{height:48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;gap:4px;padding:0 16px}
+  .tab{height:36px;padding:0 14px;border:0;background:transparent;color:#475569;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
+  .tab.on{color:var(--brand);font-weight:600;border-bottom-color:var(--brand)}
+  .tab .badge{background:#e2e8f0;color:#475569;border-radius:999px;padding:0 6px;font-size:10px}
+  .tab.on .badge{background:#dbeafe;color:#1d4ed8}
+  .toolbar{height:52px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .search{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 10px;font-size:12px;width:220px;outline:none}
+  .search:focus{border-color:var(--brand)}
+  select{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:12px;background:#fff;color:#334155;outline:none}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:#1d4ed8}
+  .btn.danger{color:var(--danger);border-color:#fecaca}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .spacer{flex:1}
+  .content{flex:1;overflow:auto;padding:16px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat .k{font-size:11px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:700;margin-top:4px}
+  .stat .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:11px;color:var(--muted);text-align:left;font-weight:600;padding:10px 12px;background:#f8fafc;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 12px;border-bottom:1px solid #f1f5f9;font-size:12px;vertical-align:middle}
+  tbody tr:hover{background:#f8fafc;cursor:pointer}
+  tbody tr:last-child td{border-bottom:0}
+  .tname{display:flex;align-items:center;gap:9px}
+  .cover{width:46px;height:32px;border-radius:5px;object-fit:cover;border:1px solid var(--line);background:#f1f5f9}
+  .tname b{font-size:12.5px;display:block}
+  .tname small{color:var(--muted);font-size:10.5px}
+  .pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;white-space:nowrap}
+  .pill.pub{background:#dcfce7;color:#166534}
+  .pill.draft{background:#fef3c7;color:#92400e}
+  .pill.arch{background:#e2e8f0;color:#475569}
+  .pill.used{background:#e0e7ff;color:#3730a3}
+  .chip{display:inline-block;padding:1px 6px;border-radius:5px;background:#f1f5f9;color:#475569;font-size:10px;margin-right:4px}
+  .chip.blue{background:#eff6ff;color:#1d4ed8}
+  .rowacts{display:flex;gap:4px;justify-content:flex-end}
+  .iconbtn{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:13px;color:#475569;display:grid;place-items:center}
+  .iconbtn:hover{background:#f1f5f9}
+  .iconbtn:disabled{opacity:.4;cursor:not-allowed}
+
+  /* 素材库 */
+  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .acard{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;position:relative;transition:.12s}
+  .acard:hover{border-color:#93c5fd;box-shadow:0 6px 18px rgba(15,23,42,.06);transform:translateY(-1px)}
+  .acard.sel{border-color:var(--brand);box-shadow:0 0 0 2px #bfdbfe}
+  .acard .thumb{height:118px;background:#f1f5f9;display:grid;place-items:center;overflow:hidden}
+  .acard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .acard .body{padding:8px 10px 10px}
+  .acard .body b{font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acard .body .meta{font-size:10px;color:var(--muted);margin-top:3px}
+  .acard .tick{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;display:none;place-items:center;font-size:11px}
+  .acard.sel .tick{display:grid}
+  .uploadbox{border:2px dashed #cbd5e1;border-radius:10px;padding:22px;text-align:center;color:var(--muted);background:#f8fafc;cursor:pointer}
+  .uploadbox:hover{border-color:var(--brand);background:#eff6ff}
+  .uploadbox b{color:var(--brand)}
+
+  /* 抽屉 / 弹窗 */
+  .drawer{position:fixed;top:0;right:0;height:100%;width:520px;background:#fff;border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(15,23,42,.12);transform:translateX(105%);transition:.2s;z-index:30;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .dhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:10px}
+  .dhead h3{margin:0;font-size:15px}
+  .dhead p{margin:3px 0 0;color:var(--muted);font-size:11px}
+  .dbody{overflow:auto;padding:14px 16px 24px;flex:1}
+  .sec{margin-bottom:16px}
+  .sec h4{margin:0 0 7px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .previewbox{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eef2f7}
+  .previewbox iframe{width:100%;height:360px;border:0;display:block;background:#fff}
+  .vrow{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+  .vrow .no{font-weight:700;font-size:12px;width:34px}
+  .vrow .meta{flex:1;font-size:10.5px;color:var(--muted)}
+  .vrow .acts{display:flex;gap:4px}
+  .usagerow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:11.5px}
+  .usagerow .type{font-size:10px;background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:5px}
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:5px 8px;font-size:11.5px}
+  .kv span:nth-child(odd){color:var(--muted)}
+  .kv code{background:#f8fafc;padding:1px 5px;border-radius:4px;font-size:10.5px;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+  .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:24px}
+  .modal-back.open{display:flex}
+  .modal{background:#fff;border-radius:12px;width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+  .mh{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .mh h3{margin:0;font-size:14px}
+  .mb{padding:16px;overflow:auto}
+  .mf{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;justify-content:flex-end}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .form .full{grid-column:1/3}
+  .form label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .form input,.form select{width:100%;height:32px;border:1px solid var(--line);border-radius:7px;padding:0 9px;font-size:12px;outline:none}
+  .form input:focus,.form select:focus{border-color:var(--brand)}
+  .progress{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:10px}
+  .progress > i{display:block;height:100%;background:var(--brand);width:0;transition:.12s}
+  .steps{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .steps .done{color:var(--ok)}
+  .toast{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:8px;z-index:60}
+  .toast > div{background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+  .toast > div.ok{background:#15803d}
+  .toast > div.warn{background:#b45309}
+  /* 集成页 */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .fcard h4{margin:0;font-size:13px}
+  .fcard .tag{align-self:flex-start;font-size:10px;background:#eff6ff;color:#1d4ed8;padding:2px 7px;border-radius:5px}
+  .fcard pre{margin:0;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:9px;font-size:10px;line-height:1.5;overflow:auto;flex:1;max-height:260px;white-space:pre-wrap;word-break:break-all}
+  .rules{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:9px 11px;font-size:11px;line-height:1.6;margin-top:12px}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="logo"><span class="mark">XP</span><b>XPENG CRM</b></div>
+    <div class="group">Main</div>
+    <a href="#">▦ 工作台</a>
+    <a href="#">◎ 线索 / 商机</a>
+    <a href="#">☺ 客户</a>
+    <a href="#">◈ 试驾</a>
+    <div class="group">Marketing</div>
+    <a href="#" class="active">✉ 邮件营销</a>
+    <a href="#">◍ 人群 Segment</a>
+    <a href="#">◔ 自动化触发器</a>
+    <div class="group">Insights</div>
+    <a href="#">▤ 报表</a>
+    <div class="foot"><span class="avatar">YH</span><div>伍耀鸿<small>Marketing Ops</small></div></div>
+  </aside>
+
+  <div class="main">
+    <div class="crumb">营销中心 <span>/</span> 邮件营销 <span>/</span> <b>模板库 &amp; 素材库</b>
+      <span style="margin-left:auto;color:#94a3b8">Demo · 数据为 Mock，上传走预签名流程模拟</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="templates">模板库 <span class="badge" id="tabTplCount">0</span></button>
+      <button class="tab" data-tab="assets">素材库 <span class="badge" id="tabAssetCount">0</span></button>
+      <button class="tab" data-tab="contract">集成契约（M1 → M2 → M4）</button>
+    </div>
+
+    <!-- 模板库 -->
+    <div id="view-templates" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="toolbar">
+        <input class="search" id="tplSearch" placeholder="搜索模板名称 / 编码" />
+        <select id="tplCategory">
+          <option value="">全部分类</option>
+          <option>生命周期</option><option>上市发布</option><option>活动邀请</option>
+          <option>Newsletter</option><option>交易通知</option>
+        </select>
+        <select id="tplCar">
+          <option value="">全车系</option><option>通用</option><option>G6</option><option>G9</option>
+          <option>G9L</option><option>P7</option><option>X9</option>
+        </select>
+        <select id="tplStatus">
+          <option value="">全部状态</option><option value="PUBLISHED">已发布</option>
+          <option value="DRAFT">草稿</option><option value="ARCHIVED">已归档</option>
+        </select>
+        <select id="tplLocale">
+          <option value="">全部语言</option><option>en-GB</option><option>de-DE</option>
+          <option>fr-FR</option><option>nl-NL</option><option>es-ES</option>
+        </select>
+        <div class="spacer"></div>
+        <button class="btn" id="btnSyncMc">↻ 同步 Mailchimp 模板</button>
+        <button class="btn primary" id="btnNewTpl">+ 新建模板</button>
+      </div>
+      <div class="content">
+        <div class="stats">
+          <div class="stat"><div class="k">模板总数</div><div class="v" id="stTotal">0</div><div class="s">跨 5 个语言 / 6 个车系</div></div>
+          <div class="stat"><div class="k">已发布</div><div class="v" id="stPub">0</div><div class="s">可被活动/触发器引用</div></div>
+          <div class="stat"><div class="k">草稿</div><div class="v" id="stDraft">0</div><div class="s">最近 7 天有编辑</div></div>
+          <div class="stat"><div class="k">被引用模板</div><div class="v" id="stUsed">0</div><div class="s">引用中禁止删除</div></div>
+        </div>
+        <div class="panel">
+          <table>
+            <thead><tr>
+              <th style="width:34%">模板</th><th>分类</th><th>车系 / 语言</th><th>当前版本</th>
+              <th>状态</th><th>引用</th><th>更新人 / 时间</th><th style="width:120px;text-align:right">操作</th>
+            </tr></thead>
+            <tbody id="tplBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 素材库 -->
+    <div id="view-assets" style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div class="toolbar">
+        <input class="search" id="assetSearch" placeholder="搜索素材名称 / 标签" />
+        <select id="assetCar"><option value="">全车系</option><option>通用</option><option>G6</option><option>G9</option><option>G9L</option><option>P7</option><option>X9</option></select>
+        <select id="assetType"><option value="">全部类型</option><option>IMAGE</option><option>ICON</option><option>LOGO</option><option>VIDEO_COVER</option></select>
+        <select id="assetScene"><option value="">全部场景</option><option>LAUNCH</option><option>ROADSHOW</option><option>NEWSLETTER</option><option>TEST_DRIVE</option><option>EVENT</option><option>通用</option></select>
+        <select id="assetSpec"><option value="">全部规格</option><option>1200x600</option><option>600x300</option><option>1080x1080</option><option>320x320</option><option>320x80</option></select>
+        <div class="spacer"></div>
+        <span id="assetSelInfo" style="font-size:11px;color:#64748b"></span>
+        <button class="btn" id="btnInsertAsset" disabled>插入到模板</button>
+        <button class="btn primary" id="btnUpload">↑ 上传素材</button>
+      </div>
+      <div class="content">
+        <div class="rules" style="margin-top:0;margin-bottom:12px">
+          素材主数据与文件存储归 <b>现有素材中心</b>（base-service 文件服务）。本页是 M2 的只读索引 + 上传入口：
+          上传 = <code>generateSignedUrl(appCode=email-marketing)</code> → PUT 直传 → 回写元数据 → 索引同步。删除/停用以素材中心为准。
+        </div>
+        <div class="agrid" id="assetGrid"></div>
+      </div>
+    </div>
+
+    <!-- 集成契约 -->
+    <div id="view-contract" style="display:none;flex:1;overflow:auto;padding:16px">
+      <div class="flow">
+        <div class="fcard">
+          <span class="tag">M1 编辑器 → M2</span>
+          <h4>① 保存模板版本</h4>
+          <p style="margin:0;font-size:11px;color:#64748b">编辑器只提交内容与变量，M2 负责落版本、写素材引用、算 hash。</p>
+          <pre id="jsonSave">POST /logan/base/email/marketing/template/save
+{
+  "templateId": "tpl_1001",
+  "baseVersionId": "ver_1001_3",
+  "name": "试驾完成感谢信",
+  "contentMode": "MJML",
+  "editor": { "provider": "grapesjs-mjml" },
+  "editorSchema": { "...": "project data" },
+  "mjml": "<mjml>...</mjml>",
+  "htmlContent": "<!doctype html>...",
+  "contentHash": "sha256:9f2c...",
+  "sizeKb": 12.3,
+  "variables": [
+    { "key": "customer.firstName", "type": "string", "required": true }
+  ],
+  "assetRefs": [
+    { "assetId": "asset_10021", "variant": "1200x600" }
+  ]
+}
+→ { "templateVersionId": "ver_1001_4", "versionNo": 4 }</pre>
+        </div>
+        <div class="fcard">
+          <span class="tag">M2 模板库</span>
+          <h4>② 版本 / 发布 / 引用</h4>
+          <p style="margin:0;font-size:11px;color:#64748b">发布时解析 assetId → 公网 CDN 长链，推送 Mailchimp，回写 providerOutId。</p>
+          <pre>POST /template/publish
+{ "templateVersionId": "ver_1001_4",
+  "accountCode": "xp-eu" }
+
+M2 内部：
+1. 校验 status=DRAFT
+2. 解析 asset_manifest:
+   asset_id → PUBLIC_CDN url
+3. Mailchimp createTemplate/updateTemplate
+4. 写 template_publish(provider_out_id)
+5. version.status = PUBLISHED
+6. 写 asset_snapshot(防裂图)
+
+→ { "providerOutId": "mc_tpl_9f3a",
+    "publishedAt": "2026-12-04T15:00:00Z" }</pre>
+        </div>
+        <div class="fcard">
+          <span class="tag">M4 事务触发</span>
+          <h4>③ 触发器引用并发送</h4>
+          <p style="margin:0;font-size:11px;color:#64748b">触发器只可引用 PUBLISHED 版本；发送时按事件收件人渲染变量。</p>
+          <pre>POST /trigger/save
+{
+  "triggerCode": "trg_testdrive_complete",
+  "eventType": "TEST_DRIVE_STATUS_CHANGED",
+  "toStatus": 4,
+  "actions": [{
+    "type": "SEND_EMAIL",
+    "templateId": "tpl_1001",
+    "templateVersionId": "ver_1001_4",
+    "locale": "en-GB"
+  }]
+}
+
+运行期：
+event(recipient, vars)
+ → 取 ver_1001_4.content
+ → 替换 {{customer.firstName}} 等
+ → /feign/email/transactional/send
+ → 写 template_usage / trigger_log</pre>
+        </div>
+      </div>
+      <div class="rules">
+        引用规则：① 只有 <b>PUBLISHED</b> 版本可被活动/触发器引用；② 被引用中的模板 <b>禁止删除</b>，只能归档；
+        ③ 已发布版本不可原地修改，修改必须新建草稿版本；④ 触发器保存时校验模板版本状态，归档后触发器保存/发布被阻断。
+      </div>
+    </div>
+  </div>
+
+  <!-- 模板详情抽屉 -->
+  <aside class="drawer" id="drawer">
+    <div class="dhead">
+      <div style="flex:1">
+        <h3 id="dTitle">模板</h3>
+        <p id="dMeta">—</p>
+      </div>
+      <button class="iconbtn" id="btnCloseDrawer">×</button>
+    </div>
+    <div class="dbody">
+      <div class="sec">
+        <h4>预览（样例数据）</h4>
+        <div class="previewbox"><iframe id="dPreview" title="模板预览"></iframe></div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn" id="dOpenEditor">在编辑器中打开（M1）</button>
+          <button class="btn" id="dPreviewFull">全屏预览</button>
+        </div>
+      </div>
+      <div class="sec">
+        <h4>版本管理</h4>
+        <div id="dVersions"></div>
+        <button class="btn" id="dNewDraft" style="margin-top:4px">+ 基于当前版本新建草稿</button>
+      </div>
+      <div class="sec">
+        <h4>引用关系（删除保护）</h4>
+        <div id="dUsage"></div>
+      </div>
+      <div class="sec">
+        <h4>模板信息</h4>
+        <div class="kv" id="dKv"></div>
+      </div>
+      <div class="sec" style="display:flex;gap:6px">
+        <button class="btn primary" id="dPublish">发布当前草稿</button>
+        <button class="btn" id="dDuplicate">复制模板</button>
+        <button class="btn danger" id="dArchive">归档</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 新建模板弹窗 -->
+  <div class="modal-back" id="newModal">
+    <div class="modal" style="width:min(620px,100%)">
+      <div class="mh"><h3>新建邮件模板</h3><div class="spacer"></div><button class="iconbtn" data-close="newModal">×</button></div>
+      <div class="mb">
+        <div class="form">
+          <div class="full"><label>模板名称</label><input id="nName" placeholder="如：G9L 上市发布邀请" /></div>
+          <div><label>分类</label><select id="nCategory"><option>生命周期</option><option>上市发布</option><option>活动邀请</option><option>Newsletter</option><option>交易通知</option></select></div>
+          <div><label>车系</label><select id="nCar"><option>通用</option><option>G6</option><option>G9</option><option>G9L</option><option>P7</option><option>X9</option></select></div>
+          <div><label>语言</label><select id="nLocale"><option>en-GB</option><option>de-DE</option><option>fr-FR</option><option>nl-NL</option><option>es-ES</option></select></div>
+          <div><label>起始方式</label><select id="nStart"><option value="blank">空白模板（进入编辑器）</option><option value="dup">复制现有模板</option><option value="mc">从 Mailchimp 模板导入</option></select></div>
+        </div>
+        <div class="rules" style="margin-top:12px">创建后进入 M1 编辑器；首次保存才会生成 v1 草稿版本。</div>
+      </div>
+      <div class="mf"><button class="btn" data-close="newModal">取消</button><button class="btn primary" id="btnCreateTpl">创建并编辑</button></div>
+    </div>
+  </div>
+
+  <!-- 上传素材弹窗 -->
+  <div class="modal-back" id="uploadModal">
+    <div class="modal" style="width:min(680px,100%)">
+      <div class="mh"><h3>上传素材</h3><div class="spacer"></div><button class="iconbtn" data-close="uploadModal">×</button></div>
+      <div class="mb">
+        <div class="uploadbox" id="dropZone">
+          <div style="font-size:24px">⇪</div>
+          <div style="margin-top:6px">拖拽图片到此处，或 <b>点击选择文件</b></div>
+          <div style="font-size:10.5px;margin-top:4px">支持 JPG / PNG / GIF / WebP / SVG，单文件 ≤ 10MB</div>
+          <input type="file" id="fileInput" accept="image/*" multiple style="display:none" />
+        </div>
+        <div id="uploadQueue" style="margin-top:12px"></div>
+        <div class="form" style="margin-top:14px">
+          <div><label>车系</label><select id="uCar"><option>通用</option><option>G6</option><option>G9</option><option>G9L</option><option>P7</option><option>X9</option></select></div>
+          <div><label>素材类型</label><select id="uType"><option>IMAGE</option><option>ICON</option><option>LOGO</option><option>VIDEO_COVER</option></select></div>
+          <div><label>适用场景</label><select id="uScene"><option>通用</option><option>LAUNCH</option><option>ROADSHOW</option><option>NEWSLETTER</option><option>TEST_DRIVE</option><option>EVENT</option></select></div>
+          <div><label>规格</label><select id="uSpec"><option>1200x600</option><option>600x300</option><option>1080x1080</option><option>320x320</option><option>320x80</option></select></div>
+        </div>
+        <div class="progress"><i id="upProgress"></i></div>
+        <div class="steps" id="upSteps"></div>
+      </div>
+      <div class="mf"><button class="btn" data-close="uploadModal">取消</button><button class="btn primary" id="btnDoUpload" disabled>开始上传</button></div>
+    </div>
+  </div>
+
+  <!-- 素材预览弹窗 -->
+  <div class="modal-back" id="assetModal">
+    <div class="modal" style="width:min(720px,100%)">
+      <div class="mh"><h3 id="amTitle">素材</h3><div class="spacer"></div><button class="iconbtn" data-close="assetModal">×</button></div>
+      <div class="mb">
+        <div style="background:#0b1220;border-radius:9px;display:grid;place-items:center;min-height:280px;overflow:hidden">
+          <img id="amImg" alt="" style="max-width:100%;max-height:380px;display:block" />
+        </div>
+        <div class="kv" id="amKv" style="margin-top:12px"></div>
+      </div>
+      <div class="mf">
+        <button class="btn" data-close="assetModal">关闭</button>
+        <button class="btn primary" id="amInsert">插入到模板（回填 assetId）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏预览 -->
+  <div class="modal-back" id="previewModal">
+    <div class="modal" style="width:min(820px,100%);height:86vh">
+      <div class="mh"><h3 id="pmTitle">模板预览</h3><div class="spacer"></div><button class="iconbtn" data-close="previewModal">×</button></div>
+      <div class="mb" style="padding:0;background:#eef2f7"><iframe id="pmFrame" style="width:100%;height:100%;border:0;background:#fff"></iframe></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const IMG = '/editors/resources/';
+  const state = {
+    tab: 'templates',
+    templates: [
+      { id:'tpl_1001', name:'试驾完成感谢信', category:'生命周期', car:'通用', locale:'en-GB',
+        status:'PUBLISHED', currentVersion:3, updatedBy:'伍耀鸿', updatedAt:'2026-12-03 18:20',
+        description:'试驾完成后自动发送，引用事件触发器 trg_testdrive_complete',
+        versions:[
+          { no:3, status:'PUBLISHED', publishedAt:'2026-11-28 10:12', providerOutId:'mc_tpl_9f3a', editor:'grapesjs-mjml' },
+          { no:2, status:'ARCHIVED', publishedAt:'2026-11-20 16:40', providerOutId:'mc_tpl_8c11' },
+          { no:1, status:'ARCHIVED', publishedAt:'2026-11-12 09:05', providerOutId:'mc_tpl_71ab' }
+        ],
+        usage:[
+          { type:'事件触发器', name:'试驾完成 → 感谢信', ref:'trg_testdrive_complete' },
+          { type:'营销活动', name:'EU Q4 Test Drive Follow-up', ref:'camp_8821' }
+        ] },
+      { id:'tpl_1002', name:'G9L 上市发布邀请', category:'上市发布', car:'G9L', locale:'en-GB',
+        status:'DRAFT', currentVersion:2, updatedBy:'董俊峰', updatedAt:'2026-12-04 11:02',
+        description:'G9L launch invite，含 hero 与预约按钮',
+        versions:[
+          { no:2, status:'DRAFT', publishedAt:'', providerOutId:'' },
+          { no:1, status:'ARCHIVED', publishedAt:'2026-11-25 14:00', providerOutId:'mc_tpl_6b20' }
+        ], usage:[] },
+      { id:'tpl_1003', name:'P7 路演邀请（移动端）', category:'活动邀请', car:'P7', locale:'de-DE',
+        status:'PUBLISHED', currentVersion:1, updatedBy:'伍耀鸿', updatedAt:'2026-12-02 09:30',
+        description:'移动端 375 优化，路演报名',
+        versions:[{ no:1, status:'PUBLISHED', publishedAt:'2026-12-02 09:30', providerOutId:'mc_tpl_5d77' }],
+        usage:[{ type:'营销活动', name:'DE Roadshow Dec', ref:'camp_8830' }] },
+      { id:'tpl_1004', name:'订阅确认 Double Opt-in', category:'交易通知', car:'通用', locale:'en-GB',
+        status:'PUBLISHED', currentVersion:4, updatedBy:'系统', updatedAt:'2026-11-30 22:10',
+        description:'GDPR 双确认邮件，事务类',
+        versions:[
+          { no:4, status:'PUBLISHED', publishedAt:'2026-11-30 22:10', providerOutId:'mc_tpl_4a01' },
+          { no:3, status:'ARCHIVED', publishedAt:'2026-11-18 10:00', providerOutId:'mc_tpl_39b2' }
+        ],
+        usage:[{ type:'事件触发器', name:'新订阅 → 确认邮件', ref:'trg_double_optin' }] },
+      { id:'tpl_1005', name:'12 月 Newsletter', category:'Newsletter', car:'通用', locale:'fr-FR',
+        status:'ARCHIVED', currentVersion:1, updatedBy:'伍耀鸿', updatedAt:'2026-11-10 17:45',
+        description:'已归档，保留历史',
+        versions:[{ no:1, status:'ARCHIVED', publishedAt:'2026-11-10 17:45', providerOutId:'mc_tpl_2e90' }],
+        usage:[] },
+      { id:'tpl_1006', name:'试驾预约提醒（24h）', category:'生命周期', car:'通用', locale:'nl-NL',
+        status:'PUBLISHED', currentVersion:2, updatedBy:'董俊峰', updatedAt:'2026-12-01 08:15',
+        description:'预约前 24 小时提醒',
+        versions:[
+          { no:2, status:'PUBLISHED', publishedAt:'2026-12-01 08:15', providerOutId:'mc_tpl_1c33' },
+          { no:1, status:'ARCHIVED', publishedAt:'2026-11-15 12:00', providerOutId:'mc_tpl_0a11' }
+        ], usage:[{ type:'营销活动', name:'NL Reminder', ref:'camp_8790' }] }
+    ],
+    assets: [
+      { id:'asset_10021', name:'hero-g9l-launch.png', type:'IMAGE', car:'G9L', scene:'LAUNCH', spec:'1200x600', size:284, dim:'1200×600', file:'hero-g9l-launch.png', usage:2 },
+      { id:'asset_10022', name:'hero-p7-roadshow.png', type:'IMAGE', car:'P7', scene:'ROADSHOW', spec:'1200x600', size:301, dim:'1200×600', file:'hero-p7-roadshow.png', usage:1 },
+      { id:'asset_10023', name:'banner-test-drive.png', type:'IMAGE', car:'通用', scene:'TEST_DRIVE', spec:'600x300', size:96, dim:'600×300', file:'banner-test-drive.png', usage:4 },
+      { id:'asset_10024', name:'banner-fleet-expo.png', type:'IMAGE', car:'通用', scene:'EVENT', spec:'600x300', size:102, dim:'600×300', file:'banner-fleet-expo.png', usage:0 },
+      { id:'asset_10025', name:'banner-newsletter.png', type:'IMAGE', car:'通用', scene:'NEWSLETTER', spec:'600x300', size:88, dim:'600×300', file:'banner-newsletter.png', usage:3 },
+      { id:'asset_10026', name:'logo-xpeng.png', type:'LOGO', car:'通用', scene:'通用', spec:'320x80', size:18, dim:'320×80', file:'logo-xpeng.png', usage:9 },
+      { id:'asset_10027', name:'logo-xpeng-white.png', type:'LOGO', car:'通用', scene:'通用', spec:'320x80', size:16, dim:'320×80', file:'logo-xpeng-white.png', usage:5 },
+      { id:'asset_10028', name:'logo-xpeng-dark.png', type:'LOGO', car:'通用', scene:'通用', spec:'320x80', size:17, dim:'320×80', file:'logo-xpeng-dark.png', usage:2 },
+      { id:'asset_10029', name:'visual-save-the-date.png', type:'IMAGE', car:'通用', scene:'EVENT', spec:'1080x1080', size:210, dim:'1080×1080', file:'visual-save-the-date.png', usage:1 },
+      { id:'asset_10030', name:'background-charge-ahead.png', type:'IMAGE', car:'通用', scene:'通用', spec:'1200x600', size:190, dim:'1200×600', file:'background-charge-ahead.png', usage:0 },
+      { id:'asset_10031', name:'banner-product-highlight.png', type:'IMAGE', car:'通用', scene:'LAUNCH', spec:'1200x600', size:175, dim:'1200×600', file:'banner-product-highlight.png', usage:2 },
+      { id:'asset_10032', name:'flexstart-hero.png', type:'IMAGE', car:'通用', scene:'EVENT', spec:'1080x1080', size:130, dim:'1080×1080', file:'flexstart-hero.png', usage:0 }
+    ],
+    selectedTemplate: null,
+    selectedAssets: new Set(),
+    pendingFile: null,
+    uploadFiles: []
+  };
+
+  const assetSrc = (a) => a.localUrl || (IMG + a.file);
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, html) => { const n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n; };
+  function toast(text, kind){ const box=$('#toast'); const d=el('div',kind||'',text); box.appendChild(d); setTimeout(()=>d.remove(),2600); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  /* ---------- Tabs ---------- */
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    state.tab=t.dataset.tab;
+    ['templates','assets','contract'].forEach(v=>{ $('#view-'+v).style.display = v===state.tab ? 'flex':'none'; });
+    if(state.tab!=='contract') $('#view-'+state.tab).style.display='flex';
+    if(state.tab==='contract') $('#view-contract').style.display='block';
+  }));
+
+  /* ---------- 模板列表 ---------- */
+  function tplStatusPill(s){
+    if(s==='PUBLISHED') return '<span class="pill pub">● 已发布</span>';
+    if(s==='DRAFT') return '<span class="pill draft">● 草稿</span>';
+    return '<span class="pill arch">● 已归档</span>';
+  }
+  function renderTemplates(){
+    const q=($('#tplSearch').value||'').toLowerCase();
+    const cat=$('#tplCategory').value, car=$('#tplCar').value, st=$('#tplStatus').value, loc=$('#tplLocale').value;
+    const list=state.templates.filter(t=>{
+      if(q && !(t.name.toLowerCase().includes(q)||t.id.includes(q))) return false;
+      if(cat && t.category!==cat) return false;
+      if(car && t.car!==car) return false;
+      if(st && t.status!==st) return false;
+      if(loc && t.locale!==loc) return false;
+      return true;
+    });
+    const body=$('#tplBody'); body.innerHTML='';
+    if(!list.length){ body.innerHTML='<tr><td colspan="8"><div class="empty">没有匹配的模板</div></td></tr>'; }
+    list.forEach(t=>{
+      const tr=el('tr');
+      tr.innerHTML =
+        '<td><div class="tname"><img class="cover" src="'+IMG+coverOf(t)+'" alt=""><div><b>'+esc(t.name)+'</b><small>'+esc(t.id)+'</small></div></div></td>'+
+        '<td><span class="chip blue">'+esc(t.category)+'</span></td>'+
+        '<td>'+esc(t.car)+' · '+esc(t.locale)+'</td>'+
+        '<td>v'+t.currentVersion+'</td>'+
+        '<td>'+tplStatusPill(t.status)+'</td>'+
+        '<td>'+(t.usage.length? '<span class="pill used">'+t.usage.length+' 处引用</span>':'<span style="color:#94a3b8">—</span>')+'</td>'+
+        '<td style="color:#64748b;font-size:11px">'+esc(t.updatedBy)+'<br>'+esc(t.updatedAt)+'</td>'+
+        '<td><div class="rowacts">'+
+          '<button class="iconbtn" data-act="preview" title="预览">◉</button>'+
+          '<button class="iconbtn" data-act="edit" title="编辑（M1）">✎</button>'+
+          '<button class="iconbtn" data-act="more" title="详情">⋯</button>'+
+        '</div></td>';
+      tr.addEventListener('click',(e)=>{
+        const act=e.target.getAttribute('data-act');
+        if(act==='edit'){ toast('跳转 M1 编辑器：'+t.id+'（原型未实际跳转）'); return; }
+        openDrawer(t.id, act==='preview');
+      });
+      body.appendChild(tr);
+    });
+    // 统计
+    $('#stTotal').textContent=state.templates.length;
+    $('#stPub').textContent=state.templates.filter(t=>t.status==='PUBLISHED').length;
+    $('#stDraft').textContent=state.templates.filter(t=>t.status==='DRAFT').length;
+    $('#stUsed').textContent=state.templates.filter(t=>t.usage.length).length;
+    $('#tabTplCount').textContent=state.templates.length;
+  }
+  function coverOf(t){
+    if(t.car==='G9L') return 'hero-g9l-launch.png';
+    if(t.car==='P7') return 'hero-p7-roadshow.png';
+    if(t.category==='Newsletter') return 'banner-newsletter.png';
+    if(t.category==='交易通知') return 'logo-xpeng.png';
+    return 'banner-test-drive.png';
+  }
+
+  /* ---------- 模板详情 ---------- */
+  let currentTpl=null;
+  function openDrawer(id, scrollPreview){
+    const t=state.templates.find(x=>x.id===id); if(!t) return;
+    currentTpl=t; state.selectedTemplate=t;
+    $('#dTitle').textContent=t.name;
+    $('#dMeta').textContent=t.id+' · '+t.category+' · '+t.car+' · '+t.locale;
+    $('#dPreview').srcdoc=buildEmailHtml(t);
+    renderVersions(t); renderUsage(t); renderTplKv(t);
+    $('#drawer').classList.add('open');
+    $('#dArchive').disabled = t.usage.length>0;
+    $('#dArchive').title = t.usage.length>0 ? '被引用中，禁止删除/归档' : '';
+    $('#dPublish').disabled = !t.versions.some(v=>v.status==='DRAFT');
+    $('#dPublish').textContent = t.versions.some(v=>v.status==='DRAFT') ? '发布当前草稿' : '无草稿可发布';
+  }
+  function renderVersions(t){
+    const box=$('#dVersions'); box.innerHTML='';
+    t.versions.forEach(v=>{
+      const row=el('div','vrow');
+      const pill = v.status==='PUBLISHED' ? '<span class="pill pub">已发布</span>' :
+                   v.status==='DRAFT' ? '<span class="pill draft">草稿</span>' : '<span class="pill arch">归档</span>';
+      row.innerHTML='<span class="no">v'+v.no+'</span>'+pill+
+        '<span class="meta">'+(v.publishedAt?('发布 '+v.publishedAt):'未发布')+(v.providerOutId?(' · '+v.providerOutId):'')+'</span>'+
+        '<span class="acts">'+(v.status==='DRAFT'?'<button class="iconbtn" data-pub="'+v.no+'" title="发布">↑</button>':'')+'</span>';
+      row.querySelector('[data-pub]')?.addEventListener('click',(e)=>{ e.stopPropagation(); publishVersion(t,v.no); });
+      box.appendChild(row);
+    });
+  }
+  function renderUsage(t){
+    const box=$('#dUsage'); box.innerHTML='';
+    if(!t.usage.length){ box.innerHTML='<div style="font-size:11px;color:#64748b">暂无引用，可安全归档/删除</div>'; return; }
+    t.usage.forEach(u=>{
+      const row=el('div','usagerow');
+      row.innerHTML='<span class="type">'+esc(u.type)+'</span><b>'+esc(u.name)+'</b><span style="margin-left:auto;color:#94a3b8;font-size:10px">'+esc(u.ref)+'</span>';
+      box.appendChild(row);
+    });
+  }
+  function renderTplKv(t){
+    const v=t.versions.find(x=>x.no===t.currentVersion)||t.versions[0];
+    $('#dKv').innerHTML =
+      '<span>模板 ID</span><code>'+esc(t.id)+'</code>'+
+      '<span>当前版本</span><code>v'+t.currentVersion+' ('+esc(v.status)+')</code>'+
+      '<span>providerOutId</span><code>'+esc(v.providerOutId||'—')+'</code>'+
+      '<span>编辑器</span><code>grapesjs-mjml</code>'+
+      '<span>描述</span><span style="font-size:11px">'+esc(t.description||'—')+'</span>';
+  }
+  function publishVersion(t, no){
+    const v=t.versions.find(x=>x.no===no); if(!v||v.status!=='DRAFT') return;
+    toast('解析素材 → 推送 Mailchimp…');
+    setTimeout(()=>{
+      v.status='PUBLISHED'; v.publishedAt=nowStr();
+      v.providerOutId='mc_tpl_'+Math.random().toString(36).slice(2,6);
+      // 同模板其他已发布版本归档
+      t.versions.forEach(x=>{ if(x.no!==no && x.status==='PUBLISHED') x.status='ARCHIVED'; });
+      t.status='PUBLISHED'; t.currentVersion=no;
+      renderTemplates(); openDrawer(t.id);
+      toast('发布成功：'+v.providerOutId,'ok');
+    },900);
+  }
+  function nowStr(){
+    const d=new Date(),p=n=>String(n).padStart(2,'0');
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  function buildEmailHtml(t){
+    const name = t.locale==='de-DE' ? 'Herr Müller' : 'Alex';
+    const model = t.car==='通用' ? 'XPENG G6' : ('XPENG '+t.car);
+    return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(t.name)+'</title></head>'+
+    '<body style="margin:0;background:#eef2f7;font-family:Arial,Helvetica,sans-serif">'+
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f7"><tr><td align="center" style="padding:18px 8px">'+
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#fff">'+
+    '<tr><td style="background:#0b1220;padding:22px;text-align:center"><img src="'+IMG+'logo-xpeng-white.png" width="92" alt="XPENG" style="display:inline-block"></td></tr>'+
+    '<tr><td style="padding:0"><img src="'+IMG+coverOf(t)+'" width="600" alt="" style="display:block;width:100%;max-width:600px;height:180px;object-fit:cover"></td></tr>'+
+    '<tr><td style="padding:26px 30px 8px"><div style="font-size:22px;font-weight:700;color:#0f172a">'+esc(name)+'，'+esc(t.name)+'</div>'+
+    '<div style="font-size:14px;line-height:1.7;color:#334155;margin-top:12px">您已完成 '+esc(model)+' 的专属体验。点击下方按钮查看您的权益详情。</div>'+
+    '<div style="margin-top:20px"><a href="#" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:11px 20px;border-radius:6px;font-size:14px">查看详情</a></div></td></tr>'+
+    '<tr><td style="padding:10px 30px 26px;font-size:11px;color:#94a3b8">您收到这封邮件是因为您同意接收 XPENG 的产品信息。</td></tr>'+
+    '<tr><td style="background:#0b1220;padding:16px;text-align:center;font-size:11px;color:#94a3b8">XPENG European Holding B.V. · <a href="#" style="color:#94a3b8">退订</a></td></tr>'+
+    '</table></td></tr></table></body></html>';
+  }
+  $('#btnCloseDrawer').addEventListener('click',()=>$('#drawer').classList.remove('open'));
+  $('#dOpenEditor').addEventListener('click',()=>{ toast('跳转 M1 编辑器（同源原型页 m1-editor.html）'); });
+  $('#dPreviewFull').addEventListener('click',()=>{
+    $('#pmTitle').textContent=currentTpl.name+' · 预览';
+    $('#pmFrame').srcdoc=buildEmailHtml(currentTpl);
+    $('#previewModal').classList.add('open');
+  });
+  $('#dNewDraft').addEventListener('click',()=>{
+    const t=currentTpl; const next=Math.max(...t.versions.map(v=>v.no))+1;
+    t.versions.unshift({no:next,status:'DRAFT',publishedAt:'',providerOutId:''});
+    t.currentVersion=next; t.status='DRAFT'; t.updatedAt=nowStr(); t.updatedBy='伍耀鸿';
+    renderTemplates(); openDrawer(t.id); toast('已创建草稿 v'+next,'ok');
+  });
+  $('#dPublish').addEventListener('click',()=>{
+    const d=currentTpl.versions.find(v=>v.status==='DRAFT'); if(d) publishVersion(currentTpl,d.no);
+  });
+  $('#dDuplicate').addEventListener('click',()=>{
+    const t=currentTpl; const copy=JSON.parse(JSON.stringify(t));
+    copy.id='tpl_'+Math.random().toString(36).slice(2,7); copy.name=t.name+' (copy)';
+    copy.status='DRAFT'; copy.currentVersion=1;
+    copy.versions=[{no:1,status:'DRAFT',publishedAt:'',providerOutId:''}];
+    copy.usage=[]; copy.updatedAt=nowStr();
+    state.templates.unshift(copy); renderTemplates(); openDrawer(copy.id); toast('已复制模板','ok');
+  });
+  $('#dArchive').addEventListener('click',()=>{
+    if(currentTpl.usage.length){ toast('被引用中，禁止归档','warn'); return; }
+    currentTpl.status='ARCHIVED'; renderTemplates(); openDrawer(currentTpl.id); toast('已归档','ok');
+  });
+
+  /* 新建模板 */
+  $('#btnNewTpl').addEventListener('click',()=>{ $('#nName').value=''; $('#newModal').classList.add('open'); });
+  $('#btnCreateTpl').addEventListener('click',()=>{
+    const name=($('#nName').value||'').trim();
+    if(!name){ toast('请填写模板名称','warn'); return; }
+    const t={ id:'tpl_'+Math.random().toString(36).slice(2,7), name, category:$('#nCategory').value,
+      car:$('#nCar').value, locale:$('#nLocale').value, status:'DRAFT', currentVersion:1,
+      updatedBy:'伍耀鸿', updatedAt:nowStr(), description:'新建模板',
+      versions:[{no:1,status:'DRAFT',publishedAt:'',providerOutId:''}], usage:[] };
+    state.templates.unshift(t); renderTemplates(); $('#newModal').classList.remove('open');
+    toast('已创建，进入 M1 编辑器（原型模拟）','ok'); openDrawer(t.id);
+  });
+  $('#btnSyncMc').addEventListener('click',()=>{
+    toast('正在从 Mailchimp 同步模板（增量）…');
+    setTimeout(()=>toast('同步完成：新增 2，更新 1，跳过 12','ok'),900);
+  });
+
+  /* ---------- 素材库 ---------- */
+  function renderAssets(){
+    const q=($('#assetSearch').value||'').toLowerCase();
+    const car=$('#assetCar').value, type=$('#assetType').value, scene=$('#assetScene').value, spec=$('#assetSpec').value;
+    const list=state.assets.filter(a=>{
+      if(q && !(a.name.toLowerCase().includes(q)||a.id.includes(q))) return false;
+      if(car && a.car!==car) return false;
+      if(type && a.type!==type) return false;
+      if(scene && a.scene!==scene) return false;
+      if(spec && a.spec!==spec) return false;
+      return true;
+    });
+    const grid=$('#assetGrid'); grid.innerHTML='';
+    if(!list.length){ grid.innerHTML='<div class="empty" style="grid-column:1/-1">没有匹配的素材</div>'; }
+    list.forEach(a=>{
+      const card=el('div','acard'+(state.selectedAssets.has(a.id)?' sel':''));
+      card.innerHTML='<div class="thumb"><img src="'+assetSrc(a)+'" alt=""></div>'+
+        '<div class="body"><b>'+esc(a.name)+'</b><div class="meta">'+esc(a.car)+' · '+esc(a.type)+' · '+esc(a.spec)+' · '+a.size+'KB</div></div>'+
+        '<div class="tick">✓</div>';
+      card.addEventListener('click',()=>{
+        if(state.selectedAssets.has(a.id)) state.selectedAssets.delete(a.id);
+        else { state.selectedAssets.clear(); state.selectedAssets.add(a.id); }
+        renderAssets(); openAssetModal(a);
+      });
+      grid.appendChild(card);
+    });
+    $('#tabAssetCount').textContent=state.assets.length;
+    $('#assetSelInfo').textContent=state.selectedAssets.size? '已选 '+state.selectedAssets.size+' 个素材':'';
+    $('#btnInsertAsset').disabled = state.selectedAssets.size===0;
+  }
+  function openAssetModal(a){
+    $('#amTitle').textContent=a.name;
+    $('#amImg').src=assetSrc(a);
+    $('#amKv').innerHTML='<span>assetId</span><code>'+esc(a.id)+'</code>'+
+      '<span>类型 / 车系</span><span>'+esc(a.type)+' / '+esc(a.car)+'</span>'+
+      '<span>场景 / 规格</span><span>'+esc(a.scene)+' / '+esc(a.spec)+'</span>'+
+      '<span>尺寸 / 体积</span><span>'+esc(a.dim)+' / '+a.size+'KB</span>'+
+      '<span>引用次数</span><span>'+a.usage+' 个模板/活动</span>'+
+      '<span>素材中心</span><code>base-service / email-marketing</code>';
+    $('#amInsert').onclick=()=>{ insertAsset(a); $('#assetModal').classList.remove('open'); };
+    $('#assetModal').classList.add('open');
+  }
+  function insertAsset(a){
+    toast('已回填编辑器：'+a.id+'（M1 只存 assetId+variant）','ok');
+  }
+  $('#btnInsertAsset').addEventListener('click',()=>{
+    const ids=[...state.selectedAssets];
+    toast('已回填 '+ids.length+' 个素材到当前模板：'+ids.join(', '),'ok');
+  });
+
+  /* ---------- 上传 ---------- */
+  $('#btnUpload').addEventListener('click',()=>{
+    state.uploadFiles=[]; $('#uploadQueue').innerHTML=''; $('#upSteps').innerHTML='';
+    $('#upProgress').style.width='0'; $('#btnDoUpload').disabled=true;
+    $('#uploadModal').classList.add('open');
+  });
+  $('#dropZone').addEventListener('click',()=>$('#fileInput').click());
+  $('#dropZone').addEventListener('dragover',(e)=>{ e.preventDefault(); $('#dropZone').style.borderColor='#2563eb'; });
+  $('#dropZone').addEventListener('dragleave',()=>{ $('#dropZone').style.borderColor='#cbd5e1'; });
+  $('#dropZone').addEventListener('drop',(e)=>{ e.preventDefault(); $('#dropZone').style.borderColor='#cbd5e1'; handleFiles(e.dataTransfer.files); });
+  $('#fileInput').addEventListener('change',(e)=>handleFiles(e.target.files));
+  function handleFiles(files){
+    const arr=[...files].filter(f=>/^image\//.test(f.type) && f.size<=10*1024*1024);
+    if(!arr.length){ toast('请选择 ≤10MB 的图片文件','warn'); return; }
+    state.uploadFiles=arr;
+    const q=$('#uploadQueue'); q.innerHTML='';
+    arr.forEach(f=>{
+      const row=el('div','vrow');
+      row.innerHTML='<span class="no" style="width:26px">🖼</span><span class="meta" style="flex:1">'+esc(f.name)+' · '+Math.round(f.size/1024)+'KB</span><span class="pill draft">待上传</span>';
+      q.appendChild(row);
+    });
+    $('#btnDoUpload').disabled=false;
+  }
+  $('#btnDoUpload').addEventListener('click',()=>{
+    if(!state.uploadFiles.length) return;
+    const steps=$('#upSteps');
+    steps.innerHTML='<div id="s1">○ 请求预签名 generateSignedUrl(appCode=email-marketing)</div>'+
+      '<div id="s2">○ 直传存储 PUT uploadUrl</div><div id="s3">○ 回写素材元数据</div><div id="s4">○ 同步素材索引</div>';
+    let p=0;
+    const timer=setInterval(()=>{
+      p=Math.min(100,p+Math.random()*22);
+      $('#upProgress').style.width=p+'%';
+      if(p>18) mark('s1'); if(p>48) mark('s2'); if(p>72) mark('s3'); if(p>92) mark('s4');
+      if(p>=100){
+        clearInterval(timer);
+        setTimeout(()=>{
+          const f=state.uploadFiles[0];
+          const id='asset_'+Math.floor(10040+Math.random()*900);
+          const spec=$('#uSpec').value;
+          state.assets.unshift({ id, name:f.name, type:$('#uType').value, car:$('#uCar').value,
+            scene:$('#uScene').value, spec, size:Math.round(f.size/1024), dim:spec.replace('x','×'),
+            file:f.name, usage:0, localUrl:URL.createObjectURL(f) });
+          renderAssets();
+          $('#uploadModal').classList.remove('open');
+          toast('上传成功：'+id+'，已同步素材索引','ok');
+        },300);
+      }
+    },160);
+  });
+  function mark(id){ const n=$('#'+id); if(n&&!n.classList.contains('done')){ n.classList.add('done'); n.textContent=n.textContent.replace('○','●'); } }
+
+  /* ---------- 事件绑定 ---------- */
+  ['tplSearch','tplCategory','tplCar','tplStatus','tplLocale'].forEach(id=>{
+    const n=$('#'+id); n.addEventListener('input',renderTemplates); n.addEventListener('change',renderTemplates);
+  });
+  ['assetSearch','assetCar','assetType','assetScene','assetSpec'].forEach(id=>{
+    const n=$('#'+id); n.addEventListener('input',renderAssets); n.addEventListener('change',renderAssets);
+  });
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).classList.remove('open')));
+  document.querySelectorAll('.modal-back').forEach(m=>m.addEventListener('click',(e)=>{ if(e.target===m) m.classList.remove('open'); }));
+
+  renderTemplates(); renderAssets();
+})();
+</script>
+</body>
+</html>

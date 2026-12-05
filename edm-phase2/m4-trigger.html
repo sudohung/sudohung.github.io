@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M4 · 事件触发事务邮件（PRD 原型）</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand-weak:#eff6ff;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b;text-transform:uppercase}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:9px;align-items:center}
+  .rail .avatar{width:26px;height:26px;border-radius:50%;background:#1e293b;display:grid;place-items:center;font-size:11px;color:#93c5fd}
+  .rail .foot small{display:block;color:#64748b;font-size:10.5px}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .tabs{height:48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;gap:4px;padding:0 16px}
+  .tab{height:36px;padding:0 14px;border:0;background:transparent;color:#475569;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
+  .tab.on{color:var(--brand);font-weight:600;border-bottom-color:var(--brand)}
+  .tab .badge{background:#e2e8f0;color:#475569;border-radius:999px;padding:0 6px;font-size:10px}
+  .tab.on .badge{background:#dbeafe;color:#1d4ed8}
+  .toolbar{height:52px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .search{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 10px;font-size:12px;width:230px;outline:none}
+  .search:focus{border-color:var(--brand)}
+  select,input[type=text],input[type=number]{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:12px;background:#fff;color:#334155;outline:none}
+  select:focus,input:focus{border-color:var(--brand)}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:#1d4ed8}
+  .btn.danger{color:var(--danger);border-color:#fecaca}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .spacer{flex:1}
+  .content{flex:1;overflow:auto;padding:16px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat .k{font-size:11px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:700;margin-top:4px}
+  .stat .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:11px;color:var(--muted);text-align:left;font-weight:600;padding:10px 12px;background:#f8fafc;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 12px;border-bottom:1px solid #f1f5f9;font-size:12px;vertical-align:middle}
+  tbody tr:hover{background:#f8fafc;cursor:pointer}
+  tbody tr:last-child td{border-bottom:0}
+  .tname b{display:block;font-size:12.5px}
+  .tname small{color:var(--muted);font-size:10.5px}
+  .pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;white-space:nowrap}
+  .pill.on{background:#dcfce7;color:#166534}
+  .pill.off{background:#e2e8f0;color:#475569}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.fail{background:#fee2e2;color:#991b1b}
+  .pill.retry{background:#fef3c7;color:#92400e}
+  .chip{display:inline-block;padding:1px 6px;border-radius:5px;background:#f1f5f9;color:#475569;font-size:10px;margin-right:4px}
+  .chip.blue{background:#eff6ff;color:#1d4ed8}
+  .chip.green{background:#ecfdf5;color:#047857}
+  .chip.purple{background:#f3e8ff;color:#7e22ce}
+  .rowacts{display:flex;gap:4px;justify-content:flex-end}
+  .iconbtn{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:13px;color:#475569;display:grid;place-items:center}
+  .iconbtn:hover{background:#f1f5f9}
+  /* builder */
+  .builder{display:grid;grid-template-columns:1fr 400px;gap:14px;height:100%;min-height:0}
+  .bcard{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .bhead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bhead .title{font-size:12.5px;font-weight:700}
+  .bbody{padding:14px;overflow:auto;flex:1}
+  .bfoot{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .sec{margin-bottom:16px}
+  .sec h4{margin:0 0 8px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .formgrid .full{grid-column:1/3}
+  .formgrid label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .formgrid input,.formgrid select{width:100%;height:32px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chipbtn{border:1px solid var(--line);background:#fff;color:#475569;border-radius:999px;padding:4px 10px;font-size:11px;cursor:pointer}
+  .chipbtn.on{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8;font-weight:600}
+  .arrow{color:#94a3b8;margin:0 4px}
+  .actioncard{border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:8px;background:#fff}
+  .actioncard .ah{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .actioncard .ah .type{font-size:10px;background:#e0e7ff;color:#3730a3;padding:1px 7px;border-radius:5px;font-weight:600}
+  .actioncard .ah .type.sms{background:#fce7f3;color:#9d174d}
+  .actioncard .ah .type.webhook{background:#ecfdf5;color:#047857}
+  .actioncard .grid{display:grid;grid-template-columns:1.4fr .8fr .7fr .7fr;gap:6px}
+  .actioncard .grid select,.actioncard .grid input{height:28px;font-size:11.5px}
+  .actioncard .del{margin-left:auto;border:0;background:transparent;color:#94a3b8;cursor:pointer}
+  .maprow{display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:11px}
+  .maprow code{background:#f8fafc;padding:1px 5px;border-radius:4px;font-size:10.5px;font-family:ui-monospace,Menlo,monospace}
+  .maprow select{height:26px;font-size:11px;flex:1}
+  .hint{font-size:10.5px;color:var(--muted);line-height:1.6}
+  .rules{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:9px 11px;font-size:11px;line-height:1.65}
+  .kv{display:grid;grid-template-columns:100px 1fr;gap:5px 8px;font-size:11.5px}
+  .kv span:nth-child(odd){color:var(--muted)}
+  .kv code{background:#f8fafc;padding:1px 5px;border-radius:4px;font-size:10.5px;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+  .previewbox{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eef2f7}
+  .previewbox iframe{width:100%;height:330px;border:0;display:block;background:#fff}
+  /* drawer/modal/api */
+  .drawer{position:fixed;top:0;right:0;height:100%;width:560px;background:#fff;border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(15,23,42,.12);transform:translateX(105%);transition:.2s;z-index:30;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .dhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:10px}
+  .dhead h3{margin:0;font-size:15px}
+  .dhead p{margin:3px 0 0;color:var(--muted);font-size:11px}
+  .dbody{overflow:auto;padding:14px 16px 24px;flex:1}
+  .vrow{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:11.5px}
+  .vrow .no{font-weight:700;width:56px;margin-right:4px;font-size:11px}
+  .vrow .meta{flex:1;color:var(--muted);font-size:10.5px}
+  .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:24px}
+  .modal-back.open{display:flex}
+  .modal{background:#fff;border-radius:12px;width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+  .mh{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .mh h3{margin:0;font-size:14px}
+  .mb{padding:16px;overflow:auto}
+  .mf{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+  pre.json{background:#0b1220;color:#cbd5e1;border-radius:8px;padding:10px;font-size:10px;line-height:1.55;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:0}
+  .toast{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:8px;z-index:60}
+  .toast > div{background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+  .toast > div.ok{background:#15803d}
+  .toast > div.warn{background:#b45309}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .fcard h4{margin:0;font-size:13px}
+  .fcard .tag{align-self:flex-start;font-size:10px;background:#eff6ff;color:#1d4ed8;padding:2px 7px;border-radius:5px}
+  .fcard pre{margin:0;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:9px;font-size:10px;line-height:1.5;overflow:auto;flex:1;max-height:320px;white-space:pre-wrap;word-break:break-all}
+  .timeline{border-left:2px solid #dbeafe;margin-left:8px;padding-left:14px}
+  .tl{position:relative;margin-bottom:12px}
+  .tl:before{content:'';position:absolute;left:-21px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--brand)}
+  .tl b{font-size:11.5px}
+  .tl .meta{font-size:10.5px;color:var(--muted)}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="logo"><span class="mark">XP</span><b>XPENG CRM</b></div>
+    <div class="group">Main</div>
+    <a href="#">▦ 工作台</a>
+    <a href="#">◎ 线索 / 商机</a>
+    <a href="#">☺ 客户</a>
+    <a href="#">◈ 试驾</a>
+    <div class="group">Marketing</div>
+    <a href="#">✉ 邮件营销</a>
+    <a href="#">◍ 人群 Segment</a>
+    <a href="#" class="active">◔ 自动化触发器</a>
+    <div class="group">Insights</div>
+    <a href="#">▤ 报表</a>
+    <div class="foot"><span class="avatar">YH</span><div>伍耀鸿<small>Marketing Ops</small></div></div>
+  </aside>
+
+  <div class="main">
+    <div class="crumb">营销中心 <span>/</span> 自动化 <span>/</span> <b>事务邮件触发器</b>
+      <span style="margin-left:auto;color:#94a3b8">Demo · 不实现事件引擎，触发为模拟</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="list">触发器列表 <span class="badge" id="tabCount">0</span></button>
+      <button class="tab" data-tab="builder">新建 / 编辑触发器</button>
+      <button class="tab" data-tab="logs">执行日志</button>
+      <button class="tab" data-tab="api">事件接入 API</button>
+    </div>
+
+    <!-- 列表 -->
+    <div id="view-list" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="toolbar">
+        <input class="search" id="trgSearch" placeholder="搜索触发器名称 / 编码" />
+        <select id="trgObject"><option value="">全部对象</option><option value="TEST_DRIVE">试驾</option><option value="OPPORTUNITY">线索/商机</option><option value="CUSTOMER">客户</option><option value="ORDER">订单</option><option value="QUOTATION">报价单</option></select>
+        <select id="trgStatus"><option value="">全部状态</option><option value="ENABLED">已启用</option><option value="DISABLED">已停用</option></select>
+        <div class="spacer"></div>
+        <button class="btn" id="btnSimulate">⚡ 模拟状态事件</button>
+        <button class="btn primary" id="btnNewTrg">+ 新建触发器</button>
+      </div>
+      <div class="content">
+        <div class="stats">
+          <div class="stat"><div class="k">触发器总数</div><div class="v" id="stTotal">0</div><div class="s">覆盖 5 类对象</div></div>
+          <div class="stat"><div class="k">已启用</div><div class="v" id="stOn">0</div><div class="s">暂停的不消耗资源</div></div>
+          <div class="stat"><div class="k">今日触发</div><div class="v" id="stToday">0</div><div class="s">含邮件/短信动作</div></div>
+          <div class="stat"><div class="k">成功率</div><div class="v" id="stRate">—</div><div class="s">近 24 小时</div></div>
+        </div>
+        <div class="panel">
+          <table>
+            <thead><tr>
+              <th style="width:24%">触发器</th><th>事件</th><th>过滤条件</th><th>动作</th>
+              <th>去重 / 频控</th><th>状态</th><th>今日 / 成功率</th><th style="width:96px;text-align:right">操作</th>
+            </tr></thead>
+            <tbody id="trgBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 构建器 -->
+    <div id="view-builder" style="display:none;flex:1;min-height:0;padding:14px">
+      <div class="builder">
+        <div class="bcard">
+          <div class="bhead">
+            <span class="title" id="bTitle">新建触发器</span>
+            <span class="chip" id="bCode">trg_new</span>
+            <span class="spacer"></span>
+            <span class="hint">状态变更事件 → 规则匹配 → 动作编排</span>
+          </div>
+          <div class="bbody">
+            <div class="sec">
+              <h4>① 基本信息与事件</h4>
+              <div class="formgrid">
+                <div class="full"><label>触发器名称</label><input type="text" id="bName" placeholder="如：试驾完成 → 感谢信" /></div>
+                <div><label>对象</label><select id="bObject"></select></div>
+                <div><label>事件类型</label><select id="bEvent"><option value="STATUS_CHANGED">状态变更（STATUS_CHANGED）</option></select></div>
+                <div class="full"><label>从状态（可多选）</label><div class="chips" id="bFrom"></div></div>
+                <div class="full"><label>到状态（单选）</label><div class="chips" id="bTo"></div></div>
+              </div>
+            </div>
+
+            <div class="sec">
+              <h4>② 过滤条件</h4>
+              <div class="formgrid">
+                <div><label>国家（逗号分隔，空=不限）</label><input type="text" id="bCountries" placeholder="GB,DE,FR" /></div>
+                <div><label>业务线</label><input type="text" id="bBizLine" placeholder="EU" /></div>
+                <div><label>门店（逗号分隔，空=不限）</label><input type="text" id="bStores" placeholder="store_1001,store_1002" /></div>
+                <div><label>客户类型</label><select id="bCustomerType"><option value="ALL">全部</option><option value="INDIVIDUAL">个人</option><option value="COMPANY">企业</option></select></div>
+                <div><label>去重窗口（同一对象）</label><input type="text" id="bDedupe" placeholder="24h" /></div>
+                <div><label>频控（同一收件人/模板）</label><input type="text" id="bFreq" placeholder="1 次 / 24h" /></div>
+              </div>
+              <div style="margin-top:10px">
+                <div class="hint" style="margin-bottom:4px">附加条件（事件属性）</div>
+                <div id="bExtra"></div>
+                <button class="btn" id="btnAddExtra" style="margin-top:4px">+ 附加条件</button>
+              </div>
+            </div>
+
+            <div class="sec">
+              <h4>③ 动作编排（通用：邮件 / 短信 / Webhook 预留）</h4>
+              <div id="bActions"></div>
+              <div style="display:flex;gap:6px;margin-top:4px">
+                <button class="btn" data-add-action="EMAIL">+ 邮件动作</button>
+                <button class="btn" data-add-action="SMS">+ 短信动作</button>
+                <button class="btn" data-add-action="WEBHOOK">+ Webhook（预留）</button>
+              </div>
+            </div>
+
+            <div class="sec">
+              <h4>④ 邮件模板变量绑定</h4>
+              <div id="bMapping"></div>
+              <div class="hint" style="margin-top:4px">模板占位符为 <code>${key}</code>；绑定源来自事件快照，发送时由 M4 填充。</div>
+            </div>
+
+            <div class="rules">
+              执行语义：同一 <b>eventId</b> 只处理一次；同一 <b>(objectType,objectId,toStatus,statusVersion)</b> 只触发一次；
+              失败按 5s/30s/2m/10m/1h 退避重试 5 次后进入 DLQ，可人工重放。
+            </div>
+          </div>
+          <div class="bfoot">
+            <button class="btn" id="btnSaveDraft">保存草稿</button>
+            <button class="btn primary" id="btnSaveTrg">保存并启用</button>
+            <span class="spacer"></span>
+            <span class="hint" id="bStatus">未保存</span>
+          </div>
+        </div>
+
+        <div class="bcard" style="min-height:0">
+          <div class="bhead"><span class="title">效果预览</span></div>
+          <div class="bbody" style="display:flex;flex-direction:column">
+            <div class="previewbox"><iframe id="bPreview" title="邮件预览"></iframe></div>
+            <button class="btn" id="btnPreviewRefresh" style="margin-top:8px">刷新预览</button>
+            <div style="margin-top:14px">
+              <h4 style="margin:0 0 6px;font-size:11px;color:var(--muted);text-transform:uppercase">触发摘要</h4>
+              <div class="kv" id="bSummary"></div>
+            </div>
+            <div style="margin-top:14px">
+              <button class="btn primary" id="btnTestEvent" style="width:100%;justify-content:center">⚡ 用样例事件测试</button>
+              <div class="hint" style="margin-top:6px">会生成一条执行日志，不真实发信。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 日志 -->
+    <div id="view-logs" style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div class="toolbar">
+        <input class="search" id="logSearch" placeholder="搜索 eventId / 对象 ID" />
+        <select id="logStatus"><option value="">全部状态</option><option value="SUCCESS">成功</option><option value="RETRY">重试中</option><option value="FAILED">失败</option><option value="DLQ">死信</option></select>
+        <div class="spacer"></div>
+        <span class="hint" id="logSummary"></span>
+      </div>
+      <div class="content">
+        <div class="panel">
+          <table>
+            <thead><tr><th>时间</th><th>eventId</th><th>触发器</th><th>对象</th><th>动作</th><th>状态</th><th>重试</th><th>耗时</th><th>错误</th></tr></thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- API -->
+    <div id="view-api" style="display:none;flex:1;overflow:auto;padding:16px">
+      <div class="flow">
+        <div class="fcard">
+          <span class="tag">业务系统 → 消息服务</span>
+          <h4>① 状态事件埋点上报</h4>
+          <pre>POST /logan/base/msg/transactional/event/report
+{
+  "eventId": "evt:TEST_DRIVE:td_88:4:17",
+  "eventType": "STATUS_CHANGED",
+  "objectType": "TEST_DRIVE",
+  "objectId": "td_88",
+  "fromStatus": "2",
+  "toStatus": "4",
+  "statusVersion": 17,
+  "occurredAt": "2026-12-05T08:31:12Z",
+  "bizLineId": "EU",
+  "countryCode": "GB",
+  "storeId": "store_1001",
+  "customerType": "INDIVIDUAL",
+  "recipient": {
+    "email": "alex@example.com",
+    "firstName": "Alex",
+    "lastName": "Chen",
+    "locale": "en-GB",
+    "phone": "+447700900123"
+  },
+  "links": {
+    "opportunityId": "opp_88",
+    "testDriveId": "td_88",
+    "customerId": "cust_88"
+  },
+  "attributes": {
+    "vehicleModel": "XPENG G6",
+    "storeName": "XPENG London",
+    "reportUrl": "https://xpeng.com/report/td_88"
+  },
+  "traceId": "trace_abc"
+}
+→ 200 { "eventId":"evt_...", "accepted":true,
+         "dedup":false, "matchedTriggers":["trg_3001"] }
+
+重复上报 → 200 { "accepted":true, "dedup":true }
+非法对象/状态 → 400 { "code":"INVALID_TRANSITION" }</pre>
+        </div>
+        <div class="fcard">
+          <span class="tag">规则匹配</span>
+          <h4>② 触发器匹配与去重</h4>
+          <pre>匹配顺序：
+1. objectType + eventType + toStatus
+2. fromStatus 包含关系
+3. country / store / bizLine / customerType
+4. 附加条件（事件属性 AND/OR）
+5. 触发器 enabled = 1
+
+去重：
+- eventId 唯一（event_inbox）
+- (objectType,objectId,toStatus,statusVersion)
+  唯一（transition 幂等）
+- 规则级：同对象 + 同触发器 + dedupeWindow
+  内只触发一次
+- 频控：同收件人 + 同模板 + 频控窗口
+
+CRM 侧建议：
+- 状态变更事务内调用 report（best effort）
+- 失败落本地 outbox，由补偿任务重投
+- 也可由 DB 状态扫描兜底（P1）</pre>
+        </div>
+        <div class="fcard">
+          <span class="tag">动作执行</span>
+          <h4>③ 通用动作编排</h4>
+          <pre>动作按 seq 串行，支持 delaySeconds：
+- SEND_EMAIL：
+  POST /logan/base/email/platform/sendTemplateMailAsync
+  { "uuid":"logNo_...", "appCode":"marketing-txn",
+    "templateCode":"TD_THANKS_EN",
+    "receivers":["alex@example.com"],
+    "params": { "firstName":"Alex", ... } }
+
+- SEND_SMS：
+  POST /logan/base/message/sendMessageByTemplate
+  { "templateCode":"SMS_TD_THANKS",
+    "channelCode":"SMS",
+    "messageParams": { "firstName":"Alex" } }
+
+- WEBHOOK（预留）：POST 业务回调
+
+动作级重试：
+5s → 30s → 2m → 10m → 1h，最多 5 次
+超过 → trigger_dlq，可人工重放
+
+事务发件隔离：
+独立 appCode / server / signal，
+不复用营销退订与频控口径</pre>
+        </div>
+      </div>
+
+      <div class="bcard" style="margin-top:12px">
+        <div class="bhead"><span class="title">样例端到端：试驾完成触发感谢信</span></div>
+        <div class="bbody">
+          <div class="timeline">
+            <div class="tl"><b>1. 事件产生</b><div class="meta">CRM 试驾完成（status 2 → 4），同事务调用 <code>report</code>，携带 recipient + attributes 快照</div></div>
+            <div class="tl"><b>2. 接入与幂等</b><div class="meta">M4 校验 eventId / transition 唯一，写 <code>event_inbox</code>，重复则直接 dedup 返回</div></div>
+            <div class="tl"><b>3. 规则匹配</b><div class="meta">命中 trg_3001：对象=TRIAL_DRIVE、toStatus=4、国家 ∈ {GB,DE,FR}、去重 24h</div></div>
+            <div class="tl"><b>4. 模板渲染</b><div class="meta">取 <code>tpl_1001 v3</code>（PUBLISHED，冻结 HTML），把 ${firstName}/${vehicleModel} 替换为事件快照</div></div>
+            <div class="tl"><b>5. 发送</b><div class="meta">调用 <code>sendTemplateMailAsync</code>（appCode=marketing-txn，uuid=logNo 幂等）→ 写 trigger_log；失败退避重试</div></div>
+            <div class="tl"><b>6. 双发切换</b><div class="meta">上线前关闭 CRM 现有 Spring Event 的试驾完成邮件，避免同一事件发两封</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rules" style="margin-top:12px">
+        设计原则：① 业务系统只负责“上报状态事件”，不直接调发信接口；② 只有具备状态机的对象才允许接入；
+        ③ 事务邮件豁免营销退订，但保留硬退信/投诉/黑名单拦截；④ 事件与动作均幂等，可重放。
+      </div>
+    </div>
+  </div>
+
+  <!-- 详情抽屉 -->
+  <aside class="drawer" id="drawer">
+    <div class="dhead">
+      <div style="flex:1"><h3 id="dTitle">触发器</h3><p id="dMeta">—</p></div>
+      <button class="iconbtn" id="btnCloseDrawer">×</button>
+    </div>
+    <div class="dbody">
+      <div class="sec"><h4>触发条件</h4><div class="kv" id="dCond"></div></div>
+      <div class="sec"><h4>动作编排</h4><div id="dActions"></div></div>
+      <div class="sec"><h4>最近执行</h4><div id="dRuns"></div></div>
+      <div class="sec"><h4>运行指标</h4><div class="kv" id="dKv"></div></div>
+      <div class="sec" style="display:flex;gap:6px">
+        <button class="btn primary" id="dToggle">停用</button>
+        <button class="btn" id="dEdit">编辑</button>
+        <button class="btn danger" id="dDelete">删除</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 模拟事件弹窗 -->
+  <div class="modal-back" id="simModal">
+    <div class="modal">
+      <div class="mh"><h3>模拟状态事件（试驾完成）</h3><div class="spacer"></div><button class="iconbtn" data-close="simModal">×</button></div>
+      <div class="mb">
+        <pre class="json" id="simJson"></pre>
+        <div class="hint" style="margin-top:8px">模拟会走：事件接入 → 规则匹配 → 模板渲染 → 发送（mock），并写入执行日志。</div>
+      </div>
+      <div class="mf"><button class="btn" data-close="simModal">取消</button><button class="btn primary" id="btnRunSim">发送事件</button></div>
+    </div>
+  </div>
+
+  <!-- 日志详情弹窗 -->
+  <div class="modal-back" id="logModal">
+    <div class="modal">
+      <div class="mh"><h3 id="lmTitle">执行详情</h3><div class="spacer"></div><button class="iconbtn" data-close="logModal">×</button></div>
+      <div class="mb">
+        <div class="timeline" id="lmTimeline"></div>
+        <pre class="json" id="lmJson" style="margin-top:10px"></pre>
+      </div>
+      <div class="mf"><button class="btn" data-close="logModal">关闭</button><button class="btn primary" id="lmReplay">重放</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)];
+  const el=(t,c,h)=>{const n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n;};
+  function toast(t,k){const b=$('#toast');const d=el('div',k||'',t);b.appendChild(d);setTimeout(()=>d.remove(),2600);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function nowStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+
+  /* ---------- 目录 ---------- */
+  const OBJECTS={
+    TEST_DRIVE:{label:'试驾',p0:true,statuses:[{v:1,label:'已预约'},{v:2,label:'已确认'},{v:6,label:'进行中'},{v:4,label:'已完成'},{v:5,label:'已取消'},{v:7,label:'已逾期'}]},
+    OPPORTUNITY:{label:'线索/商机',p0:true,statuses:[{v:20,label:'待跟进'},{v:30,label:'跟进中'},{v:40,label:'已预约试驾'},{v:50,label:'试驾完成'},{v:60,label:'已下单'},{v:80,label:'暂败'},{v:90,label:'无效'}]},
+    CUSTOMER:{label:'客户',p0:true,statuses:[{v:0,label:'未订阅'},{v:1,label:'已订阅'}]},
+    ORDER:{label:'订单',p0:false,statuses:[{v:1,label:'待支付'},{v:2,label:'已支付'},{v:3,label:'已交付'},{v:4,label:'已取消'}]},
+    QUOTATION:{label:'报价单',p0:false,statuses:[{v:1,label:'草稿'},{v:2,label:'已发送'},{v:3,label:'已接受'},{v:4,label:'已拒绝'}]}
+  };
+  const TEMPLATES=[
+    {id:'tpl_1001',name:'试驾完成感谢信',version:3,vars:['customer.firstName','testDrive.model','testDrive.storeName','links.reportUrl']},
+    {id:'tpl_1006',name:'试驾预约提醒（24h）',version:2,vars:['customer.firstName','testDrive.bookedTime','testDrive.storeName']},
+    {id:'tpl_1002',name:'G9L 上市发布邀请',version:2,vars:['customer.firstName','links.bookingUrl']},
+    {id:'tpl_1004',name:'订阅确认 Double Opt-in',version:4,vars:['customer.firstName','links.confirmUrl']}
+  ];
+  const SOURCES=[
+    ['event.recipient.firstName','收件人名'],
+    ['event.recipient.lastName','收件人姓'],
+    ['event.recipient.email','收件人邮箱'],
+    ['event.attributes.vehicleModel','事件.车型'],
+    ['event.attributes.storeName','事件.门店'],
+    ['event.attributes.bookedTime','事件.预约时间'],
+    ['event.links.reportUrl','事件.报告链接'],
+    ['event.links.bookingUrl','事件.预约链接'],
+    ['event.links.confirmUrl','事件.确认链接'],
+    ['constant','固定值']
+  ];
+
+  /* ---------- 数据 ---------- */
+  const state={
+    triggers:[
+      {id:'trg_3001',name:'试驾完成 → 感谢信',code:'trg_testdrive_complete',object:'TEST_DRIVE',from:[2,6],to:4,status:'ENABLED',
+       countries:'GB,DE,FR',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'24h',freq:'1/24h',extra:[],
+       actions:[{type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','links.reportUrl':'event.links.reportUrl'}},
+                {type:'SMS',template:'SMS_TD_THANKS',locale:'en-GB',delay:3600}],
+       today:1284,success:99.2},
+      {id:'trg_3002',name:'试驾预约 → 24h 提醒',code:'trg_testdrive_reminder',object:'TEST_DRIVE',from:[1],to:2,status:'ENABLED',
+       countries:'GB,DE,FR,NL',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'48h',freq:'1/48h',extra:[],
+       actions:[{type:'EMAIL',template:'tpl_1006',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.bookedTime':'event.attributes.bookedTime','testDrive.storeName':'event.attributes.storeName'}}],
+       today:642,success:99.6},
+      {id:'trg_3003',name:'试驾取消 → 挽回邮件',code:'trg_testdrive_cancel',object:'TEST_DRIVE',from:[1,2],to:5,status:'DISABLED',
+       countries:'GB,DE',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'72h',freq:'1/72h',extra:[],
+       actions:[{type:'EMAIL',template:'tpl_1002',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','links.bookingUrl':'event.links.bookingUrl'}}],
+       today:0,success:0},
+      {id:'trg_3004',name:'线索试驾完成 → 销售通知',code:'trg_lead_td_done_notify',object:'OPPORTUNITY',from:[40],to:50,status:'ENABLED',
+       countries:'GB,DE,FR',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'12h',freq:'2/24h',extra:[],
+       actions:[{type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel'}}],
+       today:318,success:98.7},
+      {id:'trg_3005',name:'订阅确认（Double Opt-in）',code:'trg_double_optin',object:'CUSTOMER',from:[0],to:1,status:'ENABLED',
+       countries:'',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'1h',freq:'1/24h',extra:[],
+       actions:[{type:'EMAIL',template:'tpl_1004',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','links.confirmUrl':'event.links.confirmUrl'}}],
+       today:96,success:99.9},
+      {id:'trg_3006',name:'订单已交付 → 交付感谢（P1）',code:'trg_order_delivered',object:'ORDER',from:[2],to:3,status:'DISABLED',
+       countries:'GB,DE',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'24h',freq:'1/24h',extra:[],
+       actions:[{type:'SMS',template:'SMS_ORDER_DELIVERED',locale:'en-GB',delay:0}],
+       today:0,success:0}
+    ],
+    logs:[
+      {id:'log_9001',at:'2026-12-05 08:31:14',eventId:'evt:TEST_DRIVE:td_88:4:17',trigger:'trg_testdrive_complete',object:'TEST_DRIVE',objectId:'td_88',action:'EMAIL',status:'SUCCESS',retry:0,ms:620,error:''},
+      {id:'log_9002',at:'2026-12-05 08:31:15',eventId:'evt:TEST_DRIVE:td_88:4:17',trigger:'trg_testdrive_complete',object:'TEST_DRIVE',objectId:'td_88',action:'SMS',status:'RETRY',retry:2,ms:1840,error:'SMS gateway timeout'},
+      {id:'log_9003',at:'2026-12-05 08:22:03',eventId:'evt:TEST_DRIVE:td_87:4:16',trigger:'trg_testdrive_complete',object:'TEST_DRIVE',objectId:'td_87',action:'EMAIL',status:'SUCCESS',retry:0,ms:580,error:''},
+      {id:'log_9004',at:'2026-12-05 08:10:44',eventId:'evt:TEST_DRIVE:td_86:4:15',trigger:'trg_testdrive_complete',object:'TEST_DRIVE',objectId:'td_86',action:'EMAIL',status:'FAILED',retry:5,ms:360000,error:'Hard bounce: mailbox not found'},
+      {id:'log_9005',at:'2026-12-05 07:58:10',eventId:'evt:CUSTOMER:cust_12:1:3',trigger:'trg_double_optin',object:'CUSTOMER',objectId:'cust_12',action:'EMAIL',status:'SUCCESS',retry:0,ms:410,error:''}
+    ],
+    draft:null,
+    editingId:null,
+    selected:null,
+    logSelected:null
+  };
+
+  function newDraft(){
+    const nid='trg_'+Math.floor(3100+Math.random()*800);
+    return {id:nid,name:'',code:nid,object:'TEST_DRIVE',from:[2],to:4,
+      status:'DISABLED',countries:'GB,DE,FR',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'24h',freq:'1/24h',extra:[],
+      actions:[{type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','links.reportUrl':'event.links.reportUrl'}}],
+      today:0,success:0};
+  }
+
+  /* ---------- Tabs ---------- */
+  function switchTab(tab){
+    $$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));
+    $('#view-list').style.display=tab==='list'?'flex':'none';
+    $('#view-builder').style.display=tab==='builder'?'block':'none';
+    $('#view-logs').style.display=tab==='logs'?'flex':'none';
+    $('#view-api').style.display=tab==='api'?'block':'none';
+    if(tab==='logs') renderLogs();
+  }
+  $$('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+
+  /* ---------- 列表 ---------- */
+  function statusPill(s){return s==='ENABLED'?'<span class="pill on">● 已启用</span>':'<span class="pill off">● 已停用</span>';}
+  function objectLabel(o){return OBJECTS[o]?OBJECTS[o].label:o;}
+  function statusLabel(o,v){const def=OBJECTS[o];const hit=def&&def.statuses.find(x=>String(x.v)===String(v));return hit?hit.label:('状态'+v);}
+  function actionChips(t){
+    return t.actions.map(a=>{
+      if(a.type==='EMAIL') return '<span class="chip blue">EMAIL '+(templateName(a.template)||a.template)+'</span>';
+      if(a.type==='SMS') return '<span class="chip purple">SMS</span>';
+      return '<span class="chip green">WEBHOOK</span>';
+    }).join('');
+  }
+  function templateName(id){const t=TEMPLATES.find(x=>x.id===id);return t?t.name:'';}
+  function renderList(){
+    const q=($('#trgSearch').value||'').toLowerCase();
+    const ob=$('#trgObject').value, st=$('#trgStatus').value;
+    const list=state.triggers.filter(t=>{
+      if(q&&!(t.name.toLowerCase().includes(q)||t.code.includes(q)))return false;
+      if(ob&&t.object!==ob)return false;
+      if(st&&t.status!==st)return false;
+      return true;
+    });
+    const body=$('#trgBody'); body.innerHTML='';
+    if(!list.length) body.innerHTML='<tr><td colspan="8"><div class="empty">没有匹配的触发器</div></td></tr>';
+    list.forEach(t=>{
+      const tr=el('tr');
+      const from=t.from.map(v=>statusLabel(t.object,v)).join(' / ');
+      const to=statusLabel(t.object,t.to);
+      tr.innerHTML='<td><div class="tname"><b>'+esc(t.name)+'</b><small>'+esc(t.code)+'</small></div></td>'+
+        '<td><span class="chip">'+esc(objectLabel(t.object))+'</span><div style="font-size:10.5px;color:#64748b;margin-top:3px">'+esc(from)+' <span class="arrow">→</span> <b>'+esc(to)+'</b></div></td>'+
+        '<td style="font-size:10.5px;color:#64748b">'+esc(t.countries||'不限')+(t.bizLine?' · '+esc(t.bizLine):'')+'</td>'+
+        '<td>'+actionChips(t)+'</td>'+
+        '<td style="font-size:10.5px;color:#64748b">去重 '+esc(t.dedupe)+'<br>频控 '+esc(t.freq)+'</td>'+
+        '<td>'+statusPill(t.status)+'</td>'+
+        '<td>'+t.today+'<div style="font-size:10px;color:#64748b">'+t.success+'%</div></td>'+
+        '<td><div class="rowacts"><button class="iconbtn" title="详情">◉</button></div></td>';
+      tr.addEventListener('click',()=>openDetail(t.id));
+      body.appendChild(tr);
+    });
+    $('#stTotal').textContent=state.triggers.length;
+    $('#stOn').textContent=state.triggers.filter(t=>t.status==='ENABLED').length;
+    const today=state.triggers.reduce((a,t)=>a+t.today,0);
+    $('#stToday').textContent=today.toLocaleString('en-US');
+    const on=state.triggers.filter(t=>t.status==='ENABLED'&&t.success>0);
+    $('#stRate').textContent=on.length?(on.reduce((a,t)=>a+t.success,0)/on.length).toFixed(1)+'%':'—';
+    $('#tabCount').textContent=state.triggers.length;
+  }
+
+  /* ---------- 详情 ---------- */
+  function openDetail(id){
+    const t=state.triggers.find(x=>x.id===id); if(!t) return;
+    state.selected=t;
+    $('#dTitle').textContent=t.name;
+    $('#dMeta').textContent=t.id+' · '+objectLabel(t.object)+' · '+t.code;
+    $('#dCond').innerHTML='<span>事件</span><span>STATUS_CHANGED</span>'+
+      '<span>从 → 到</span><span>'+t.from.map(v=>statusLabel(t.object,v)).join(' / ')+' → <b>'+statusLabel(t.object,t.to)+'</b></span>'+
+      '<span>国家 / 业务线</span><span>'+esc(t.countries||'不限')+' / '+esc(t.bizLine||'不限')+'</span>'+
+      '<span>去重 / 频控</span><span>'+esc(t.dedupe)+' / '+esc(t.freq)+'</span>'+
+      '<span>状态</span><span>'+statusPill(t.status)+'</span>';
+    const ab=$('#dActions'); ab.innerHTML='';
+    t.actions.forEach((a,i)=>{
+      const row=el('div','vrow');
+      const label=a.type==='EMAIL'?('EMAIL · '+templateName(a.template)+' v'+(TEMPLATES.find(x=>x.id===a.template)||{}).version+' · '+a.locale)
+        :(a.type==='SMS'?('SMS · '+a.template+' · '+a.locale):'WEBHOOK');
+      row.innerHTML='<span class="no" style="width:40px">#'+(i+1)+'</span><span class="meta">'+esc(label)+' · 延迟 '+a.delay+'s</span>';
+      ab.appendChild(row);
+    });
+    const rb=$('#dRuns'); rb.innerHTML='';
+    const runs=state.logs.filter(l=>l.trigger===t.code).slice(0,5);
+    if(!runs.length) rb.innerHTML='<div class="hint">暂无执行记录</div>';
+    runs.forEach(l=>{
+      const row=el('div','vrow');
+      row.innerHTML='<span class="no" style="width:38px;font-size:10px">'+esc(l.action)+'</span><span class="meta">'+esc(l.at)+' · '+l.ms+'ms</span>'+
+        (l.status==='SUCCESS'?'<span class="pill ok">成功</span>':l.status==='RETRY'?'<span class="pill retry">重试'+l.retry+'</span>':'<span class="pill fail">失败</span>');
+      rb.appendChild(row);
+    });
+    $('#dKv').innerHTML='<span>今日触发</span><b>'+t.today+'</b>'+
+      '<span>成功率</span><b>'+t.success+'%</b>'+
+      '<span>动作数</span><span>'+t.actions.length+'</span>'+
+      '<span>幂等键</span><code>eventId + transition</code>';
+    $('#dToggle').textContent=t.status==='ENABLED'?'停用':'启用';
+    $('#drawer').classList.add('open');
+  }
+  $('#btnCloseDrawer').addEventListener('click',()=>$('#drawer').classList.remove('open'));
+  $('#dToggle').addEventListener('click',()=>{
+    const t=state.selected; t.status=t.status==='ENABLED'?'DISABLED':'ENABLED';
+    renderList(); openDetail(t.id); toast('已'+(t.status==='ENABLED'?'启用':'停用'),'ok');
+  });
+  $('#dEdit').addEventListener('click',()=>{ loadDraft(state.selected); $('#drawer').classList.remove('open'); switchTab('builder'); });
+  $('#dDelete').addEventListener('click',()=>{
+    const t=state.selected;
+    if(t.actions.length && t.status==='ENABLED' && t.today>0){ toast('运行中的触发器请先停用','warn'); return; }
+    state.triggers=state.triggers.filter(x=>x.id!==t.id); $('#drawer').classList.remove('open'); renderList(); toast('已删除','ok');
+  });
+
+  /* ---------- 构建器 ---------- */
+  function loadDraft(t){
+    state.draft=JSON.parse(JSON.stringify(t)); state.editingId=t.id;
+    $('#bTitle').textContent='编辑触发器'; $('#bCode').textContent=t.code;
+    $('#bStatus').textContent='编辑中';
+    renderBuilder();
+  }
+  function startNew(){
+    state.draft=newDraft(); state.editingId=null;
+    $('#bTitle').textContent='新建触发器'; $('#bCode').textContent=state.draft.code;
+    $('#bStatus').textContent='未保存';
+    switchTab('builder'); renderBuilder();
+  }
+  $('#btnNewTrg').addEventListener('click',startNew);
+
+  function renderBuilder(){
+    const d=state.draft;
+    // object options
+    const ob=$('#bObject'); ob.innerHTML='';
+    Object.entries(OBJECTS).forEach(([k,v])=>{
+      const o=el('option',null,v.label+(v.p0?'':'（P1 待接）')); o.value=k; if(d.object===k)o.selected=true; ob.appendChild(o);
+    });
+    $('#bName').value=d.name;
+    $('#bCountries').value=d.countries; $('#bBizLine').value=d.bizLine; $('#bStores').value=d.stores;
+    $('#bCustomerType').value=d.customerType; $('#bDedupe').value=d.dedupe; $('#bFreq').value=d.freq;
+    renderStatusChips();
+    renderExtras();
+    renderActions();
+    renderMapping();
+    updatePreview();
+  }
+  function renderStatusChips(){
+    const d=state.draft, def=OBJECTS[d.object];
+    const fromBox=$('#bFrom'); fromBox.innerHTML='';
+    def.statuses.forEach(s=>{
+      const b=el('button','chipbtn'+(d.from.includes(s.v)?' on':''),s.label);
+      b.addEventListener('click',()=>{
+        if(d.from.includes(s.v)) d.from=d.from.filter(x=>x!==s.v); else d.from.push(s.v);
+        renderStatusChips();
+      });
+      fromBox.appendChild(b);
+    });
+    const toBox=$('#bTo'); toBox.innerHTML='';
+    def.statuses.forEach(s=>{
+      const b=el('button','chipbtn'+(d.to===s.v?' on':''),s.label);
+      b.addEventListener('click',()=>{ d.to=s.v; renderStatusChips(); });
+      toBox.appendChild(b);
+    });
+  }
+  $('#bObject').addEventListener('change',()=>{
+    const d=state.draft; d.object=$('#bObject').value;
+    const def=OBJECTS[d.object];
+    d.from=[def.statuses[0].v]; d.to=def.statuses[Math.min(1,def.statuses.length-1)].v;
+    renderStatusChips(); updatePreview();
+  });
+  $('#bEvent').addEventListener('change',updatePreview);
+  ['bCountries','bBizLine','bStores','bCustomerType','bDedupe','bFreq'].forEach(id=>{
+    $('#'+id).addEventListener('input',()=>{ state.draft[id.replace('b','').replace(/^./,c=>c.toLowerCase())]=$('#'+id).value; updatePreview(); });
+    $('#'+id).addEventListener('change',()=>{ state.draft[id.replace('b','').replace(/^./,c=>c.toLowerCase())]=$('#'+id).value; updatePreview(); });
+  });
+
+  function renderExtras(){
+    const box=$('#bExtra'); box.innerHTML='';
+    (state.draft.extra||[]).forEach((e,i)=>{
+      const row=el('div','maprow');
+      const f=el('select'); [['amount','订单金额'],['customerType','客户类型'],['storeName','门店'],['vehicleModel','车型']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;if(e.field===v)o.selected=true;f.appendChild(o);});
+      const op=el('select'); [['=','等于'],['>=','≥'],['<=','≤'],['in','属于']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;if(e.op===v)o.selected=true;op.appendChild(o);});
+      const val=el('input'); val.type='text'; val.value=e.value||''; val.style.flex='1'; val.style.height='26px'; val.style.fontSize='11px';
+      const del=el('button','del','×');
+      f.addEventListener('change',()=>{e.field=f.value;updatePreview();});
+      op.addEventListener('change',()=>{e.op=op.value;updatePreview();});
+      val.addEventListener('input',()=>{e.value=val.value;updatePreview();});
+      del.addEventListener('click',()=>{state.draft.extra.splice(i,1);renderExtras();});
+      row.appendChild(f);row.appendChild(op);row.appendChild(val);row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+  $('#btnAddExtra').addEventListener('click',()=>{
+    state.draft.extra=state.draft.extra||[];
+    state.draft.extra.push({field:'amount',op:'>=',value:''});
+    renderExtras();
+  });
+
+  function renderActions(){
+    const box=$('#bActions'); box.innerHTML='';
+    state.draft.actions.forEach((a,i)=>{
+      const card=el('div','actioncard');
+      const head=el('div','ah');
+      head.innerHTML='<span>#'+(i+1)+'</span><span class="type '+a.type.toLowerCase()+'">'+a.type+'</span><span class="hint">按顺序执行</span>';
+      const del=el('button','del','×');
+      del.addEventListener('click',()=>{state.draft.actions.splice(i,1);renderActions();renderMapping();updatePreview();});
+      head.appendChild(del); card.appendChild(head);
+      const grid=el('div','grid');
+      if(a.type==='EMAIL'){
+        const tpl=el('select'); TEMPLATES.forEach(t=>{const o=el('option',null,t.name+' v'+t.version);o.value=t.id;if(a.template===t.id)o.selected=true;tpl.appendChild(o);});
+        tpl.addEventListener('change',()=>{a.template=tpl.value;renderMapping();updatePreview();});
+        const loc=el('select'); ['en-GB','de-DE','fr-FR','nl-NL','es-ES'].forEach(v=>{const o=el('option',null,v);o.value=v;if(a.locale===v)o.selected=true;loc.appendChild(o);});
+        loc.addEventListener('change',()=>{a.locale=loc.value;updatePreview();});
+        const delay=el('input'); delay.type='number'; delay.value=a.delay; delay.title='延迟秒数'; delay.addEventListener('input',()=>{a.delay=Number(delay.value)||0;updatePreview();});
+        const add=el('div','hint','模板 v'+(TEMPLATES.find(x=>x.id===a.template)||{}).version);
+        grid.appendChild(tpl);grid.appendChild(loc);grid.appendChild(delay);grid.appendChild(add);
+      } else if(a.type==='SMS'){
+        const tpl=el('input'); tpl.type='text'; tpl.value=a.template||''; tpl.placeholder='短信模板编码'; tpl.addEventListener('input',()=>{a.template=tpl.value;});
+        const loc=el('select'); ['en-GB','de-DE','fr-FR','nl-NL','es-ES'].forEach(v=>{const o=el('option',null,v);o.value=v;if(a.locale===v)o.selected=true;loc.appendChild(o);});
+        loc.addEventListener('change',()=>{a.locale=loc.value;});
+        const delay=el('input'); delay.type='number'; delay.value=a.delay; delay.title='延迟秒数'; delay.addEventListener('input',()=>{a.delay=Number(delay.value)||0;});
+        grid.appendChild(tpl);grid.appendChild(loc);grid.appendChild(delay);grid.appendChild(el('div','hint','渠道 SMS'));
+      } else {
+        const url=el('input'); url.type='text'; url.placeholder='https://...'; url.value=a.url||''; url.addEventListener('input',()=>{a.url=url.value;});
+        grid.appendChild(url);grid.appendChild(el('div','hint','预留'));grid.appendChild(el('div','hint',''));grid.appendChild(el('div','hint',''));
+      }
+      card.appendChild(grid);
+      box.appendChild(card);
+    });
+  }
+  $$('[data-add-action]').forEach(b=>b.addEventListener('click',()=>{
+    const type=b.dataset.addAction;
+    if(type==='EMAIL') state.draft.actions.push({type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel'}});
+    if(type==='SMS') state.draft.actions.push({type:'SMS',template:'SMS_TD_THANKS',locale:'en-GB',delay:3600});
+    if(type==='WEBHOOK') state.draft.actions.push({type:'WEBHOOK',url:'',delay:0});
+    renderActions(); renderMapping(); updatePreview();
+  }));
+
+  function renderMapping(){
+    const box=$('#bMapping'); box.innerHTML='';
+    const email=state.draft.actions.find(a=>a.type==='EMAIL');
+    if(!email){ box.innerHTML='<div class="hint">添加邮件动作后可配置变量</div>'; return; }
+    const tpl=TEMPLATES.find(x=>x.id===email.template);
+    if(!tpl){ box.innerHTML='<div class="hint">请选择模板</div>'; return; }
+    email.mapping=email.mapping||{};
+    const defaults={'customer.firstName':'event.recipient.firstName','customer.lastName':'event.recipient.lastName','customer.email':'event.recipient.email',
+      'testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','testDrive.bookedTime':'event.attributes.bookedTime',
+      'links.reportUrl':'event.links.reportUrl','links.bookingUrl':'event.links.bookingUrl','links.confirmUrl':'event.links.confirmUrl'};
+    tpl.vars.forEach(v=>{
+      if(!email.mapping[v]) email.mapping[v]=defaults[v]||'event.recipient.firstName';
+      const row=el('div','maprow');
+      row.innerHTML='<code>${'+v+'}</code><span class="arrow">←</span>';
+      const sel=el('select'); sel.style.flex='1';
+      SOURCES.forEach(([k,l])=>{const o=el('option',null,l);o.value=k;if(email.mapping[v]===k)o.selected=true;sel.appendChild(o);});
+      sel.addEventListener('change',()=>{email.mapping[v]=sel.value;updatePreview();});
+      row.appendChild(sel);
+      box.appendChild(row);
+    });
+  }
+
+  let simSeq=0;
+  function renderSample(){
+    simSeq+=1;
+    return {eventId:'evt:TEST_DRIVE:td_88:4:'+(16+simSeq),eventType:'STATUS_CHANGED',objectType:'TEST_DRIVE',objectId:'td_88',
+      fromStatus:'2',toStatus:'4',statusVersion:16+simSeq,occurredAt:'2026-12-05T08:31:12Z',bizLineId:'EU',countryCode:'GB',storeId:'store_1001',
+      customerType:'INDIVIDUAL',
+      recipient:{email:'alex@example.com',firstName:'Alex',lastName:'Chen',locale:'en-GB',phone:'+447700900123'},
+      links:{opportunityId:'opp_88',testDriveId:'td_88',customerId:'cust_88',reportUrl:'https://xpeng.com/report/td_88'},
+      attributes:{vehicleModel:'XPENG G6',storeName:'XPENG London',bookedTime:'2026-12-06 10:00'},
+      traceId:'trace_abc'};
+  }
+  function resolveSource(path){
+    const ev=renderSample();
+    if(path==='constant') return '固定值';
+    const parts=path.split('.').slice(1);
+    let cur=ev;
+    parts.forEach(p=>{ cur = cur && cur[p]!=null ? cur[p] : undefined; });
+    return cur==null?'':String(cur);
+  }
+  function updatePreview(){
+    const email=state.draft.actions.find(a=>a.type==='EMAIL');
+    const tpl=email?TEMPLATES.find(x=>x.id===email.template):null;
+    const values={};
+    if(email&&tpl){ tpl.vars.forEach(v=>{ values[v]=resolveSource((email.mapping||{})[v]||''); }); }
+    const from=state.draft.from.map(v=>statusLabel(state.draft.object,v)).join(' / ');
+    const to=statusLabel(state.draft.object,state.draft.to);
+    const html='<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#eef2f7;font-family:Arial,Helvetica,sans-serif">'
+      +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f7"><tr><td align="center" style="padding:16px 8px">'
+      +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff">'
+      +'<tr><td style="background:#0b1220;padding:20px;text-align:center;color:#fff;font-size:20px;font-weight:700">XPENG</td></tr>'
+      +'<tr><td style="padding:26px 30px 8px"><div style="font-size:20px;font-weight:700;color:#0f172a">'+(values['customer.firstName']||'{{customer.firstName}}')+'，感谢您的试驾</div>'
+      +'<div style="font-size:14px;line-height:1.7;color:#334155;margin-top:12px">您已完成 '+(values['testDrive.model']||'{{testDrive.model}}')+' 的试驾体验，门店：'+(values['testDrive.storeName']||'{{testDrive.storeName}}')+'。</div>'
+      +'<div style="margin-top:18px"><a href="#" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;font-size:14px">查看试驾报告</a></div></td></tr>'
+      +'<tr><td style="background:#0b1220;padding:14px;text-align:center;font-size:11px;color:#94a3b8">XPENG European Holding B.V.</td></tr>'
+      +'</table></td></tr></table></body></html>';
+    const f=$('#bPreview'); if(f) f.srcdoc=html;
+    $('#bSummary').innerHTML='<span>事件</span><span>'+objectLabel(state.draft.object)+' · STATUS_CHANGED</span>'+
+      '<span>状态</span><span>'+esc(from)+' → <b>'+esc(to)+'</b></span>'+
+      '<span>动作</span><span>'+state.draft.actions.map(a=>a.type).join(' → ')+'</span>'+
+      '<span>去重 / 频控</span><span>'+esc(state.draft.dedupe)+' / '+esc(state.draft.freq)+'</span>';
+    if(state.logSelected) return;
+  }
+  ['bName'].forEach(id=>$('#'+id).addEventListener('input',()=>{state.draft.name=$('#'+id).value;}));
+
+  function saveTrigger(enable){
+    const d=state.draft;
+    d.name=$('#bName').value.trim();
+    if(!d.name){ toast('请填写触发器名称','warn'); return; }
+    if(!d.actions.length){ toast('至少配置一个动作','warn'); return; }
+    if(d.actions.some(a=>a.type==='EMAIL'&&!a.template)){ toast('请选择邮件模板','warn'); return; }
+    d.status=enable?'ENABLED':'DISABLED';
+    const exist=state.triggers.findIndex(t=>t.id===d.id);
+    if(exist>=0) state.triggers[exist]=d;
+    else { state.triggers.unshift(d); }
+    $('#bStatus').textContent='已保存';
+    renderList(); toast('已保存'+(enable?'并启用':'草稿'),'ok'); switchTab('list');
+  }
+  $('#btnSaveTrg').addEventListener('click',()=>saveTrigger(true));
+  $('#btnSaveDraft').addEventListener('click',()=>saveTrigger(false));
+  $('#btnPreviewRefresh').addEventListener('click',()=>{updatePreview();toast('预览已刷新','ok');});
+  $('#btnTestEvent').addEventListener('click',()=>runTrigger(state.draft,true));
+
+  /* ---------- 模拟事件 ---------- */
+  function runTrigger(t,fromBuilder){
+    const ev=renderSample();
+    const dedupKey=ev.objectType+':'+ev.objectId+':'+ev.toStatus+':'+ev.statusVersion;
+    const dup=state.logs.some(l=>l.eventId===ev.eventId);
+    if(dup){ toast('eventId 重复，已幂等丢弃','warn'); return; }
+    let ok=0, fail=0;
+    t.actions.forEach(a=>{
+      const success=Math.random()>0.12;
+      if(success) ok++; else fail++;
+      state.logs.unshift({id:'log_'+Math.floor(9100+Math.random()*800),at:nowStr(),eventId:ev.eventId,
+        trigger:t.code,object:ev.objectType,objectId:ev.objectId,action:a.type,
+        status:success?'SUCCESS':(Math.random()>0.5?'RETRY':'FAILED'),retry:success?0:(1+Math.floor(Math.random()*4)),
+        ms:success?Math.floor(300+Math.random()*500):Math.floor(1500+Math.random()*3000),
+        error:success?'':'mock: send timeout'});
+    });
+    if(fromBuilder){
+      toast('样例事件已触发：'+ok+' 成功 / '+fail+' 失败','ok');
+      $('#bStatus').textContent='已用样例测试（生成 '+t.actions.length+' 条日志）';
+    } else {
+      toast('事件已接收，命中 '+t.name+'：'+ok+' 成功 / '+fail+' 失败','ok');
+    }
+  }
+  $('#btnSimulate').addEventListener('click',()=>{
+    const t=state.triggers.find(x=>x.code==='trg_testdrive_complete')||state.triggers[0];
+    $('#simJson').textContent=JSON.stringify(renderSample(),null,2);
+    $('#simModal').classList.add('open');
+    $('#btnRunSim').onclick=()=>{ $('#simModal').classList.remove('open'); runTrigger(t,false); renderList(); };
+  });
+
+  /* ---------- 日志 ---------- */
+  function logPill(s){
+    if(s==='SUCCESS')return '<span class="pill ok">成功</span>';
+    if(s==='RETRY')return '<span class="pill retry">重试中</span>';
+    if(s==='DLQ')return '<span class="pill fail">死信</span>';
+    return '<span class="pill fail">失败</span>';
+  }
+  function renderLogs(){
+    const q=($('#logSearch').value||'').toLowerCase();
+    const st=$('#logStatus').value;
+    const list=state.logs.filter(l=>{
+      if(q&&!(l.eventId.toLowerCase().includes(q)||l.objectId.toLowerCase().includes(q)))return false;
+      if(st&&l.status!==st)return false;
+      return true;
+    });
+    const body=$('#logBody'); body.innerHTML='';
+    if(!list.length) body.innerHTML='<tr><td colspan="9"><div class="empty">没有匹配的日志</div></td></tr>';
+    list.forEach(l=>{
+      const tr=el('tr');
+      tr.innerHTML='<td style="font-size:10.5px;color:#64748b">'+esc(l.at)+'</td>'+
+        '<td><code style="font-size:10px">'+esc(l.eventId)+'</code></td>'+
+        '<td>'+esc(triggerName(l.trigger))+'</td>'+
+        '<td>'+esc(objectLabel(l.object))+'<div style="font-size:10px;color:#94a3b8">'+esc(l.objectId)+'</div></td>'+
+        '<td><span class="chip '+(l.action==='EMAIL'?'blue':'purple')+'">'+esc(l.action)+'</span></td>'+
+        '<td>'+logPill(l.status)+'</td>'+
+        '<td>'+l.retry+'</td><td>'+l.ms+'ms</td>'+
+        '<td style="font-size:10px;color:'+(l.error?'#b91c1c':'#94a3b8')+';max-width:180px">'+esc(l.error||'—')+'</td>';
+      tr.addEventListener('click',()=>openLog(l.id));
+      body.appendChild(tr);
+    });
+    const ok=state.logs.filter(l=>l.status==='SUCCESS').length;
+    const all=state.logs.length;
+    $('#logSummary').textContent='共 '+all+' 条 · 成功 '+ok+' · 失败/重试 '+(all-ok);
+    $('#logSummary').className='hint';
+  }
+  ['logSearch','logStatus'].forEach(id=>{const n=$('#'+id);n.addEventListener('input',renderLogs);n.addEventListener('change',renderLogs);});
+  function triggerName(code){const t=state.triggers.find(x=>x.code===code);return t?t.name:code;}
+  function openLog(id){
+    const l=state.logs.find(x=>x.id===id); if(!l) return;
+    state.logSelected=l;
+    $('#lmTitle').textContent=l.eventId+' · '+l.action;
+    const tl=$('#lmTimeline');
+    tl.innerHTML='<div class="tl"><b>事件接入</b><div class="meta">'+esc(l.at)+' · 幂等校验通过</div></div>'+
+      '<div class="tl"><b>规则匹配</b><div class="meta">命中 '+esc(l.trigger)+'</div></div>'+
+      '<div class="tl"><b>模板渲染</b><div class="meta">变量替换完成，HTML 冻结</div></div>'+
+      '<div class="tl"><b>发送</b><div class="meta">'+esc(l.action)+' · '+l.ms+'ms · '+logPill(l.status)+'</div></div>'+
+      '<div class="tl"><b>结果</b><div class="meta">'+(l.error?('错误：'+esc(l.error)):'发送成功，已写 trigger_log')+'</div></div>';
+    $('#lmJson').textContent=JSON.stringify({eventId:l.eventId,trigger:l.trigger,objectType:l.object,objectId:l.objectId,
+      action:l.action,status:l.status,retry:l.retry,costMs:l.ms,error:l.error||null},null,2);
+    $('#logModal').classList.add('open');
+  }
+  $('#lmReplay').addEventListener('click',()=>{
+    const l=state.logSelected; if(!l) return;
+    state.logs.unshift({id:'log_'+Math.floor(9200+Math.random()*700),at:nowStr(),eventId:l.eventId,trigger:l.trigger,
+      object:l.object,objectId:l.objectId,action:l.action,status:'SUCCESS',retry:l.retry+1,ms:420,error:''});
+    $('#logModal').classList.remove('open'); renderLogs(); toast('已重放（mock）','ok');
+  });
+
+  /* ---------- 绑定 ---------- */
+  ['trgSearch','trgObject','trgStatus'].forEach(id=>{const n=$('#'+id);n.addEventListener('input',renderList);n.addEventListener('change',renderList);});
+  $$('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).classList.remove('open')));
+  $$('.modal-back').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+  renderList(); renderLogs();
+})();
+</script>
+</body>
+</html>
