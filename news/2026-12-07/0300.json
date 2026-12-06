@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-07",
+  "time": "0300",
+  "label": "海外科技资讯快报",
+  "total": 43,
+  "sources": [
+    "Hacker News",
+    "The Verge",
+    "Ars Technica",
+    "Engadget",
+    "InfoQ",
+    "MIT Technology Review",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "Tencent solves 65 unsolved math problems with open-weight models and traces",
+      "link": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "source": "Hacker News"
+    },
+    {
+      "title": "The uncredited father of the CD has died",
+      "link": "https://www.theverge.com/tech/1051076/the-uncredited-father-of-the-cd-has-died",
+      "source": "The Verge"
+    },
+    {
+      "title": "Prime Video drops Vought Rising trailer at CCXP Brazil",
+      "link": "https://arstechnica.com/culture/2026/12/prime-video-drops-vought-rising-trailer-at-ccxp-brazil/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "How to cancel your SiriusXM account",
+      "link": "https://www.engadget.com/2334233/how-to-cancel-siriusxm-account/",
+      "source": "Engadget"
+    },
+    {
+      "title": "Datadog Open-Sources PG Proxy to Unify PostgreSQL Pooling and Routing",
+      "link": "https://www.infoq.com/news/2026/12/datadog-pg-proxy/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ"
+    },
+    {
+      "title": "The Download: Air-breathing satellites and AI’s drug industry takeover",
+      "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
+      "source": "MIT Technology Review"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Tencent solves 65 unsolved math problems with open-weight models and traces",
+          "link": "https://hy.tencent.ai/research/hymath?langVersion=en"
+        },
+        {
+          "title": "Cracking the cryptogram in a Zürich law firm's window",
+          "link": "https://www.dogatekin.com/blog/zurich-cryptogram/"
+        },
+        {
+          "title": "How fast can *you* break an elliptic curve?",
+          "link": "https://ecdlp.live/"
+        },
+        {
+          "title": "I Randomly Started Caring About Coconut Water",
+          "link": "https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html"
+        },
+        {
+          "title": "Mt. Gox still hasn't finished paying creditors, 12 years on",
+          "link": "https://blog.everstrike.io/mt-gox-repayment-timeline/"
+        },
+        {
+          "title": "LLM UI Smells and How to Avoid Them",
+          "link": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+        },
+        {
+          "title": "Using Kindle Paperwhite first gen (5th gen) in 2026",
+          "link": "https://issei.space/blog/kindle-paperwhite-5th-gen-2026/"
+        },
+        {
+          "title": "Mid-conversation system instructions in the Gemini API",
+          "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        },
+        {
+          "title": "How Hot Are Mitochondria?",
+          "link": "https://matthewleighton.substack.com/p/how-hot-are-mitochondria"
+        },
+        {
+          "title": "Artie (YC S23) Is Hiring Senior/Staff Engineers and Enterprise AES",
+          "link": "https://artie.com/careers"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "The uncredited father of the CD has died",
+          "link": "https://www.theverge.com/tech/1051076/the-uncredited-father-of-the-cd-has-died"
+        },
+        {
+          "title": "YouTube is demonetizing AI music",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music"
+        },
+        {
+          "title": "Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+          "link": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review"
+        },
+        {
+          "title": "There are too many yearly app recaps",
+          "link": "https://www.theverge.com/column/1050556/year-recaps-spotify-apple-dunkin-too-many"
+        },
+        {
+          "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party"
+        },
+        {
+          "title": "Yo, one of the most pointless apps ever, is back",
+          "link": "https://www.theverge.com/tech/1050940/yo-social-app-back"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "items": [
+        {
+          "title": "Prime Video drops Vought Rising trailer at CCXP Brazil",
+          "link": "https://arstechnica.com/culture/2026/12/prime-video-drops-vought-rising-trailer-at-ccxp-brazil/"
+        },
+        {
+          "title": "Steam's canceled Next Fest leaves indie developers scrambling to survive",
+          "link": "https://arstechnica.com/gaming/2026/12/steams-canceled-next-fest-leaves-indie-developers-scrambling-to-survive/"
+        },
+        {
+          "title": "US official: China tested a new kind of space weapon nobody else has",
+          "link": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/"
+        },
+        {
+          "title": "How TikTok turns teenage insecurity into an algorithmic rabbit hole",
+          "link": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/"
+        },
+        {
+          "title": "California to chatbot-weary customers: Starting in 2027, you can demand a human agent",
+          "link": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/"
+        },
+        {
+          "title": "Canadian moron enrages LA Fire Department, gets nabbed by ICE after social media stunt",
+          "link": "https://arstechnica.com/tech-policy/2026/12/canadian-moron-enrages-la-fire-department-gets-nabbed-by-ice-after-social-media-stunt/"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "items": [
+        {
+          "title": "How to cancel your SiriusXM account",
+          "link": "https://www.engadget.com/2334233/how-to-cancel-siriusxm-account/"
+        },
+        {
+          "title": "Here's why your emails might be going to spam (and how you can fix it)",
+          "link": "https://www.engadget.com/2334168/why-emails-go-to-spam-how-to-fix/"
+        },
+        {
+          "title": "Why plugging in your laptop always gives the best gaming performance",
+          "link": "https://www.engadget.com/2334046/why-laptops-need-plugged-in-best-gaming-performance/"
+        },
+        {
+          "title": "The reasons why you shouldn't set your video doorbell to record longer",
+          "link": "https://www.engadget.com/2334109/the-reasons-why-you-shouldnt-set-your-video-doorbell-to-record-longer/"
+        },
+        {
+          "title": "How to schedule a text on your iPhone using the send later feature",
+          "link": "https://www.engadget.com/2334029/how-to-schedule-text-on-iphone-send-later-feature/"
+        },
+        {
+          "title": "Which Windows laptop is most similar to the MacBook Pro?",
+          "link": "https://www.engadget.com/2334027/which-windows-laptop-similar-to-macbook-pro/"
+        }
+      ]
+    },
+    {
+      "name": "InfoQ",
+      "items": [
+        {
+          "title": "Datadog Open-Sources PG Proxy to Unify PostgreSQL Pooling and Routing",
+          "link": "https://www.infoq.com/news/2026/12/datadog-pg-proxy/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Microsoft Makes Foundry Local and GitHub Enterprise Local Generally Available on Azure Local",
+          "link": "https://www.infoq.com/news/2026/12/azure-local-sovereign-ignite/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Google Open-Sources ABFS to Accelerate Development in Large Git Repositories",
+          "link": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Cloudflare Adopts QuePaxa, a Leaderless Consensus Algorithm",
+          "link": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Firefox 159 Enables CSS Scroll-Driven Animations, Completing Baseline Support Across Major Browsers",
+          "link": "https://www.infoq.com/news/2026/12/firefox-159-scroll-animations/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ]
+    },
+    {
+      "name": "MIT Technology Review",
+      "items": [
+        {
+          "title": "The Download: Air-breathing satellites and AI’s drug industry takeover",
+          "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/"
+        },
+        {
+          "title": "Here’s how AI is hijacking the drug industry from the inside",
+          "link": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/"
+        },
+        {
+          "title": "Air-breathing engines are in a race for the lowest Earth orbits",
+          "link": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/"
+        },
+        {
+          "title": "Rethinking governance for AI at scale",
+          "link": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/"
+        },
+        {
+          "title": "Building for two complementary modes of AI work",
+          "link": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "TechCrunch Mobility: Motional CEO on Zoox, AI, and Hyundai’s role in scaling robotaxis",
+          "link": "https://techcrunch.com/2026/12/06/techcrunch-mobility-motional-ceo-on-zoox-ai-and-hyundais-role-in-scaling-robotaxis/"
+        },
+        {
+          "title": "Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’",
+          "link": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
+        },
+        {
+          "title": "Done obsessing over Spotify Wrapped? Meet the copycats",
+          "link": "https://techcrunch.com/2026/12/06/done-obsessing-over-spotify-wrapped-meet-the-copycats/"
+        },
+        {
+          "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+          "link": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+        },
+        {
+          "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+          "link": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+        }
+      ]
+    }
+  ]
+}
