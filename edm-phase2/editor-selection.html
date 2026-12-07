@@ -118,11 +118,12 @@
   <div class="kicker">EDM Phase 2 · Editor Evaluation</div>
   <h1>编辑器选型评估：评分矩阵 + 5 个候选样例</h1>
   <p class="sub">
-    在原 8 维评估上新增「旧 HTML 导入转化能力」与「旧 HTML 导入实现难易度」两个维度（合计 21% 权重）。
-    下方可调整 HTML 导入权重实时看排名，并直接试用 5 个候选编辑器的真实样例。
+    在原 8 维评估上新增「旧 HTML 导入转化能力」「旧 HTML 导入实现难易度」，并把「React17 兼容」升级为「海外 CRM 前端兼容适配度」。
+    下方可分别调整 HTML 导入权重、CRM 兼容权重，实时看排名，并直接试用 5 个候选编辑器的真实样例。
   </p>
   <div class="badges">
     <span class="badge on">HTML 导入维度已加入</span>
+    <span class="badge on">CRM 兼容权重可调</span>
     <span class="badge">Templatical ≥0.62.0 = MIT</span>
     <span class="badge">GrapesJS 0.23.9 / grapesjs-mjml 1.0.8</span>
     <span class="badge">样例真实可操作</span>
@@ -131,18 +132,18 @@
   <h2>结论速览</h2>
   <div class="cards">
     <div class="kpi win">
-      <div class="k">当前权重（HTML 导入 21%）第 1</div>
+      <div class="k" id="kpiTopLabel">当前权重（HTML 21% / CRM 8%）第 1</div>
       <div class="v" id="kpiTop">Templatical <small>4.21</small></div>
       <div class="s">HTML→可编辑块；Shadow DOM；MIT</div>
     </div>
     <div class="kpi">
-      <div class="k">第 2 / 标准化最优</div>
-      <div class="v">GrapesJS <small>4.13</small></div>
+      <div class="k">GrapesJS / 标准化最优</div>
+      <div class="v" id="kpiGjs">GrapesJS <small>4.05</small></div>
       <div class="s">MJML 兼容性最好；TS5 类型；建议 iframe</div>
     </div>
     <div class="kpi">
       <div class="k">排名分水岭</div>
-      <div class="v">≈18.5<small>%</small></div>
+      <div class="v" id="kpiCross">≈13.5<small>%</small></div>
       <div class="s">HTML 导入权重低于此值 → GrapesJS 第一</div>
     </div>
     <div class="kpi">
@@ -152,14 +153,17 @@
     </div>
   </div>
 
-  <h2>评分矩阵（可调 HTML 导入权重）</h2>
+  <h2>评分矩阵（可调：HTML 导入 / CRM 兼容）</h2>
   <div class="panel">
     <div class="controls">
       <label>HTML 导入权重</label>
-      <input id="htmlWeight" type="range" min="0" max="40" step="1" value="21" />
+      <input id="htmlWeight" type="range" min="0" max="40" step="1" value="21" style="width:170px" />
       <span class="tval" id="htmlWeightVal">21%</span>
-      <button class="btn" id="resetWeight">重置 21%</button>
-      <span class="hint" style="margin-left:auto">其余 10 个维度按比例缩放；拖动即时重算总分</span>
+      <label style="margin-left:10px">CRM 兼容权重</label>
+      <input id="crmWeight" type="range" min="0" max="25" step="1" value="8" style="width:150px" />
+      <span class="tval" id="crmWeightVal">8%</span>
+      <button class="btn" id="resetWeight">重置默认</button>
+      <span class="hint" style="margin-left:auto">其余维度按比例缩放；拖动即时重算总分</span>
     </div>
     <div class="scroll">
       <table id="matrix">
@@ -181,7 +185,9 @@
     <div class="bars" id="bars"></div>
     <div class="note">
       评分为团队判断（1–5，5 最好）；许可、React 兼容、HTML 导入结果、MJML 编译行为均有本地实测依据。
-      权重调整只改变排序，不改变事实。
+      权重调整只改变排序，不改变事实。<br/>
+      「海外 CRM 前端兼容适配度」口径：React17、antd4、qiankun、rsbuild、TS4.9、CSS 隔离/iframe 成本。
+      GrapesJS 4（iframe 可解 TS/CSS）、EmailBuilder 3（运行时可兼容但需补 UI）、Easy Email/Maily 2（需隔离）、Templatical 5（直连 + Shadow DOM）。
     </div>
   </div>
 
@@ -277,7 +283,7 @@
     {name:'导出格式 / 可迁移性', w:10, s:[5,5,3,3,4]},
     {name:'拖拽 / 区块能力', w:8, s:[4,4,3,3,5]},
     {name:'扩展性 / 二次开发', w:10, s:[5,4,4,4,3]},
-    {name:'React17 宿主兼容 / 隔离', w:8, s:[5,2,5,3,4]},
+    {name:'海外CRM前端兼容适配度', w:8, s:[4,2,3,2,5], crm:true},
     {name:'变量能力', w:5, s:[3,5,2,5,5]},
     {name:'旧 HTML 导入转化能力（保真度）', w:12, s:[2,1,1,1,5], html:true, isNew:true},
     {name:'旧 HTML 导入实现难易度（5=最容易）', w:9, s:[2,1,1,1,4], html:true, isNew:true},
@@ -294,25 +300,29 @@
   };
 
   const $=(s)=>document.querySelector(s);
-  let T=21;
+  let T=21, C=8;
 
-  function scores(){
-    const nonSum=DIMS.filter(d=>!d.html).reduce((a,d)=>a+d.w,0);
-    const scale=(100-T)/nonSum;
-    const wc=T*12/21, we=T*9/21;
-    return DIMS.reduce((acc,d,i)=>{
-      const w=d.html ? (d.name.includes('能力')?wc:we) : d.w*scale;
+  function calc(H, crmW){
+    const otherSum=DIMS.filter(d=>!d.html && !d.crm).reduce((a,d)=>a+d.w,0);
+    const scale=(100-H-crmW)/otherSum;
+    const wc=H*12/21, we=H*9/21;
+    return DIMS.reduce((acc,d)=>{
+      let w;
+      if(d.html) w=d.name.includes('能力')?wc:we;
+      else if(d.crm) w=crmW;
+      else w=d.w*scale;
       d.s.forEach((v,ci)=>{ acc[ci]+=v*w/100; });
       return acc;
     },[0,0,0,0,0]);
   }
+  function scores(){ return calc(T,C); }
 
   function renderMatrix(){
     const body=$('#matrixBody'); body.innerHTML='';
     DIMS.forEach(d=>{
       const tr=document.createElement('tr');
-      if(d.html) tr.className='html-row';
-      const tag=d.isNew?'<span class="tag new">新增</span>':'';
+      if(d.html || d.crm) tr.className='html-row';
+      const tag=d.isNew?'<span class="tag new">新增</span>':(d.crm?'<span class="tag">可调</span>':'');
       tr.innerHTML='<td><div class="dim"><span>'+d.name+'</span>'+tag+
         '<span class="w" data-w="'+d.name+'">'+d.w+'%</span></div></td>'+
         d.s.map(v=>'<td><span class="score s'+v+'">'+v+'</span></td>').join('');
@@ -321,38 +331,53 @@
     update();
   }
 
+  function crossH(crmW){
+    let prev=null;
+    for(let h=0; h<=40; h+=0.5){
+      const a=calc(h,crmW);
+      if(prev && prev.g>=prev.t && a[0]<a[4]) return h;
+      prev={g:a[0],t:a[4]};
+    }
+    return null;
+  }
+
   function update(){
-    const nonSum=DIMS.filter(d=>!d.html).reduce((a,d)=>a+d.w,0);
-    const scale=(100-T)/nonSum;
-    // update weight labels
+    const otherSum=DIMS.filter(d=>!d.html && !d.crm).reduce((a,d)=>a+d.w,0);
+    const scale=(100-T-C)/otherSum;
     document.querySelectorAll('.w').forEach(el=>{
       const d=DIMS.find(x=>x.name===el.dataset.w);
       if(!d) return;
-      const w=d.html ? (d.name.includes('能力')?T*12/21:T*9/21) : d.w*scale;
+      let w;
+      if(d.html) w=d.name.includes('能力')?T*12/21:T*9/21;
+      else if(d.crm) w=C;
+      else w=d.w*scale;
       el.textContent=w.toFixed(1).replace('.0','')+'%';
     });
     const tot=scores();
-    const ids=['#tG','#tE','#tB','#tM','#tT'];
-    ids.forEach((id,i)=>{ $(id).textContent=tot[i].toFixed(2); });
-    // ranking
+    ['#tG','#tE','#tB','#tM','#tT'].forEach((id,i)=>{ $(id).textContent=tot[i].toFixed(2); });
     const order=tot.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v);
-    const max=5;
     const bars=$('#bars'); bars.innerHTML='';
     order.forEach((o,rank)=>{
       const c=CANDIDATES[o.i];
       const row=document.createElement('div');
       row.className='bar'+(rank===0?' first':'');
       row.innerHTML='<div class="name">'+(rank===0?'🏆 ':'')+c.name+'</div>'+
-        '<div class="track"><div class="fill" style="width:'+(o.v/max*100).toFixed(1)+'%;background:linear-gradient(90deg,'+c.color+',#22d3ee)"></div></div>'+
+        '<div class="track"><div class="fill" style="width:'+(o.v/5*100).toFixed(1)+'%;background:linear-gradient(90deg,'+c.color+',#22d3ee)"></div></div>'+
         '<div class="val">'+o.v.toFixed(2)+'</div>';
       bars.appendChild(row);
     });
     $('#htmlWeightVal').textContent=T+'%';
+    $('#crmWeightVal').textContent=C+'%';
+    $('#kpiTopLabel').textContent='当前权重（HTML '+T+'% / CRM '+C+'%）第 1';
     $('#kpiTop').innerHTML=CANDIDATES[order[0].i].name+' <small>'+order[0].v.toFixed(2)+'</small>';
+    $('#kpiGjs').innerHTML='GrapesJS <small>'+tot[0].toFixed(2)+'</small>';
+    const x=crossH(C);
+    $('#kpiCross').innerHTML=(x==null?'>40':('≈'+x))+'<small>%</small>';
   }
 
   $('#htmlWeight').addEventListener('input',(e)=>{ T=Number(e.target.value); update(); });
-  $('#resetWeight').addEventListener('click',()=>{ T=21; $('#htmlWeight').value=21; update(); });
+  $('#crmWeight').addEventListener('input',(e)=>{ C=Number(e.target.value); update(); });
+  $('#resetWeight').addEventListener('click',()=>{ T=21; C=8; $('#htmlWeight').value=21; $('#crmWeight').value=8; update(); });
 
   // sample tabs
   function setSample(key){
