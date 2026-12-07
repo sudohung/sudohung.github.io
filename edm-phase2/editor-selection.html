@@ -188,7 +188,7 @@
       权重调整只改变排序，不改变事实。<br/>
       「海外 CRM 前端兼容适配度」口径：React17、antd4、qiankun、rsbuild、TS4.9、CSS 隔离/iframe 成本。
       GrapesJS 4（iframe 可解 TS/CSS）、EmailBuilder 3（运行时可兼容但需补 UI）、Easy Email/Maily 2（需隔离）、Templatical 5（直连 + Shadow DOM）。
-      「变量支持程度」等级：Easy Email L5（Liquid 条件/循环）、Templatical/Maily L4（扁平变量 + raw/fallback）、GrapesJS L2（需自建）、EmailBuilder/TinyMCE L1（无）。
+      「变量支持程度」等级：Easy Email L5（Liquid 条件/循环）、Templatical L4（原生 Merge tag + preview）、Maily L4（变量 + fallback）、GrapesJS L2（需自建）、EmailBuilder/TinyMCE L1（无）。
     </div>
   </div>
 
@@ -211,7 +211,7 @@
     <div class="frameWrap">
       <iframe id="sample" title="候选编辑器样例" loading="lazy" src="editors/templatical/"></iframe>
       <div class="frameNote">
-        样例为各编辑器的真实构建产物；保存/发布按钮调用的是 mock API，静态站点无后端，可能提示失败，不影响编辑/预览/导出体验。Templatical 请双击正文文本，右侧会打开「Handlebars 变量」面板。
+        样例为各编辑器的真实构建产物；保存/发布按钮调用的是 mock API，静态站点无后端，可能提示失败，不影响编辑/预览/导出体验。Templatical 请选中正文文本，在浮动工具栏点「Merge tag」插入变量。
       </div>
     </div>
   </div>
@@ -227,12 +227,12 @@
         <tbody>
           <tr>
             <td><b>Templatical</b></td>
-            <td><code>{{key}}</code> / <code>{{{key}}}</code></td>
+            <td><code>{{key}}</code>（原生 Merge tag）</td>
             <td>✅</td>
-            <td>未在 UI 暴露（Handlebars 可扩展）</td>
-            <td>raw HTML + 类型转义</td>
-            <td>✅ 变量面板</td>
-            <td>双击正文 → 右侧「Handlebars 变量」→ 插入新锚点</td>
+            <td>❌（原生 merge tag 为占位符）</td>
+            <td>❌（有 label / preview）</td>
+            <td>✅ 浮动工具栏 Merge tag picker</td>
+            <td>代码配置 <code>mergeTags</code> / <code>onRequestMergeTag</code>；工具栏「Merge tag」插入</td>
             <td><span class="score s4">L4</span></td>
           </tr>
           <tr>
@@ -285,7 +285,7 @@
       base-msg 用 <code>${key}</code>，Mailchimp 用 <code>*|MERGE|*</code>；Liquid 条件/循环必须在 M4 渲染成最终 HTML，base-msg 只做字面替换。
     </div>
     <div class="callout" style="margin:0 16px 16px">
-      <b>Templatical 页面操作：</b> 双击任意文本块 → 右侧出现「Handlebars 变量」面板 → 第 1 段填 key / 类型 / 示例值 / 默认值 / 必填 → 点「仅保存定义」或「插入锚点」；第 2 段「复用已有变量」。本页样例已启用该扩展。
+      <b>Templatical 页面操作：</b> 选中正文文本 → 浮动工具栏点「Merge tag」→ 从预置列表选择（如 <code>{{customer.first_name}}</code>）插入。变量清单由 <code>mergeTags</code> / <code>onRequestMergeTag</code> 提供；编辑器本身不管理类型/必填/默认值。本页样例只保留 Templatical 原生能力。
     </div>
   </div>
 
@@ -366,7 +366,7 @@
     {name:'数据锁定 / 安全', w:2, s:[4,4,3,3,3]},
   ];
   const FACT = {
-    templatical:{name:'Templatical',facts:['MIT ≥0.62.0','框架无关 / Shadow DOM','变量 {{key}} / {{{raw}}}','HTML→块导入实测可用','TS4.9 通过'],src:'editors/templatical/?v=20261207c'},
+    templatical:{name:'Templatical',facts:['MIT ≥0.62.0','框架无关 / Shadow DOM','原生 Merge tag {{key}}','HTML→块导入实测可用','TS4.9 通过'],src:'editors/templatical/?v=20261207d'},
     grapesjs:{name:'GrapesJS + MJML',facts:['BSD-3-Clause','无 React 依赖','15 个区块','变量需自建 {{key}}','d.ts 需 TS5'],src:'editors/grapesjs/'},
     'easy-email':{name:'Easy Email',facts:['MIT','React 18.2 peer','Liquid {{}} / if / for','无 HTML 导入','本地产物可运行'],src:'editors/easy-email/'},
     emailbuilder:{name:'EmailBuilder.js',facts:['MIT','React 16/17/18','无变量引擎','仅 Reader/render','需迁示例 UI'],src:'editors/emailbuilder/'},
