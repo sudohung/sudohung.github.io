@@ -1,0 +1,1 @@
+import{c7 as i,c8 as s}from"./index-CRVWUMLa.js";function f(e){return e&&i(e).length>0?e:""}function m(e,t){let o=f(t);if(o===""||e.some(a=>a.value===o))return e;let r=s(o),l=r.toLowerCase(),n=e.findIndex(a=>a.label.toLowerCase()===l||a.value.toLowerCase()===l);return n===-1?[{value:o,label:r},...e]:e.map((a,u)=>u===n?{...a,value:o}:a)}export{f as n,m as r};

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Templatical · 变量 Mock 联动</title>
+<style>
+  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#0b1220;color:#e2e8f0}
+  #app{display:flex;flex-direction:column;height:100%}
+  header{height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0f172a;border-bottom:1px solid #1e293b;flex-wrap:wrap}
+  header b{font-size:13px}
+  header .hint{font-size:11px;color:#94a3b8}
+  header .spacer{flex:1}
+  button,a.btn{height:28px;padding:0 10px;border:1px solid #334155;background:#111c2e;color:#cbd5e1;border-radius:7px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+  button:hover,a.btn:hover{border-color:#3b82f6;color:#fff}
+  #editor{flex:1;min-height:0}
+  #status{font-size:11px;color:#94a3b8}
+  #tags{font-size:10.5px;color:#64748b;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+  <script type="module" crossorigin src="./assets/index-CRVWUMLa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DmiSIGuo.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <b>Templatical · 变量 Mock 联动</b>
+    <span class="hint">先到变量管理新增，再点「刷新变量」</span>
+    <span class="spacer"></span>
+    <span id="status">加载中…</span>
+    <span id="tags"></span>
+    <button id="refresh">刷新变量</button>
+    <a class="btn" href="../../variable-admin.html" target="_blank" rel="noopener">变量管理</a>
+  </header>
+  <div id="editor"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+var n=Object.defineProperty,l=(t,o)=>{let e=Object.setPrototypeOf({},null);for(var r in t)n(e,r,{get:t[r],enumerable:!0});return n(e,Symbol.toStringTag,{value:"Module"}),Object.preventExtensions(e)};export{l as t};
