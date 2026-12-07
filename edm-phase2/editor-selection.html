@@ -211,7 +211,7 @@
     <div class="frameWrap">
       <iframe id="sample" title="候选编辑器样例" loading="lazy" src="editors/templatical/"></iframe>
       <div class="frameNote">
-        样例为各编辑器的真实构建产物；保存/发布按钮调用的是 mock API，静态站点无后端，可能提示失败，不影响编辑/预览/导出体验。
+        样例为各编辑器的真实构建产物；保存/发布按钮调用的是 mock API，静态站点无后端，可能提示失败，不影响编辑/预览/导出体验。Templatical 请双击正文文本，右侧会打开「Handlebars 变量」面板。
       </div>
     </div>
   </div>
@@ -222,7 +222,7 @@
       <table style="min-width:980px">
         <thead><tr>
           <th style="width:16%">编辑器</th><th>原生变量语法</th><th>原生替换</th>
-          <th>条件 / 循环</th><th>fallback / raw</th><th>选择器 / 预览</th><th>等级</th>
+          <th>条件 / 循环</th><th>fallback / raw</th><th>选择器 / 预览</th><th>页面/代码定义入口</th><th>等级</th>
         </tr></thead>
         <tbody>
           <tr>
@@ -232,6 +232,7 @@
             <td>未在 UI 暴露（Handlebars 可扩展）</td>
             <td>raw HTML + 类型转义</td>
             <td>✅ 变量面板</td>
+            <td>双击正文 → 右侧「Handlebars 变量」→ 插入新锚点</td>
             <td><span class="score s4">L4</span></td>
           </tr>
           <tr>
@@ -241,6 +242,7 @@
             <td>✅ 条件 + 循环</td>
             <td>Liquid filter / 原始输出</td>
             <td>✅ mergeTags 预览</td>
+            <td>代码 mergeTags；右侧属性面板 Merge tags 插入</td>
             <td><span class="score s5">L5</span></td>
           </tr>
           <tr>
@@ -250,6 +252,7 @@
             <td>❌</td>
             <td>✅ fallback</td>
             <td>✅ 输入 @ 触发</td>
+            <td>代码 VariableExtension；正文输入 @ 插入</td>
             <td><span class="score s4">L4</span></td>
           </tr>
           <tr>
@@ -259,18 +262,19 @@
             <td>❌</td>
             <td>❌</td>
             <td>❌</td>
+            <td>M1 工具栏「插入变量」按钮</td>
             <td><span class="score s2">L2</span></td>
           </tr>
           <tr>
             <td><b>EmailBuilder</b></td>
             <td>无</td>
-            <td>❌</td><td>❌</td><td>❌</td><td>❌</td>
+            <td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>无</td>
             <td><span class="score s1">L1</span></td>
           </tr>
           <tr>
             <td><b>TinyMCE（参考）</b></td>
             <td>无原生；按后端语法</td>
-            <td>❌</td><td>❌</td><td>❌</td><td>❌</td>
+            <td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>无（源码）</td>
             <td><span class="score s1">L1</span></td>
           </tr>
         </tbody>
@@ -279,6 +283,9 @@
     <div class="note">
       等级用于评分矩阵中的 5%「变量支持程度」权重。无论哪个编辑器，最终发信前都要转成渠道语法：
       base-msg 用 <code>${key}</code>，Mailchimp 用 <code>*|MERGE|*</code>；Liquid 条件/循环必须在 M4 渲染成最终 HTML，base-msg 只做字面替换。
+    </div>
+    <div class="callout" style="margin:0 16px 16px">
+      <b>Templatical 页面操作：</b> 双击任意文本块 → 右侧出现「Handlebars 变量」面板 → 第 1 段填 key / 类型 / 示例值 / 默认值 / 必填 → 点「仅保存定义」或「插入锚点」；第 2 段「复用已有变量」。本页样例已启用该扩展。
     </div>
   </div>
 
@@ -359,7 +366,7 @@
     {name:'数据锁定 / 安全', w:2, s:[4,4,3,3,3]},
   ];
   const FACT = {
-    templatical:{name:'Templatical',facts:['MIT ≥0.62.0','框架无关 / Shadow DOM','变量 {{key}} / {{{raw}}}','HTML→块导入实测可用','TS4.9 通过'],src:'editors/templatical/'},
+    templatical:{name:'Templatical',facts:['MIT ≥0.62.0','框架无关 / Shadow DOM','变量 {{key}} / {{{raw}}}','HTML→块导入实测可用','TS4.9 通过'],src:'editors/templatical/?v=20261207c'},
     grapesjs:{name:'GrapesJS + MJML',facts:['BSD-3-Clause','无 React 依赖','15 个区块','变量需自建 {{key}}','d.ts 需 TS5'],src:'editors/grapesjs/'},
     'easy-email':{name:'Easy Email',facts:['MIT','React 18.2 peer','Liquid {{}} / if / for','无 HTML 导入','本地产物可运行'],src:'editors/easy-email/'},
     emailbuilder:{name:'EmailBuilder.js',facts:['MIT','React 16/17/18','无变量引擎','仅 Reader/render','需迁示例 UI'],src:'editors/emailbuilder/'},
