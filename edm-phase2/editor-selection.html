@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>编辑器选型评估 · 评分矩阵与候选样例</title>
+<style>
+  :root{
+    --bg:#0b1220;--panel:#111c2e;--panel2:#0f172a;--line:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;
+    --brand:#3b82f6;--brand2:#22d3ee;--ok:#34d399;--warn:#fbbf24;--danger:#f87171;--purple:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 500px at 8% -10%,#1e3a8a33,transparent),var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.6}
+  a{color:var(--brand);text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:38px 20px 70px}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+  .top .back{font-size:12px;color:var(--muted)}
+  .top .links{margin-left:auto;display:flex;gap:14px;font-size:12px;flex-wrap:wrap}
+  .kicker{color:var(--brand2);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  h1{font-size:30px;margin:8px 0 6px;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:13.5px;max-width:900px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:11px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:#0f172a}
+  .badge.on{color:#bfdbfe;border-color:#1d4ed855;background:#1d4ed822}
+  h2{font-size:15px;margin:34px 0 12px;color:#cbd5e1;display:flex;align-items:center;gap:10px}
+  h2:after{content:'';flex:1;height:1px;background:var(--line)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .kpi{background:linear-gradient(180deg,#121e31,#0f172a);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi .k{font-size:11px;color:var(--muted)}
+  .kpi .v{font-size:26px;font-weight:800;margin-top:2px}
+  .kpi .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .kpi.win{border-color:#34d39955;box-shadow:0 0 0 1px #34d39922 inset}
+  .kpi .v small{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+
+  .panel{background:linear-gradient(180deg,#121e31,#0f172a);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .panel .head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .panel .head b{font-size:13px}
+  .panel .head .hint{font-size:10.5px;color:var(--muted);margin-left:auto}
+  .scroll{overflow:auto}
+  table{width:100%;border-collapse:collapse;min-width:860px}
+  th,td{padding:8px 10px;border-bottom:1px solid #1e293b;font-size:11.5px;text-align:center;white-space:nowrap}
+  th{color:var(--muted);font-weight:600;background:#0f172a;position:sticky;top:0;z-index:1}
+  th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#0f172a;z-index:2}
+  th:first-child{z-index:3}
+  td:first-child{background:#0f172a}
+  tr.html-row td{background:#1a2333}
+  tr.html-row td:first-child{background:#1a2333}
+  tr.total td{font-weight:800;font-size:12.5px;background:#0f1a2b;border-top:1px solid #334155}
+  tr.total td:first-child{background:#0f1a2b}
+  .dim{display:flex;align-items:center;gap:8px}
+  .dim .tag{font-size:9px;padding:1px 5px;border-radius:4px;background:#1d4ed833;color:#93c5fd}
+  .dim .tag.new{background:#a78bfa22;color:#c4b5fd}
+  .w{color:var(--muted);font-size:10px;margin-left:auto}
+  .score{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#1e293b;font-weight:700}
+  .score.s5{background:#064e3b;color:#6ee7b7}
+  .score.s4{background:#1e3a8a;color:#bfdbfe}
+  .score.s3{background:#334155;color:#cbd5e1}
+  .score.s2{background:#78350f;color:#fcd34d}
+  .score.s1{background:#7f1d1d;color:#fca5a5}
+  .head-em{color:#bfdbfe}
+  .head-tpl{color:#c4b5fd}
+
+  .controls{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .controls label{font-size:11.5px;color:var(--muted)}
+  input[type=range]{width:260px;accent-color:var(--brand)}
+  .tval{font-weight:800;color:#bfdbfe;min-width:42px}
+  .btn{height:28px;padding:0 10px;border:1px solid var(--line);background:#0f172a;color:#cbd5e1;border-radius:7px;font-size:11.5px;cursor:pointer}
+  .btn:hover{border-color:#3b82f6;color:#fff}
+  .btn.primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+  .bars{padding:14px 16px 18px;display:grid;gap:9px}
+  .bar{display:grid;grid-template-columns:120px 1fr 54px;gap:10px;align-items:center}
+  .bar .name{font-size:11.5px;color:#cbd5e1;display:flex;gap:6px;align-items:center}
+  .bar .track{height:9px;background:#1e293b;border-radius:99px;overflow:hidden}
+  .bar .fill{height:100%;background:linear-gradient(90deg,#3b82f6,#22d3ee);border-radius:99px;transition:.2s}
+  .bar.first .fill{background:linear-gradient(90deg,#10b981,#34d399)}
+  .bar .val{font-size:11.5px;font-weight:800;text-align:right;color:#e2e8f0}
+  .note{font-size:10.5px;color:var(--muted);padding:0 16px 14px}
+
+  .tabs{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#0f172a;color:#cbd5e1;border-radius:8px;padding:6px 10px;font-size:11.5px;cursor:pointer}
+  .tab.on{border-color:#3b82f6;background:#1d4ed822;color:#bfdbfe;font-weight:700}
+  .tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:5px}
+  .sampleTop{display:flex;align-items:flex-start;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .sampleTop .facts{display:flex;gap:8px;flex-wrap:wrap;font-size:10.5px;color:var(--muted)}
+  .sampleTop .facts span{border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .sampleTop .open{margin-left:auto}
+  .frameWrap{background:#0b1220;padding:10px}
+  iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+  .frameNote{font-size:10.5px;color:var(--muted);padding:8px 4px 2px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr}iframe{height:560px}}
+  .mini{background:#0f172a;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .mini h3{margin:0 0 6px;font-size:13px}
+  .mini p{margin:0;color:var(--muted);font-size:11.5px}
+  .mini ul{margin:8px 0 0;padding-left:18px;color:#cbd5e1;font-size:11.5px}
+  .mini li{margin:3px 0}
+  .callout{border:1px solid #34d39955;background:#052e2b;color:#a7f3d0;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.7}
+  .callout.warn{border-color:#fbbf2455;background:#2a1f05;color:#fde68a}
+  .foot{margin-top:34px;color:#475569;font-size:11px}
+  code{background:#1e293b;padding:1px 5px;border-radius:4px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← 返回原型总览</a>
+    <div class="links">
+      <a href="m1-editor.html">M1 编辑器</a>
+      <a href="m2-template-asset.html">M2 模板/素材</a>
+      <a href="m3-segment.html">M3 Segment</a>
+      <a href="m4-trigger.html">M4 触发器</a>
+    </div>
+  </div>
+
+  <div class="kicker">EDM Phase 2 · Editor Evaluation</div>
+  <h1>编辑器选型评估：评分矩阵 + 5 个候选样例</h1>
+  <p class="sub">
+    在原 8 维评估上新增「旧 HTML 导入转化能力」与「旧 HTML 导入实现难易度」两个维度（合计 21% 权重）。
+    下方可调整 HTML 导入权重实时看排名，并直接试用 5 个候选编辑器的真实样例。
+  </p>
+  <div class="badges">
+    <span class="badge on">HTML 导入维度已加入</span>
+    <span class="badge">Templatical ≥0.62.0 = MIT</span>
+    <span class="badge">GrapesJS 0.23.9 / grapesjs-mjml 1.0.8</span>
+    <span class="badge">样例真实可操作</span>
+  </div>
+
+  <h2>结论速览</h2>
+  <div class="cards">
+    <div class="kpi win">
+      <div class="k">当前权重（HTML 导入 21%）第 1</div>
+      <div class="v" id="kpiTop">Templatical <small>4.21</small></div>
+      <div class="s">HTML→可编辑块；Shadow DOM；MIT</div>
+    </div>
+    <div class="kpi">
+      <div class="k">第 2 / 标准化最优</div>
+      <div class="v">GrapesJS <small>4.13</small></div>
+      <div class="s">MJML 兼容性最好；TS5 类型；建议 iframe</div>
+    </div>
+    <div class="kpi">
+      <div class="k">排名分水岭</div>
+      <div class="v">≈18.5<small>%</small></div>
+      <div class="s">HTML 导入权重低于此值 → GrapesJS 第一</div>
+    </div>
+    <div class="kpi">
+      <div class="k">推荐落法</div>
+      <div class="v" style="font-size:18px">双编辑器分工</div>
+      <div class="s">GrapesJS 新建 + Templatical 历史 HTML</div>
+    </div>
+  </div>
+
+  <h2>评分矩阵（可调 HTML 导入权重）</h2>
+  <div class="panel">
+    <div class="controls">
+      <label>HTML 导入权重</label>
+      <input id="htmlWeight" type="range" min="0" max="40" step="1" value="21" />
+      <span class="tval" id="htmlWeightVal">21%</span>
+      <button class="btn" id="resetWeight">重置 21%</button>
+      <span class="hint" style="margin-left:auto">其余 10 个维度按比例缩放；拖动即时重算总分</span>
+    </div>
+    <div class="scroll">
+      <table id="matrix">
+        <thead>
+          <tr>
+            <th style="width:36%">维度 / 权重</th>
+            <th>GrapesJS</th><th>Easy Email</th><th>EmailBuilder</th><th>Maily</th><th>Templatical</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+        <tfoot>
+          <tr class="total">
+            <td>加权总分</td>
+            <td id="tG">—</td><td id="tE">—</td><td id="tB">—</td><td id="tM">—</td><td id="tT">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="note">
+      评分为团队判断（1–5，5 最好）；许可、React 兼容、HTML 导入结果、MJML 编译行为均有本地实测依据。
+      权重调整只改变排序，不改变事实。
+    </div>
+  </div>
+
+  <h2>候选样例（真实可操作）</h2>
+  <div class="panel">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-key="templatical"><span class="dot"></span>Templatical</button>
+      <button class="tab" data-key="grapesjs">GrapesJS + MJML</button>
+      <button class="tab" data-key="easy-email">Easy Email</button>
+      <button class="tab" data-key="emailbuilder">EmailBuilder.js</button>
+      <button class="tab" data-key="maily">Maily</button>
+    </div>
+    <div class="sampleTop">
+      <div>
+        <div style="font-weight:800;font-size:14px" id="sName">Templatical</div>
+        <div class="facts" id="sFacts"></div>
+      </div>
+      <a class="btn open" id="sOpen" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+    </div>
+    <div class="frameWrap">
+      <iframe id="sample" title="候选编辑器样例" loading="lazy" src="editors/templatical/"></iframe>
+      <div class="frameNote">
+        样例为各编辑器的真实构建产物；保存/发布按钮调用的是 mock API，静态站点无后端，可能提示失败，不影响编辑/预览/导出体验。
+      </div>
+    </div>
+  </div>
+
+  <h2>旧 HTML 导入实测</h2>
+  <div class="grid2">
+    <div class="mini">
+      <h3>Templatical：HTML → 可编辑块</h3>
+      <p>调用 <code>@templatical/import-html</code>，再经 <code>@templatical/renderer</code> 输出 MJML。</p>
+      <ul>
+        <li>9 个源节点：8 个转为 section/title/paragraph/button，1 个复杂表格降级为 HTML 块</li>
+        <li>输出 MJML 被官方 <code>mjml@4.15.3</code> 编译：<b>0 errors</b></li>
+        <li>MJML 使用标准自闭合标签（如 <code>&lt;mj-image /&gt;</code>）</li>
+      </ul>
+    </div>
+    <div class="mini">
+      <h3>GrapesJS：HTML 不能直接进 MJML 模式</h3>
+      <p>实测 <code>setComponents(html)</code> 后画布变成原始 <code>&lt;table&gt;</code>，<code>mj-section=0</code>，MJML 编译链断裂。</p>
+      <ul>
+        <li>Templatical 的标准 MJML 直接导入 GrapesJS：因自闭合标签误嵌套，编译 2 errors</li>
+        <li>加“展开自闭合标签”规范化后再导入：<b>0 errors</b>，按钮/表格/变量保留</li>
+        <li>GrapesJS 自己导出的 MJML 是显式闭合，重新导入无问题</li>
+      </ul>
+    </div>
+    <div class="mini">
+      <h3>Easy Email / EmailBuilder / Maily</h3>
+      <p>源码中未发现内置 HTML 导入。</p>
+      <ul>
+        <li>Easy Email / Maily：仅 MJML/JSON 或 TipTap JSON；且 React 18/19 与 CRM 17 冲突</li>
+        <li>EmailBuilder：只导出 Reader/render，无 Editor UI；需迁示例 UI</li>
+      </ul>
+    </div>
+    <div class="mini">
+      <h3>结论</h3>
+      <div class="callout">
+        历史 HTML 若要“可视化重排”：Templatical（≥0.62.0）是唯一实测可用的；
+        若只需“保真维护”：用 HTML/LEGACY 源码模式（GrapesJS code view 或 TinyMCE code）更稳。
+      </div>
+    </div>
+  </div>
+
+  <h2>建议</h2>
+  <div class="callout">
+    <b>方案 A（推荐）</b>：GrapesJS + MJML 作为主编辑器（新建模板）；Templatical ≥0.62.0 作为历史 HTML 子编辑器（iframe 或 Shadow DOM 直连）；TinyMCE code 处理只需改文案/图片的历史模板。<br/>
+    <b>方案 B（只选一个）</b>：历史 HTML 导入是硬需求 → Templatical；标准化/客户端兼容优先 → GrapesJS。
+  </div>
+  <div class="callout warn" style="margin-top:12px">
+    兼容性提醒：GrapesJS 的 d.ts 使用 TS 5.0 语法，CRM 的 TS 4.9 直连会报错（建议 iframe）；
+    Easy Email（React18）、Maily（React18/19）不能直连 React17；EmailBuilder 运行时可兼容但没有现成 Editor UI；
+    Templatical 是唯一“React17 直连 + Shadow DOM 隔离 + TS4.9 通过”的候选（需 ≥0.62.0 MIT）。
+  </div>
+
+  <div class="foot">
+    XPENG International CRM · EDM Phase 2 · Editor Evaluation · 2026-12
+  </div>
+</div>
+
+<script>
+(function(){
+  const CANDIDATES = [
+    {key:'grapesjs', name:'GrapesJS', color:'#60a5fa'},
+    {key:'easy-email', name:'Easy Email', color:'#f472b6'},
+    {key:'emailbuilder', name:'EmailBuilder', color:'#fbbf24'},
+    {key:'maily', name:'Maily', color:'#a78bfa'},
+    {key:'templatical', name:'Templatical', color:'#34d399'},
+  ];
+  const DIMS = [
+    {name:'许可与成本', w:10, s:[5,5,5,2,5]},
+    {name:'邮件客户端兼容性', w:20, s:[5,5,3,3,4]},
+    {name:'导出格式 / 可迁移性', w:10, s:[5,5,3,3,4]},
+    {name:'拖拽 / 区块能力', w:8, s:[4,4,3,3,5]},
+    {name:'扩展性 / 二次开发', w:10, s:[5,4,4,4,3]},
+    {name:'React17 宿主兼容 / 隔离', w:8, s:[5,2,5,3,4]},
+    {name:'变量能力', w:5, s:[3,5,2,5,5]},
+    {name:'旧 HTML 导入转化能力（保真度）', w:12, s:[2,1,1,1,5], html:true, isNew:true},
+    {name:'旧 HTML 导入实现难易度（5=最容易）', w:9, s:[2,1,1,1,4], html:true, isNew:true},
+    {name:'维护活跃 / 中文资料', w:4, s:[5,4,4,4,3]},
+    {name:'包体 / 性能', w:2, s:[3,4,4,4,5]},
+    {name:'数据锁定 / 安全', w:2, s:[4,4,3,3,3]},
+  ];
+  const FACT = {
+    templatical:{name:'Templatical',facts:['MIT ≥0.62.0','框架无关 / Shadow DOM','Vue3 内核，无 Vue peer','HTML→块导入实测可用','TS4.9 通过'],src:'editors/templatical/'},
+    grapesjs:{name:'GrapesJS + MJML',facts:['BSD-3-Clause','无 React 依赖','15 个区块','HTML 仅源码模式','d.ts 需 TS5'],src:'editors/grapesjs/'},
+    'easy-email':{name:'Easy Email',facts:['MIT','React 18.2 peer','MJML 体系','无 HTML 导入','本地产物可运行'],src:'editors/easy-email/'},
+    emailbuilder:{name:'EmailBuilder.js',facts:['MIT','React 16/17/18','仅 Reader/render','无 Editor UI','需迁示例 UI'],src:'editors/emailbuilder/'},
+    maily:{name:'Maily',facts:['许可不可核验','React 18/19 peer','TipTap + Tailwind','无 HTML 导入','需隔离'],src:'editors/maily/'},
+  };
+
+  const $=(s)=>document.querySelector(s);
+  let T=21;
+
+  function scores(){
+    const nonSum=DIMS.filter(d=>!d.html).reduce((a,d)=>a+d.w,0);
+    const scale=(100-T)/nonSum;
+    const wc=T*12/21, we=T*9/21;
+    return DIMS.reduce((acc,d,i)=>{
+      const w=d.html ? (d.name.includes('能力')?wc:we) : d.w*scale;
+      d.s.forEach((v,ci)=>{ acc[ci]+=v*w/100; });
+      return acc;
+    },[0,0,0,0,0]);
+  }
+
+  function renderMatrix(){
+    const body=$('#matrixBody'); body.innerHTML='';
+    DIMS.forEach(d=>{
+      const tr=document.createElement('tr');
+      if(d.html) tr.className='html-row';
+      const tag=d.isNew?'<span class="tag new">新增</span>':'';
+      tr.innerHTML='<td><div class="dim"><span>'+d.name+'</span>'+tag+
+        '<span class="w" data-w="'+d.name+'">'+d.w+'%</span></div></td>'+
+        d.s.map(v=>'<td><span class="score s'+v+'">'+v+'</span></td>').join('');
+      body.appendChild(tr);
+    });
+    update();
+  }
+
+  function update(){
+    const nonSum=DIMS.filter(d=>!d.html).reduce((a,d)=>a+d.w,0);
+    const scale=(100-T)/nonSum;
+    // update weight labels
+    document.querySelectorAll('.w').forEach(el=>{
+      const d=DIMS.find(x=>x.name===el.dataset.w);
+      if(!d) return;
+      const w=d.html ? (d.name.includes('能力')?T*12/21:T*9/21) : d.w*scale;
+      el.textContent=w.toFixed(1).replace('.0','')+'%';
+    });
+    const tot=scores();
+    const ids=['#tG','#tE','#tB','#tM','#tT'];
+    ids.forEach((id,i)=>{ $(id).textContent=tot[i].toFixed(2); });
+    // ranking
+    const order=tot.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v);
+    const max=5;
+    const bars=$('#bars'); bars.innerHTML='';
+    order.forEach((o,rank)=>{
+      const c=CANDIDATES[o.i];
+      const row=document.createElement('div');
+      row.className='bar'+(rank===0?' first':'');
+      row.innerHTML='<div class="name">'+(rank===0?'🏆 ':'')+c.name+'</div>'+
+        '<div class="track"><div class="fill" style="width:'+(o.v/max*100).toFixed(1)+'%;background:linear-gradient(90deg,'+c.color+',#22d3ee)"></div></div>'+
+        '<div class="val">'+o.v.toFixed(2)+'</div>';
+      bars.appendChild(row);
+    });
+    $('#htmlWeightVal').textContent=T+'%';
+    $('#kpiTop').innerHTML=CANDIDATES[order[0].i].name+' <small>'+order[0].v.toFixed(2)+'</small>';
+  }
+
+  $('#htmlWeight').addEventListener('input',(e)=>{ T=Number(e.target.value); update(); });
+  $('#resetWeight').addEventListener('click',()=>{ T=21; $('#htmlWeight').value=21; update(); });
+
+  // sample tabs
+  function setSample(key){
+    const f=FACT[key]; if(!f) return;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.key===key));
+    $('#sName').textContent=f.name;
+    $('#sFacts').innerHTML=f.facts.map(x=>'<span>'+x+'</span>').join('');
+    $('#sOpen').href=f.src;
+    $('#sample').src=f.src;
+  }
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setSample(t.dataset.key)));
+
+  renderMatrix();
+  setSample('templatical');
+})();
+</script>
+</body>
+</html>
