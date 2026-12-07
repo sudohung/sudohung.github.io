@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-07",
+  "time": "1400",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "苹果可能没有下一个 iPhone 了，但 AI 时代可以有下一个 iOS",
+      "link": "https://www.ifanr.com/1699109?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "LaunchOS：原生的启动台，给念旧的你",
+      "link": "https://sspai.com/post/103701",
+      "source": "少数派"
+    },
+    {
+      "title": "奥海更新充电设备配套管理软件 AOHI App，为桌充带来远程控制供电功能",
+      "link": "https://www.ithome.com/1/037/947.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利",
+      "link": "https://www.qbitai.com/2026/12/515669.html",
+      "source": "量子位"
+    },
+    {
+      "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
+      "link": "https://chetaslua.github.io/pelican-ride/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Trump reportedly used TikTok settlement to fund DC arch and ballroom projects",
+      "link": "https://www.theverge.com/policy/1051105/trump-tiktok-settlement-fund-dc-makeover",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "苹果可能没有下一个 iPhone 了，但 AI 时代可以有下一个 iOS",
+          "link": "https://www.ifanr.com/1699109?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "体量直逼 ET7！全新 ET5T 越级归来，旅行车正在成为主流",
+          "link": "https://www.ifanr.com/1699139?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "iPhone 输入法的「恐怖谷」，其实一点不恐怖",
+          "link": "https://www.ifanr.com/1699083?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "早报｜曝苹果拟推AI版App Store/SK海力士24GB手机内存明年或停产/法拉第未来收到退市认定",
+          "link": "https://www.ifanr.com/1699040?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "你的音乐年度报告，怎么越来越有 AI 味了？",
+          "link": "https://www.ifanr.com/1698533?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁",
+          "link": "https://www.ifanr.com/1698991?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "LaunchOS：原生的启动台，给念旧的你",
+          "link": "https://sspai.com/post/103701"
+        },
+        {
+          "title": "派早报：特斯拉 FSD 在中国落地",
+          "link": "https://sspai.com/post/120108"
+        },
+        {
+          "title": "OhMyShot：开源 CleanShot X 替代，一站式搞定常见需求",
+          "link": "https://sspai.com/post/119330"
+        },
+        {
+          "title": "具透 Plus：向后量子密码学的提前迁移；Android 生态推进侧载应用身份验证",
+          "link": "https://sspai.com/prime/story/inside-release-notes-261205"
+        },
+        {
+          "title": "浏览器扩展合集：实用而有趣的浏览器扩展，我们又为你找到了这 7 款",
+          "link": "https://sspai.com/post/120053"
+        },
+        {
+          "title": "本周看什么 | 最近值得一看的 9 部作品",
+          "link": "https://sspai.com/post/120038"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "奥海更新充电设备配套管理软件 AOHI App，为桌充带来远程控制供电功能",
+          "link": "https://www.ithome.com/1/037/947.htm"
+        },
+        {
+          "title": "倍思推出七合一超薄充电站：2C+1A+2AC、集成华为手表无线充电器，349 元",
+          "link": "https://www.ithome.com/1/037/946.htm"
+        },
+        {
+          "title": "东方红五号卫星平台亮相航展：卫星移动通信能力再升级，数亿规模手机未来可在偏远地区等稳定通信",
+          "link": "https://www.ithome.com/1/037/945.htm"
+        },
+        {
+          "title": "航嘉推出高能 G140 屏显桌面充电站：4C+2A+4AC，499 元",
+          "link": "https://www.ithome.com/1/037/944.htm"
+        },
+        {
+          "title": "中国商飞：未来 20 年中国客机机队规模将达到 10306 架，中国有望成为全球最大的单一航空运输市场",
+          "link": "https://www.ithome.com/1/037/943.htm"
+        },
+        {
+          "title": "中国商飞 2026 珠海航展再拿多个飞机大单：包含上百架 C919，以及 C909、C919 高原型等",
+          "link": "https://www.ithome.com/1/037/941.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利",
+          "link": "https://www.qbitai.com/2026/12/515669.html"
+        },
+        {
+          "title": "从looped到回环：脸谱心智发布回环模型基准LoopBench",
+          "link": "https://www.qbitai.com/2026/12/515661.html"
+        },
+        {
+          "title": "用不完的Token别浪费！现在可以拿去攻克世纪数学难题了",
+          "link": "https://www.qbitai.com/2026/12/515631.html"
+        },
+        {
+          "title": "从 1.8 亿台设备验证的开源底座，看新一代 AI 硬件创意如何落地",
+          "link": "https://www.qbitai.com/2026/12/515608.html"
+        },
+        {
+          "title": "MSRA全新开源Agent框架，一个bash跑赢御三家官方Harness",
+          "link": "https://www.qbitai.com/2026/12/515599.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
+          "link": "https://chetaslua.github.io/pelican-ride/"
+        },
+        {
+          "title": "Anonymous Lean proof of resolution of singularities",
+          "link": "https://www.math.ias.edu/~bhatt/resolutions/index.html"
+        },
+        {
+          "title": "I spent $715 trying to claim the Pangram bounty using the LessWrong corpus",
+          "link": "https://www.lesswrong.com/posts/JgPRrqnRHqENDmTCy/i-spent-usd715-trying-to-claim-the-pangram-bounty-using-the"
+        },
+        {
+          "title": "Making open-source models reliable research assistants for mathematicians",
+          "link": "https://hy.tencent.ai/research/hymath?langVersion=en"
+        },
+        {
+          "title": "FreeCAD 26.3 released, moving to three releases a year",
+          "link": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3"
+        },
+        {
+          "title": "Hardware design rules you should never break",
+          "link": "https://predictabledesigns.com/hardware-design-rules-never-break/"
+        },
+        {
+          "title": "NSA weighing restrictions on AI-powered cryptography work",
+          "link": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+        },
+        {
+          "title": "Cracking the cryptogram in a Zürich law firm's window",
+          "link": "https://www.dogatekin.com/blog/zurich-cryptogram/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Trump reportedly used TikTok settlement to fund DC arch and ballroom projects",
+          "link": "https://www.theverge.com/policy/1051105/trump-tiktok-settlement-fund-dc-makeover"
+        },
+        {
+          "title": "Apple could build an App Store for AI agents",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+        },
+        {
+          "title": "The uncredited father of the CD has died",
+          "link": "https://www.theverge.com/tech/1051076/the-uncredited-father-of-the-cd-has-died"
+        },
+        {
+          "title": "YouTube is demonetizing AI music",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music"
+        },
+        {
+          "title": "Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+          "link": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+          "link": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+        },
+        {
+          "title": "SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing",
+          "link": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/"
+        },
+        {
+          "title": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes",
+          "link": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/"
+        },
+        {
+          "title": "TechCrunch Mobility: Motional CEO on Zoox, AI, and Hyundai’s role in scaling robotaxis",
+          "link": "https://techcrunch.com/2026/12/06/techcrunch-mobility-motional-ceo-on-zoox-ai-and-hyundais-role-in-scaling-robotaxis/"
+        },
+        {
+          "title": "Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’",
+          "link": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
+        }
+      ]
+    }
+  ]
+}
