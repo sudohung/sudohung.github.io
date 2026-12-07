@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 邮件变量 · 接口契约原型</title>
+<style>
+  :root{--bg:#0b1220;--panel:#111c2e;--panel2:#0f172a;--line:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--brand:#3b82f6;--brand2:#22d3ee;--ok:#34d399;--warn:#fbbf24;--danger:#f87171;--purple:#a78bfa}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1000px 500px at 10% -10%,#1e3a8a33,transparent),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.65}
+  a{color:var(--brand);text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:32px 20px 64px}
+  .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .top .back{font-size:12px;color:var(--muted)}
+  .top .links{margin-left:auto;display:flex;gap:14px;font-size:12px;flex-wrap:wrap}
+  .kicker{color:var(--brand2);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  h1{font-size:28px;margin:8px 0 6px;letter-spacing:-.4px}
+  .sub{color:var(--muted);font-size:13px;max-width:960px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .badge{font-size:11px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:#0f172a}
+  .badge.on{color:#bfdbfe;border-color:#1d4ed855;background:#1d4ed822}
+  h2{font-size:15px;margin:30px 0 12px;color:#cbd5e1;display:flex;align-items:center;gap:10px}
+  h2:after{content:'';flex:1;height:1px;background:var(--line)}
+  .panel{background:linear-gradient(180deg,#121e31,#0f172a);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .pad{padding:14px 16px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+  button{height:30px;padding:0 11px;border:1px solid var(--line);background:#0f172a;color:#cbd5e1;border-radius:7px;font-size:12px;cursor:pointer}
+  button:hover{border-color:#3b82f6;color:#fff}
+  button.primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+  button.warn{color:#fde68a;border-color:#78350f}
+  button.danger{color:#fca5a5;border-color:#7f1d1d}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:980px){.grid2{grid-template-columns:1fr}}
+  .box{background:#0f172a;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .box .bh{padding:10px 13px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center}
+  .box .bb{padding:12px 13px;max-height:360px;overflow:auto}
+  pre{margin:0;background:#0b1220;border:1px solid #1e293b;border-radius:8px;padding:10px;font-size:10.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all;color:#cbd5e1}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:7px 9px;border-bottom:1px solid #1e293b;font-size:11px;text-align:left;vertical-align:middle}
+  th{color:var(--muted);font-weight:600;background:#0b1220}
+  code{background:#1e293b;padding:1px 5px;border-radius:4px;font-size:10.5px;font-family:ui-monospace,Menlo,monospace}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700}
+  .pill.on{background:#064e3b;color:#6ee7b7}
+  .pill.off{background:#334155;color:#cbd5e1}
+  .pill.err{background:#7f1d1d;color:#fecaca}
+  .pill.ok{background:#064e3b;color:#6ee7b7}
+  .muted{color:var(--muted);font-size:11px}
+  .callout{border:1px solid #1d4ed855;background:#0b1b33;color:#bfdbfe;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.75}
+  .callout.warn{border-color:#fbbf2455;background:#2a1f05;color:#fde68a}
+  .footer{margin-top:28px;color:#475569;font-size:11px}
+  .log{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.7;color:#94a3b8}
+  .log .m{color:#93c5fd}.log .ok{color:#6ee7b7}.log .err{color:#fca5a5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← 返回原型总览</a>
+    <div class="links">
+      <a href="editor-selection.html?v=20261207d">编辑器评估</a>
+      <a href="variable-admin.html?v=20261207e">变量管理 Mock</a>
+    </div>
+  </div>
+
+  <div class="kicker">M2 · Email Variable Contract</div>
+  <h1>邮件变量管理 · 接口契约原型</h1>
+  <p class="sub">
+    需求阶段原型：演示变量模型、管理 API、唯一性/逻辑删除/启停语义。
+    不含正式管理端页面、编辑器插入、发送端替换；点击场景按钮查看 Request / Response 与 Mock 状态。
+  </p>
+  <div class="badges">
+    <span class="badge on">仅 PRD / 契约原型</span>
+    <span class="badge">全局共享</span>
+    <span class="badge">7 个管理接口</span>
+    <span class="badge">错误码 42021~42025</span>
+  </div>
+
+  <h2>数据模型</h2>
+  <div class="panel">
+    <div class="pad">
+      <table>
+        <thead><tr><th style="width:22%">字段</th><th>说明</th><th>约束</th></tr></thead>
+        <tbody>
+          <tr><td><code>variable_code</code></td><td>变量编码，模板写作 <code>{{code}}</code></td><td>全局唯一；lowerCamel 点分；创建后不可改</td></tr>
+          <tr><td><code>variable_name</code></td><td>变量名称</td><td>必填，≤128</td></tr>
+          <tr><td><code>description</code></td><td>变量说明</td><td>≤500</td></tr>
+          <tr><td><code>value_type</code></td><td>TEXT / NUMBER / DATE / DATETIME / CURRENCY / BOOLEAN / URL / HTML</td><td>默认 TEXT</td></tr>
+          <tr><td><code>format_pattern</code></td><td>格式化模板，如 <code>yyyy-MM-dd</code>、<code>#,##0.00</code></td><td>≤64</td></tr>
+          <tr><td><code>currency_code</code></td><td>币种，如 EUR/GBP</td><td>CURRENCY 必填</td></tr>
+          <tr><td><code>sample_value</code></td><td>示例值（编辑/预览）</td><td>≤1000</td></tr>
+          <tr><td><code>default_value</code></td><td>默认值（发送兜底）</td><td>≤1000</td></tr>
+          <tr><td><code>enable_status</code></td><td>1 启用 / 0 停用</td><td>默认 1</td></tr>
+          <tr><td><code>is_deleted</code></td><td>逻辑删除</td><td>默认 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>场景演示</h2>
+  <div class="panel">
+    <div class="btns">
+      <button class="primary" data-scene="create">1. 创建变量</button>
+      <button data-scene="duplicate">2. 重复编码</button>
+      <button data-scene="page">3. 分页搜索</button>
+      <button data-scene="disable">4. 停用 → available</button>
+      <button data-scene="enable">5. 启用 → 恢复</button>
+      <button class="warn" data-scene="delete">6. 删除</button>
+      <button data-scene="revive">7. 同 code 复活</button>
+      <button class="danger" data-scene="reset">重置</button>
+    </div>
+    <div class="pad">
+      <div class="callout" id="sceneHint">
+        点击上方按钮逐步执行；每一步都会更新下方 Request / Response 与 Mock 状态。
+      </div>
+    </div>
+    <div class="grid2 pad" style="padding-top:0">
+      <div class="box">
+        <div class="bh"><span>Request / Response</span><span class="muted" id="apiStatus"></span></div>
+        <div class="bb"><pre id="apiOutput">等待操作…</pre></div>
+      </div>
+      <div class="box">
+        <div class="bh"><span>Mock 状态（仅演示）</span><span class="muted" id="stateMeta"></span></div>
+        <div class="bb">
+          <table>
+            <thead><tr><th>code</th><th>name</th><th>type</th><th>status</th><th>id</th></tr></thead>
+            <tbody id="stateRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="box" style="margin:0 16px 16px">
+      <div class="bh"><span>调用日志</span></div>
+      <div class="bb"><div class="log" id="log"></div></div>
+    </div>
+  </div>
+
+  <h2>接口清单</h2>
+  <div class="panel">
+    <div class="pad">
+      <table>
+        <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>POST</td><td><code>/logan/base/email/marketing/variable/page</code></td><td>分页：keyword 搜 code/name，enableStatus 筛选，total</td></tr>
+          <tr><td>POST</td><td><code>/logan/base/email/marketing/variable/detail</code></td><td>详情</td></tr>
+          <tr><td>POST</td><td><code>/logan/base/email/marketing/variable/create</code></td><td>创建，code 唯一</td></tr>
+          <tr><td>POST</td><td><code>/logan/base/email/marketing/variable/update</code></td><td>编辑，code 不可改</td></tr>
+          <tr><td>POST</td><td><code>/logan/base/email/marketing/variable/delete</code></td><td>逻辑删除</td></tr>
+          <tr><td>POST</td><td><code>/logan/base/email/marketing/variable/status</code></td><td>启用/停用</td></tr>
+          <tr><td>POST</td><td><code>/logan/base/email/marketing/variable/available</code></td><td>可用变量（启用且未删除）</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn" style="margin-top:12px">
+        错误码：42021 不存在 / 42022 编码重复 / 42023 编码非法 / 42024 类型非法 / 42025 状态非法 / 42014 参数非法。
+        唯一索引：<code>uk_variable_code (variable_code, is_deleted)</code>；删除为逻辑删除，同 code 再创建时复活最近一条。
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">M2 邮件变量 · 需求阶段契约原型 · 2026-12</div>
+</div>
+
+<script>
+(function(){
+  const $=(s)=>document.querySelector(s);
+  const esc=(s)=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const TYPE=['TEXT','NUMBER','DATE','DATETIME','CURRENCY','BOOLEAN','URL','HTML'];
+  const CODE_RE=/^[a-z][a-zA-Z0-9]*(\.[a-z][a-zA-Z0-9]*){0,3}$/;
+  let seq=0, db=[], lastId=null;
+
+  function seed(){
+    db=[
+      {id:++seq,variableCode:'testDrive.model',variableName:'车型',description:'试驾车型',valueType:'TEXT',formatPattern:'',currencyCode:'',sampleValue:'XPENG G6',defaultValue:'',enableStatus:1,isDeleted:0},
+      {id:++seq,variableCode:'promo.code',variableName:'活动码',description:'活动优惠码',valueType:'TEXT',formatPattern:'',currencyCode:'',sampleValue:'XPENG2026',defaultValue:'',enableStatus:0,isDeleted:0}
+    ];
+    lastId=db[0].id;
+    log('SEED','/mock/reset','200',db.length+' rows');
+    renderState();
+  }
+  function log(method,path,status,extra){
+    const el=document.createElement('div');
+    el.innerHTML='<span class="m">'+esc(method)+'</span> '+esc(path)+' <span class="'+(status<400?'ok':'err')+'">'+status+'</span>'+(extra?' '+esc(extra):'');
+    $('#log').prepend(el);
+  }
+  function show(req,status,resp){
+    $('#apiStatus').innerHTML='<span class="pill '+(status<400?'ok':'err')+'">'+status+'</span>';
+    $('#apiOutput').textContent=JSON.stringify({request:req,response:resp},null,2);
+  }
+  function renderState(){
+    const rows=$('#stateRows'); rows.innerHTML='';
+    const active=db.filter(v=>v.isDeleted===0);
+    if(!active.length){rows.innerHTML='<tr><td colspan="5" class="muted">暂无活跃变量</td></tr>';}
+    active.forEach(v=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML='<td><code>'+esc(v.variableCode)+'</code></td><td>'+esc(v.variableName)+'</td>'+
+        '<td>'+esc(v.valueType)+'</td><td><span class="pill '+(v.enableStatus===1?'on':'off')+'">'+(v.enableStatus===1?'启用':'停用')+'</span></td><td>'+v.id+'</td>';
+      rows.appendChild(tr);
+    });
+    $('#stateMeta').textContent='active='+active.length+' / deleted='+db.filter(v=>v.isDeleted===1).length;
+  }
+  function activeByCode(code){return db.find(v=>v.variableCode===code&&v.isDeleted===0);}
+  function deletedByCode(code){const a=db.filter(v=>v.variableCode===code&&v.isDeleted===1);return a.length?a[a.length-1]:null;}
+  function normalizeType(t){if(!t)return 'TEXT';const v=String(t).toUpperCase();return TYPE.includes(v)?v:null;}
+  function normalizeStatus(s){if(s==null)return 1;return (s===0||s===1)?s:null;}
+
+  function create(payload,label){
+    const req={method:'POST',path:'/variable/create',body:payload};
+    const code=String(payload.variableCode||'').trim();
+    const name=String(payload.variableName||'').trim();
+    let status=200, resp;
+    if(!CODE_RE.test(code)){status=400;resp={code:42023,message:'Variable code is invalid'};}
+    else if(!name){status=400;resp={code:42014,message:'variableName cannot be blank'};}
+    else if(!normalizeType(payload.valueType)){status=400;resp={code:42024,message:'Variable type is invalid'};}
+    else if(normalizeStatus(payload.enableStatus)==null){status=400;resp={code:42025,message:'Variable status is invalid'};}
+    else if(activeByCode(code)){status=409;resp={code:42022,message:'Variable code already exists'};}
+    else {
+      let row=deletedByCode(code);
+      if(row){
+        Object.assign(row,{variableName:name,description:payload.description||'',valueType:normalizeType(payload.valueType),formatPattern:payload.formatPattern||'',currencyCode:(payload.currencyCode||'').toUpperCase(),sampleValue:payload.sampleValue||'',defaultValue:payload.defaultValue||'',enableStatus:normalizeStatus(payload.enableStatus),isDeleted:0,updateTime:'now'});
+      }else{
+        row={id:++seq,variableCode:code,variableName:name,description:payload.description||'',valueType:normalizeType(payload.valueType),formatPattern:payload.formatPattern||'',currencyCode:(payload.currencyCode||'').toUpperCase(),sampleValue:payload.sampleValue||'',defaultValue:payload.defaultValue||'',enableStatus:normalizeStatus(payload.enableStatus),isDeleted:0,createTime:'now',updateTime:'now'};
+        db.push(row);
+      }
+      lastId=row.id;
+      resp={code:0,data:{variableId:row.id}};
+    }
+    show(req,status,resp);log('POST','/variable/create',status,(resp.code===0?'id='+resp.data.variableId:'code='+resp.code));
+    renderState();return {status,resp};
+  }
+
+  const scenes={
+    create(){
+      $('#sceneHint').textContent='创建 customer.firstName：编码/名称/说明/示例/默认/状态全部落库；返回 variableId。';
+      create({variableCode:'customer.firstName',variableName:'客户名',description:'收件人名字',valueType:'TEXT',sampleValue:'Alex',defaultValue:'there',enableStatus:1});
+    },
+    duplicate(){
+      $('#sceneHint').textContent='用同一个 code 再创建：返回 42022，且 page.total 不增加（不会产生第二条记录）。';
+      create({variableCode:'customer.firstName',variableName:'重复编码',valueType:'TEXT'});
+      const p=page({current:1,pageSize:20,keyword:'customer'},true);
+      $('#sceneHint').textContent += ' 结果：duplicate=42022，page.total='+p.data.total+'（未新增）。';
+    },
+    page(){
+      $('#sceneHint').textContent='分页：keyword 同时匹配 code/name；enableStatus 过滤；total 是分页前总数。';
+      page({current:1,pageSize:2,keyword:'customer'});
+    },
+    disable(){
+      $('#sceneHint').textContent='停用 customer.firstName 后，/available 不再返回；重新启用会恢复。';
+      status(lastId,0);
+      available();
+    },
+    enable(){
+      $('#sceneHint').textContent='重新启用 customer.firstName，/available 恢复返回。';
+      status(lastId,1);
+      available();
+    },
+    delete(){
+      $('#sceneHint').textContent='逻辑删除 customer.firstName：page/available 均不再返回；同 code 再创建会复活。';
+      del(lastId);
+      const p=page({current:1,pageSize:20,keyword:'customer'},true);
+      available(true);
+      $('#sceneHint').textContent += ' 结果：page.total='+p.data.total+'，available 不含 customer.firstName。';
+    },
+    revive(){
+      $('#sceneHint').textContent='同 code 再创建：复活最近一条删除记录，复用原 id，不新增记录。';
+      const r=create({variableCode:'customer.firstName',variableName:'客户名-复活',valueType:'TEXT',sampleValue:'Alex'});
+      const p=page({current:1,pageSize:20,keyword:'customer'},true);
+      $('#sceneHint').textContent += ' 结果：复活 id='+(r.resp&&r.resp.data?r.resp.data.variableId:'-')+'，page.total='+p.data.total+'。';
+    },
+    reset(){seed();$('#sceneHint').textContent='已重置为示例数据。';}
+  };
+
+  function page(req,silent){
+    const current=req.current||1, pageSize=req.pageSize||20;
+    let rows=db.filter(v=>v.isDeleted===0);
+    if(req.keyword)rows=rows.filter(v=>(v.variableCode+' '+v.variableName).toLowerCase().includes(req.keyword.toLowerCase()));
+    if(req.enableStatus!=null)rows=rows.filter(v=>v.enableStatus===req.enableStatus);
+    rows.sort((a,b)=>b.id-a.id);
+    const total=rows.length, records=rows.slice((current-1)*pageSize,current*pageSize).map(v=>({variableId:v.id,variableCode:v.variableCode,variableName:v.variableName,valueType:v.valueType,enableStatus:v.enableStatus}));
+    const resp={code:0,data:{records,total,current,size:pageSize}};
+    if(!silent) show({method:'POST',path:'/variable/page',body:req},200,resp);
+    log('POST','/variable/page',200,'total='+total);
+    return resp;
+  }
+  function status(id,enableStatus){
+    const row=db.find(v=>v.id===id&&v.isDeleted===0);
+    const req={method:'POST',path:'/variable/status',body:{variableId:id,enableStatus}};
+    if(!row){show(req,404,{code:42021,message:'Email variable not found'});log('POST','/variable/status',404);return;}
+    row.enableStatus=enableStatus;
+    show(req,200,{code:0,data:null});log('POST','/variable/status',200,'enableStatus='+enableStatus);renderState();
+  }
+  function del(id){
+    const row=db.find(v=>v.id===id&&v.isDeleted===0);
+    const req={method:'POST',path:'/variable/delete',body:{variableId:id}};
+    if(!row){show(req,404,{code:42021,message:'Email variable not found'});log('POST','/variable/delete',404);return;}
+    for(let i=db.length-1;i>=0;i--){if(db[i]!==row&&db[i].variableCode===row.variableCode&&db[i].isDeleted===1)db.splice(i,1);}
+    row.isDeleted=1;row.enableStatus=0;
+    show(req,200,{code:0,data:null});log('POST','/variable/delete',200,'id='+id);renderState();
+  }
+  function available(silent){
+    const rows=db.filter(v=>v.isDeleted===0&&v.enableStatus===1).sort((a,b)=>a.variableCode.localeCompare(b.variableCode)).map(v=>({variableId:v.id,variableCode:v.variableCode,variableName:v.variableName,valueType:v.valueType,sampleValue:v.sampleValue,defaultValue:v.defaultValue}));
+    if(!silent) show({method:'POST',path:'/variable/available',body:{}},200,{code:0,data:rows});
+    log('POST','/variable/available',200,'count='+rows.length);
+  }
+
+  document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>scenes[b.dataset.scene]()));
+  seed();
+})();
+</script>
+</body>
+</html>
