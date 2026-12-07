@@ -133,12 +133,12 @@
   <div class="cards">
     <div class="kpi win">
       <div class="k" id="kpiTopLabel">当前权重（HTML 21% / CRM 8%）第 1</div>
-      <div class="v" id="kpiTop">Templatical <small>4.21</small></div>
+      <div class="v" id="kpiTop">Templatical <small>4.24</small></div>
       <div class="s">HTML→可编辑块；Shadow DOM；MIT</div>
     </div>
     <div class="kpi">
       <div class="k">GrapesJS / 标准化最优</div>
-      <div class="v" id="kpiGjs">GrapesJS <small>4.05</small></div>
+      <div class="v" id="kpiGjs">GrapesJS <small>4.00</small></div>
       <div class="s">MJML 兼容性最好；TS5 类型；建议 iframe</div>
     </div>
     <div class="kpi">
@@ -188,6 +188,7 @@
       权重调整只改变排序，不改变事实。<br/>
       「海外 CRM 前端兼容适配度」口径：React17、antd4、qiankun、rsbuild、TS4.9、CSS 隔离/iframe 成本。
       GrapesJS 4（iframe 可解 TS/CSS）、EmailBuilder 3（运行时可兼容但需补 UI）、Easy Email/Maily 2（需隔离）、Templatical 5（直连 + Shadow DOM）。
+      「变量支持程度」等级：Easy Email L5（Liquid 条件/循环）、Templatical/Maily L4（扁平变量 + raw/fallback）、GrapesJS L2（需自建）、EmailBuilder/TinyMCE L1（无）。
     </div>
   </div>
 
@@ -212,6 +213,72 @@
       <div class="frameNote">
         样例为各编辑器的真实构建产物；保存/发布按钮调用的是 mock API，静态站点无后端，可能提示失败，不影响编辑/预览/导出体验。
       </div>
+    </div>
+  </div>
+
+  <h2>变量支持程度对照</h2>
+  <div class="panel">
+    <div class="scroll">
+      <table style="min-width:980px">
+        <thead><tr>
+          <th style="width:16%">编辑器</th><th>原生变量语法</th><th>原生替换</th>
+          <th>条件 / 循环</th><th>fallback / raw</th><th>选择器 / 预览</th><th>等级</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Templatical</b></td>
+            <td><code>{{key}}</code> / <code>{{{key}}}</code></td>
+            <td>✅</td>
+            <td>未在 UI 暴露（Handlebars 可扩展）</td>
+            <td>raw HTML + 类型转义</td>
+            <td>✅ 变量面板</td>
+            <td><span class="score s4">L4</span></td>
+          </tr>
+          <tr>
+            <td><b>Easy Email</b></td>
+            <td><code>{{key}}</code> / <code>{% if %}</code> / <code>{% for %}</code></td>
+            <td>✅ Liquid</td>
+            <td>✅ 条件 + 循环</td>
+            <td>Liquid filter / 原始输出</td>
+            <td>✅ mergeTags 预览</td>
+            <td><span class="score s5">L5</span></td>
+          </tr>
+          <tr>
+            <td><b>Maily</b></td>
+            <td><code>{{var}}</code> / <code>{{var,fallback=...}}</code></td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>✅ fallback</td>
+            <td>✅ 输入 @ 触发</td>
+            <td><span class="score s4">L4</span></td>
+          </tr>
+          <tr>
+            <td><b>GrapesJS</b></td>
+            <td>无原生；M1 约定 <code>{{key}}</code></td>
+            <td>❌ 需自建</td>
+            <td>❌</td>
+            <td>❌</td>
+            <td>❌</td>
+            <td><span class="score s2">L2</span></td>
+          </tr>
+          <tr>
+            <td><b>EmailBuilder</b></td>
+            <td>无</td>
+            <td>❌</td><td>❌</td><td>❌</td><td>❌</td>
+            <td><span class="score s1">L1</span></td>
+          </tr>
+          <tr>
+            <td><b>TinyMCE（参考）</b></td>
+            <td>无原生；按后端语法</td>
+            <td>❌</td><td>❌</td><td>❌</td><td>❌</td>
+            <td><span class="score s1">L1</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      等级用于评分矩阵中的 5%「变量支持程度」权重。无论哪个编辑器，最终发信前都要转成渠道语法：
+      base-msg 用 <code>${key}</code>，Mailchimp 用 <code>*|MERGE|*</code>；Liquid 条件/循环必须在 M4 渲染成最终 HTML，base-msg 只做字面替换。
     </div>
   </div>
 
@@ -284,7 +351,7 @@
     {name:'拖拽 / 区块能力', w:8, s:[4,4,3,3,5]},
     {name:'扩展性 / 二次开发', w:10, s:[5,4,4,4,3]},
     {name:'海外CRM前端兼容适配度', w:8, s:[4,2,3,2,5], crm:true},
-    {name:'变量能力', w:5, s:[3,5,2,5,5]},
+    {name:'变量支持程度', w:5, s:[2,5,1,4,4]},
     {name:'旧 HTML 导入转化能力（保真度）', w:12, s:[2,1,1,1,5], html:true, isNew:true},
     {name:'旧 HTML 导入实现难易度（5=最容易）', w:9, s:[2,1,1,1,4], html:true, isNew:true},
     {name:'维护活跃 / 中文资料', w:4, s:[5,4,4,4,3]},
@@ -292,11 +359,11 @@
     {name:'数据锁定 / 安全', w:2, s:[4,4,3,3,3]},
   ];
   const FACT = {
-    templatical:{name:'Templatical',facts:['MIT ≥0.62.0','框架无关 / Shadow DOM','Vue3 内核，无 Vue peer','HTML→块导入实测可用','TS4.9 通过'],src:'editors/templatical/'},
-    grapesjs:{name:'GrapesJS + MJML',facts:['BSD-3-Clause','无 React 依赖','15 个区块','HTML 仅源码模式','d.ts 需 TS5'],src:'editors/grapesjs/'},
-    'easy-email':{name:'Easy Email',facts:['MIT','React 18.2 peer','MJML 体系','无 HTML 导入','本地产物可运行'],src:'editors/easy-email/'},
-    emailbuilder:{name:'EmailBuilder.js',facts:['MIT','React 16/17/18','仅 Reader/render','无 Editor UI','需迁示例 UI'],src:'editors/emailbuilder/'},
-    maily:{name:'Maily',facts:['许可不可核验','React 18/19 peer','TipTap + Tailwind','无 HTML 导入','需隔离'],src:'editors/maily/'},
+    templatical:{name:'Templatical',facts:['MIT ≥0.62.0','框架无关 / Shadow DOM','变量 {{key}} / {{{raw}}}','HTML→块导入实测可用','TS4.9 通过'],src:'editors/templatical/'},
+    grapesjs:{name:'GrapesJS + MJML',facts:['BSD-3-Clause','无 React 依赖','15 个区块','变量需自建 {{key}}','d.ts 需 TS5'],src:'editors/grapesjs/'},
+    'easy-email':{name:'Easy Email',facts:['MIT','React 18.2 peer','Liquid {{}} / if / for','无 HTML 导入','本地产物可运行'],src:'editors/easy-email/'},
+    emailbuilder:{name:'EmailBuilder.js',facts:['MIT','React 16/17/18','无变量引擎','仅 Reader/render','需迁示例 UI'],src:'editors/emailbuilder/'},
+    maily:{name:'Maily',facts:['许可不可核验','React 18/19 peer','变量 {{var}} + fallback','无 HTML 导入','需隔离'],src:'editors/maily/'},
   };
 
   const $=(s)=>document.querySelector(s);
