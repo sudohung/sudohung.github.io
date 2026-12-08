@@ -93,6 +93,7 @@
           <span class="k">对象名称</span><span id="dName"></span>
           <span class="k">描述</span><span id="dDesc"></span>
           <span class="k">状态</span><span id="dStatus"></span>
+          <span class="k">操作</span><span><button class="btn" id="btnToggle">停用</button></span>
         </div>
         <div class="statgrid">
           <div class="stat"><div class="k">对象变量</div><div class="v" id="cVars">0</div></div>
@@ -127,11 +128,11 @@
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1500);}
   const objects=[
-    {type:'TEST_DRIVE',name:'试驾',desc:'试驾预约与完成',enabled:1,vars:15,statuses:6,events:2},
-    {type:'OPPORTUNITY',name:'线索/商机',desc:'销售机会与阶段',enabled:1,vars:12,statuses:7,events:2},
-    {type:'CUSTOMER',name:'客户',desc:'客户与订阅状态',enabled:1,vars:10,statuses:2,events:2},
-    {type:'ORDER',name:'订单',desc:'订单状态',enabled:1,vars:11,statuses:4,events:1},
-    {type:'QUOTATION',name:'报价单',desc:'报价单状态',enabled:1,vars:10,statuses:4,events:1}
+    {type:'TEST_DRIVE',name:'试驾',desc:'试驾预约与完成',enabled:1,vars:15,statuses:6,events:2,triggers:3},
+    {type:'OPPORTUNITY',name:'线索/商机',desc:'销售机会与阶段',enabled:1,vars:12,statuses:7,events:2,triggers:2},
+    {type:'CUSTOMER',name:'客户',desc:'客户与订阅状态',enabled:1,vars:10,statuses:2,events:2,triggers:1},
+    {type:'ORDER',name:'订单',desc:'订单状态',enabled:1,vars:11,statuses:4,events:1,triggers:1},
+    {type:'QUOTATION',name:'报价单',desc:'报价单状态',enabled:1,vars:10,statuses:4,events:1,triggers:0}
   ];
   let cur=0, edit=null;
   const obj=()=>objects[cur];
@@ -145,6 +146,7 @@
     $('#meta').textContent=o.name+' · '+o.type;
     $('#dType').textContent=o.type;$('#dName').textContent=o.name;$('#dDesc').textContent=o.desc||'—';
     $('#dStatus').innerHTML='<span class="pill '+(o.enabled?'on':'off')+'">'+(o.enabled?'启用':'停用')+'</span>';
+    $('#btnToggle').textContent=o.enabled?'停用':'启用';
     $('#cVars').textContent=o.vars;$('#cStatus').textContent=o.statuses;$('#cEvents').textContent=o.events;
     $('#goVars').href='object-variable-admin.html?object='+encodeURIComponent(o.type);
     $('#goStatus').href='object-status-admin.html?object='+encodeURIComponent(o.type);
@@ -164,8 +166,13 @@
     if(!name){toast('对象名称不能为空');return;}
     if(!edit&&objects.some(o=>o.type===type)){toast('对象已存在');return;}
     if(edit){Object.assign(edit,{name,desc:$('#fDesc').value.trim(),enabled:+$('#fEnabled').value});}
-    else{objects.push({type,name,desc:$('#fDesc').value.trim(),enabled:+$('#fEnabled').value,vars:0,statuses:0,events:0});cur=objects.length-1;}
+    else{objects.push({type,name,desc:$('#fDesc').value.trim(),enabled:+$('#fEnabled').value,vars:0,statuses:0,events:0,triggers:0});cur=objects.length-1;}
     $('#modal').classList.remove('open');renderObjects();renderDetail();toast('对象已保存');
+  };
+  $('#btnToggle').onclick=()=>{
+    const o=obj();
+    if(o.enabled && o.triggers>0){ if(!confirm('该对象有 '+o.triggers+' 个触发器引用，停用后不可新建，确认停用？')) return; }
+    o.enabled=o.enabled?0:1;renderObjects();renderDetail();toast('已'+(o.enabled?'启用':'停用')+'对象');
   };
   renderObjects();renderDetail();
 })();

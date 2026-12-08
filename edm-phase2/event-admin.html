@@ -70,6 +70,19 @@
     <div class="note">
       事件是“调用触发器的动作”，不是字段来源。事件运行时携带对象变量快照；绑定来源是对象变量，不是事件。
     </div>
+
+    <div class="panel" style="margin-top:14px">
+      <div class="toolbar" style="border-bottom:1px solid var(--line)">
+        <b style="font-size:12.5px">STATUS_EXPIRED 最小可运行闭环</b>
+        <span class="spacer"></span>
+        <button class="btn primary" id="btnScan">运行过期扫描</button>
+        <button class="btn" id="btnReset">重置</button>
+      </div>
+      <div style="padding:12px">
+        <div class="hint" id="scanSummary">点击「运行过期扫描」：每 10 分钟扫描一次，幂等键 objectId+eventType+statusCode+statusVersion。</div>
+        <table style="margin-top:10px"><thead><tr><th>对象</th><th>状态</th><th>进入时间</th><th>停留</th><th>结果</th><th>事件ID/幂等键</th></tr></thead><tbody id="scanRows"></tbody></table>
+      </div>
+    </div>
   </div>
 </div>
 <script>
@@ -87,8 +100,33 @@
     </tr>`).join('');
     document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const e=events[+b.dataset.toggle];e.enabled=e.enabled?0:1;render();});
   }
+  const NOW=new Date('2026-12-08T12:00:00');
+  const scanObjects=[
+    {id:'td_88',status:'2',entered:'2026-12-06T10:00:00',expireHours:24,terminal:false,version:17},
+    {id:'td_89',status:'4',entered:'2026-12-05T10:00:00',expireHours:24,terminal:true,version:18},
+    {id:'td_90',status:'6',entered:'2026-12-08T09:00:00',expireHours:24,terminal:false,version:19},
+    {id:'opp_88',status:'40',entered:'2026-12-05T10:00:00',expireHours:24,terminal:false,version:5}
+  ];
+  let seen=new Set(), scanNo=0;
+  function renderScan(generate){
+    $('#scanRows').innerHTML=scanObjects.map(o=>{
+      const hours=Math.floor((NOW-new Date(o.entered))/3600000);
+      const expired=!o.terminal && hours>=o.expireHours;
+      const key=o.id+':STATUS_EXPIRED:'+o.status+':'+o.version;
+      let result='—',event='';
+      if(expired){
+        if(!generate){result='待扫描';}
+        else if(seen.has(key)){result='重复抑制';event=key;}
+        else{seen.add(key);result='生成事件';event='evt:'+key;}
+      } else if(o.terminal){result='终态跳过';}
+      else{result='未到期';}
+      return '<tr><td><code>'+o.id+'</code></td><td>'+o.status+'</td><td>'+o.entered.replace('T',' ')+'</td><td>'+hours+'h</td><td>'+result+'</td><td class="hint">'+event+'</td></tr>';
+    }).join('');
+  }
+  $('#btnScan').onclick=()=>{scanNo++;const before=seen.size;renderScan(true);const added=seen.size-before;$('#scanSummary').textContent='第 '+scanNo+' 次扫描：新增事件 '+added+'，重复抑制 '+(scanObjects.filter(o=>!o.terminal && Math.floor((NOW-new Date(o.entered))/3600000)>=o.expireHours).length-added)+'；幂等键 objectId+eventType+statusCode+statusVersion。';};
+  $('#btnReset').onclick=()=>{seen=new Set();scanNo=0;$('#scanSummary').textContent='已重置。点击「运行过期扫描」验证幂等。';renderScan(false);};
   $('#btnAdd').onclick=()=>alert('原型预留：新增事件类型（建议 P2）');
-  render();
+  render();renderScan(false);
 })();
 </script>
 </body>

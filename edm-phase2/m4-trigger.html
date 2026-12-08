@@ -464,6 +464,7 @@ CRM 侧建议：
 
   <div class="toast" id="toast"></div>
 
+<script src="template-contracts.js"></script>
 <script>
 (function(){
   const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)];
@@ -480,30 +481,25 @@ CRM 侧建议：
     ORDER:{label:'订单',p0:false,statuses:[{v:1,label:'待支付'},{v:2,label:'已支付'},{v:3,label:'已交付'},{v:4,label:'已取消'}]},
     QUOTATION:{label:'报价单',p0:false,statuses:[{v:1,label:'草稿'},{v:2,label:'已发送'},{v:3,label:'已接受'},{v:4,label:'已拒绝'}]}
   };
-  const TEMPLATES=[
-    {id:'tpl_1001',name:'试驾完成感谢信',version:3,vars:['customer.firstName','testDrive.model','testDrive.storeName','links.reportUrl']},
-    {id:'tpl_1006',name:'试驾预约提醒（24h）',version:2,vars:['customer.firstName','testDrive.bookedTime','testDrive.storeName']},
-    {id:'tpl_1002',name:'G9L 上市发布邀请',version:2,vars:['customer.firstName','links.bookingUrl']},
-    {id:'tpl_1004',name:'订阅确认 Double Opt-in',version:4,vars:['customer.firstName','links.confirmUrl']}
-  ];
-  const SMS_TEMPLATES={
-    SMS_TD_THANKS:{name:'试驾完成短信',vars:['customer.firstName','testDrive.model']},
-    SMS_BOOKING:{name:'试驾预约提醒',vars:['customer.firstName','testDrive.bookedTime']}
-  };
-  const WEBHOOK_VARS=['eventId','customerName','vehicleModel','storeName','reportUrl'];
+  const C=window.TEMPLATE_CONTRACTS;
+  const TEMPLATES=Object.entries(C.email).map(([id,x])=>({id,name:x.name,version:x.version,vars:x.variables.map(v=>v.key),variables:x.variables}));
+  const SMS_TEMPLATES=Object.fromEntries(Object.entries(C.sms).map(([id,x])=>[id,{...x,vars:x.variables.map(v=>v.key)}]));
+  const WEBHOOK_CONTRACT=C.webhook.WH_TEST_DRIVE;
   const SOURCES=[
-    ['event.recipient.firstName','收件人名'],
-    ['event.recipient.lastName','收件人姓'],
-    ['event.recipient.email','收件人邮箱'],
-    ['event.attributes.vehicleModel','事件.车型'],
-    ['event.attributes.storeName','事件.门店'],
-    ['event.attributes.bookedTime','事件.预约时间'],
-    ['event.links.reportUrl','事件.报告链接'],
-    ['event.links.bookingUrl','事件.预约链接'],
-    ['event.links.confirmUrl','事件.确认链接'],
-    ['constant','固定值'],
-    ['system.unsubscribeUrl','系统·退订链接'],
-    ['system.viewInBrowserUrl','系统·浏览器打开']
+    ['event.recipient.firstName','收件人名','TEXT'],
+    ['event.recipient.lastName','收件人姓','TEXT'],
+    ['event.recipient.email','收件人邮箱','EMAIL'],
+    ['event.attributes.vehicleModel','事件.车型','TEXT'],
+    ['event.attributes.storeName','事件.门店','TEXT'],
+    ['event.attributes.bookedTime','事件.预约时间','DATETIME'],
+    ['event.links.reportUrl','事件.报告链接','URL'],
+    ['event.links.bookingUrl','事件.预约链接','URL'],
+    ['event.links.confirmUrl','事件.确认链接','URL'],
+    ['event.eventId','事件 ID','TEXT'],
+    ['event.objectId','对象 ID','TEXT'],
+    ['constant','固定值',''],
+    ['system.unsubscribeUrl','系统·退订链接','URL'],
+    ['system.viewInBrowserUrl','系统·浏览器打开','URL']
   ];
 
   /* ---------- 数据 ---------- */
@@ -763,18 +759,33 @@ CRM 侧建议：
     renderActions(); updatePreview();
   }));
 
+  function typeCompatible(targetType, sourceType){
+    if(!sourceType) return true;
+    if(targetType==='TEXT') return ['TEXT','EMAIL','BOOLEAN','URL','DATE','DATETIME','NUMBER'].includes(sourceType);
+    if(targetType==='URL') return ['URL','TEXT'].includes(sourceType);
+    if(targetType==='DATE') return ['DATE','DATETIME'].includes(sourceType);
+    if(targetType==='MONEY') return ['NUMBER'].includes(sourceType);
+    return targetType===sourceType;
+  }
+  function sourceType(key){
+    if(key==='constant') return null;
+    if(key.startsWith('system.')) return key.endsWith('Url')?'URL':'TEXT';
+    const path=key.replace(/^event\./,'');
+    const v=(window.OBJECT_VARIABLES||{})[path];
+    return v?v.type:null;
+  }
   function openBind(idx){
     const a=state.draft.actions[idx]; if(!a) return;
-    let vars=[], title='';
+    let targets=[], title='';
     if(a.type==='EMAIL'){
       const tpl=TEMPLATES.find(x=>x.id===a.template);
       if(!tpl){ toast('请先选择邮件模板'); return; }
-      vars=tpl.vars; title='邮件模板 · '+tpl.name;
+      targets=tpl.variables; title='邮件模板 · '+tpl.name;
     } else if(a.type==='SMS'){
       const tpl=SMS_TEMPLATES[a.template]||SMS_TEMPLATES.SMS_TD_THANKS;
-      vars=tpl.vars; title='短信模板 · '+tpl.name;
+      targets=tpl.variables; title='短信模板 · '+tpl.name;
     } else {
-      vars=WEBHOOK_VARS; title='Webhook 参数';
+      targets=WEBHOOK_CONTRACT.payload; title='Webhook 参数';
     }
     const body=$('#bindBody'); body.innerHTML='';
     $('#bindTitle').textContent='对象变量绑定 · 动作#'+(idx+1)+' · '+title;
@@ -784,15 +795,23 @@ CRM 侧建议：
       'links.reportUrl':'event.links.reportUrl','links.bookingUrl':'event.links.bookingUrl','links.confirmUrl':'event.links.confirmUrl',
       'eventId':'event.eventId','customerName':'event.recipient.firstName','vehicleModel':'event.attributes.vehicleModel','storeName':'event.attributes.storeName','reportUrl':'event.links.reportUrl'};
     const wrap=el('div','');
-    vars.forEach(v=>{
-      if(!a.mapping[v]) a.mapping[v]=defaults[v]||'event.recipient.firstName';
+    let incompatible=[];
+    targets.forEach(v=>{
+      const opts=SOURCES.filter(([k,l,st])=>typeCompatible(v.type,st));
+      if(!opts.some(([k])=>k===a.mapping[v.key])) a.mapping[v.key]=(defaults[v.key]&&opts.some(([k])=>k===defaults[v.key]))?defaults[v.key]:(opts[0]?opts[0][0]:'');
+      if(!a.mapping[v.key]) incompatible.push(v.key);
       const row=el('div','maprow');
-      row.innerHTML='<code>'+v+'</code><span class="arrow">←</span>';
+      row.innerHTML='<code>'+v.key+'</code> <span class="hint">'+v.type+(v.required?' · 必填':' · 可选')+'</span><span class="arrow">←</span>';
       const sel=el('select'); sel.style.flex='1';
-      SOURCES.forEach(([k,l])=>{const o=el('option',null,l);o.value=k;if(a.mapping[v]===k)o.selected=true;sel.appendChild(o);});
-      sel.addEventListener('change',()=>{a.mapping[v]=sel.value;updatePreview();});
+      if(!opts.length){const o=el('option',null,'无兼容对象变量');o.value='';sel.appendChild(o);}
+      opts.forEach(([k,l])=>{const o=el('option',null,l+'（'+k+'）');o.value=k;if(a.mapping[v.key]===k)o.selected=true;sel.appendChild(o);});
+      sel.addEventListener('change',()=>{a.mapping[v.key]=sel.value;updatePreview();});
       row.appendChild(sel); wrap.appendChild(row);
     });
+    if(incompatible.length){
+      const warn=el('div','hint','存在未绑定/无兼容对象变量的目标：'+incompatible.join(', '));
+      warn.style.color='#dc2626'; warn.style.marginTop='8px'; wrap.appendChild(warn);
+    }
     body.appendChild(wrap);
     $('#bindModal').classList.add('open');
   }
