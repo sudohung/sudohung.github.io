@@ -109,12 +109,24 @@
   function getContent(){
     try{ var a=window.__templaticalEditor; return a&&a.getContent?a.getContent():null; }catch(e){ return null; }
   }
+  // 读取 M1 最近一次保存的草稿快照，建立 M1→M2 的变量交接
+  function latestM1Draft(){
+    try{
+      var all=JSON.parse(localStorage.getItem('edm.m1.drafts.v1')||'{}');
+      var arr=Object.keys(all).map(function(k){return all[k];});
+      arr.sort(function(a,b){return String(b.savedAt||'').localeCompare(String(a.savedAt||''));});
+      return arr[0]||null;
+    }catch(e){ return null; }
+  }
   function saveDraft(source){
     var name=(document.getElementById('name').value||'').trim()||'未命名模板';
     var type=localStorage.getItem('edm.templateType')||'MARKETING';
     var content=getContent();
+    var m1=latestM1Draft();
     currentDraftId=currentDraftId||('tpl_draft_'+Date.now());
-    var rec={id:currentDraftId,name:name,templateType:type,source:source||'draft',savedAt:new Date().toISOString(),content:content,editorHtml:(document.getElementById('editor').innerHTML||'').slice(0,20000)};
+    var rec={id:currentDraftId,name:name,templateType:type,source:source||'draft',savedAt:new Date().toISOString(),content:content,editorHtml:(document.getElementById('editor').innerHTML||'').slice(0,20000),
+      sourceTemplateId:m1?m1.templateId:null, sourceVersionNo:m1?m1.versionNo:null, sourceContentHash:m1?m1.contentHash:null,
+      variables:m1&&m1.variables?m1.variables.slice():[]};
     var list=read(); var idx=-1;
     for(var i=0;i<list.length;i++){ if(list[i].id===currentDraftId){ idx=i; break; } }
     if(idx>=0) list[idx]=rec; else list.unshift(rec);
@@ -148,5 +160,52 @@
   restoreDraft();
 })();
 </script>
+
+<script>
+/* EDM embed bridge：让 M1 宿主通过 postMessage 驱动 Templatical */
+(function(){
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('embed')!=='1') return;
+  document.documentElement.classList.add('edm-embed');
+  var st=document.createElement('style');
+  st.textContent='html.edm-embed header{display:none!important}html.edm-embed .actions{display:none!important}html.edm-embed #app{height:100%}';
+  document.head.appendChild(st);
+
+  function api(){ return window.__templaticalEditor; }
+  function post(ev,payload){ window.parent.postMessage({source:'m1-editor',type:'m1:event',event:ev,payload:payload}, location.origin); }
+  function varsOf(obj){ var s=JSON.stringify(obj), re=/\{\{([a-zA-Z0-9_.]+)\}\}/g, m, out={}; while((m=re.exec(s))) out[m[1]]=1; return Object.keys(out); }
+  function appendVar(node,key){ var done=false; (function walk(n){ if(done||!n) return; if(Array.isArray(n)){ n.forEach(walk); return; } if(typeof n!=='object') return; if(!done && (n.type==='title'||n.type==='text'||n.type==='paragraph'||n.type==='button') && typeof n.content==='string'){ n.content=n.content+' {{'+key+'}}'; done=true; return; } if(n.children) walk(n.children); if(n.columns) walk(n.columns); })(node); return done; }
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){return ('0'+b.toString(16)).slice(-2);}).join(''); }
+  async function hash(text){ try{ if(window.crypto&&crypto.subtle){ var b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return hex(b); } }catch(e){} var h1=2166136261,h2=0; for(var i=0;i<text.length;i++){ h1^=text.charCodeAt(i); h1=Math.imul(h1,16777619); h2=(h2*31+text.charCodeAt(i))>>>0; } var a=(h1>>>0).toString(16).padStart(8,'0'), c=(h2>>>0).toString(16).padStart(8,'0'); return (a+c).repeat(4).slice(0,64); }
+
+  var t=setInterval(function(){ var e=api(); if(!e) return; clearInterval(t); var c=null; try{c=e.getContent();}catch(x){} var n=0; (function w(x){ if(!x) return; if(Array.isArray(x)){x.forEach(w);return;} if(typeof x!=='object') return; if(x.type) n++; if(Array.isArray(x.children)) x.children.forEach(w); if(Array.isArray(x.columns)) x.columns.forEach(w); })(c&&c.blocks); post('ready',{blocks:new Array(n),devices:['desktop','mobile'],provider:'templatical'}); },300);
+
+  window.addEventListener('message', async function(e){
+    if(e.origin!==location.origin) return;
+    var d=e.data||{}; if(d.type!=='m1:cmd') return;
+    var ed=api(); if(!ed) return;
+    var p=d.payload||{};
+    if(d.cmd==='insertVariable'){
+      var key=p.key || (typeof p==='string'?p:null);
+      if(!key) return;
+      try{ var c=ed.getContent(); if(appendVar(c.blocks||c,key)) ed.setContent(c); }catch(x){}
+    } else if(d.cmd==='save'){
+      try{
+        var c2=ed.getContent(); var json=JSON.stringify(c2); var vars=varsOf(c2);
+        var payload={templateId:'tpl_1001',templateVersionId:'ver_1001_'+Date.now(),versionNo:4,name:p.name||'未命名模板',status:'DRAFT',contentMode:'MJML',editorProvider:'templatical',editorSchema:c2,contentHash:await hash(json),sizeKb:Math.round(json.length/1024*10)/10,variables:vars.map(function(k){return {key:k};}),assetManifest:[],savedAt:new Date().toISOString()};
+        post('saved',payload);
+        try{ localStorage.setItem('edm.m1.lastSave',JSON.stringify(payload)); }catch(x){}
+      }catch(x){}
+    } else if(d.cmd==='exportHtml'){
+      post('htmlResult',{html:'<!-- Templatical 构建未配置 MJML 渲染器；HTML 由 M2 发布链路生成 -->',sizeKb:0,overGmailLimit:false});
+    } else if(d.cmd==='setDevice'){
+      post('deviceChanged',{device:p.device||'desktop'});
+    } else if(d.cmd==='preview'){
+      post('previewChanged',{preview:!!p.preview});
+    }
+  });
+})();
+</script>
+
 </body>
 </html>

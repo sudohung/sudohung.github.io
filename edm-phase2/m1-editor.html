@@ -141,7 +141,7 @@
 
   <div class="main">
     <div class="crumb"><b>营销二期</b><span>/</span><span>M1 编辑器</span>
-      <span style="margin-left:auto;color:#94a3b8">Demo · 真实嵌入 GrapesJS + MJML（BSD-3-Clause）</span>
+      <span style="margin-left:auto;color:#94a3b8">Demo · 真实嵌入 Templatical 编辑器</span>
     </div>
 
     <div class="tabs">
@@ -183,7 +183,7 @@
 
     <div class="work">
       <div class="stage">
-        <div class="loading" id="loading">正在加载编辑器（GrapesJS + MJML）…</div>
+        <div class="loading" id="loading">正在加载编辑器（Templatical）…</div>
         <iframe id="editorFrame" title="M1 邮件编辑器" src="./editor/index.html?embed=1"></iframe>
       </div>
 
@@ -271,9 +271,13 @@
   const drawer = document.getElementById('drawer');
   const state = { ready: false, device: 'desktop', preview: false, lastPayload: null, blocks: 0 };
   const VAR_KEY = 'edm2_variable_mock_v1';
+  const DRAFT_KEY = 'edm.m1.drafts.v1';
   const VAR_NAMES = { MARKETING: '营销变量', TRANSACTIONAL: '事务变量' };
   const varParams = new URLSearchParams(location.search);
+  const RESUME_ID = varParams.get('resume');
   let varSet = varParams.get('templateType') === 'TRANSACTIONAL' ? 'TRANSACTIONAL' : 'MARKETING';
+  // M1 默认编辑器统一为 Templatical（与 M2 预览同一编辑器）
+  frame.src = './editors/templatical/index.html?embed=1&templateType=' + varSet;
 
   function toast(text, kind) {
     const box = document.getElementById('toast');
@@ -300,6 +304,7 @@
       document.getElementById('sbReady').textContent = '● 编辑器已就绪';
       document.getElementById('sbBlocks').textContent = '组件 ' + state.blocks;
       toast('编辑器已加载：' + state.blocks + ' 个可拖拽组件', 'ok');
+      if (RESUME_ID) setTimeout(restoreSnapshot, 600);
     }
     if (data.event === 'deviceChanged') {
       state.device = data.payload.device;
@@ -392,6 +397,95 @@
       editorSchemaBytes: JSON.stringify(p.editorSchema || {}).length
     };
     document.getElementById('jsonBox').textContent = JSON.stringify(summary, null, 2);
+    saveSnapshot(p);
+  }
+
+  // M1 草稿快照：保存时落 localStorage，返回 M1 时按 ?resume=<templateId> 恢复
+  function saveSnapshot(p) {
+    try {
+      const all = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+      all[p.templateId] = {
+        templateId: p.templateId,
+        templateVersionId: p.templateVersionId,
+        versionNo: p.versionNo,
+        name: p.name,
+        contentHash: p.contentHash,
+        sizeKb: p.sizeKb,
+        variables: (p.variables || []).map(function (v) { return v.key; }),
+        savedAt: p.savedAt,
+        templateType: varSet
+      };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function hasVar(key) {
+    try { return (frame.contentWindow.document.body.innerHTML || '').indexOf('{{' + key + '}}') >= 0; } catch (e) { return false; }
+  }
+  function insertVarSilent(key) {
+    if (hasVar(key)) return false;
+    try {
+      const w = frame.contentWindow;
+      const orig = w.prompt;
+      w.prompt = function () { return key; };
+      send('insertVariable', { key: key });
+      setTimeout(function () { try { w.prompt = orig; } catch (e) {} }, 800);
+      return true;
+    } catch (e) { return false; }
+  }
+  function restoreSnapshot() {
+    if (!RESUME_ID) return;
+    let snap = null;
+    try { snap = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}')[RESUME_ID]; } catch (e) {}
+    if (!snap) { toast('未找到草稿快照 ' + RESUME_ID, 'warn'); return; }
+    document.getElementById('tplName').value = snap.name || document.getElementById('tplName').value;
+    document.getElementById('chipTpl').textContent = snap.templateId;
+    document.getElementById('chipVer').textContent = 'v' + snap.versionNo;
+    document.getElementById('kTemplateId').textContent = snap.templateId;
+    document.getElementById('kVersionId').textContent = snap.templateVersionId;
+    document.getElementById('kVersionNo').textContent = String(snap.versionNo);
+    document.getElementById('kHash').textContent = (snap.contentHash || '').slice(0, 16) + '…';
+    document.getElementById('kSavedAt').textContent = (snap.savedAt || '').replace('T', ' ').slice(0, 19);
+    document.getElementById('kSize').textContent = snap.sizeKb + ' KB';
+    document.getElementById('sbSave').textContent = '已恢复 v' + snap.versionNo + ' · ' + snap.sizeKb + 'KB';
+    document.getElementById('statusPill').textContent = '草稿（已恢复）';
+    const varList = document.getElementById('varList');
+    varList.innerHTML = '';
+    (snap.variables || []).forEach(function (key) {
+      const el = document.createElement('span');
+      el.className = 'var';
+      el.textContent = '{{' + key + '}}';
+      varList.appendChild(el);
+    });
+    let restored = 0;
+    const vars = (snap.variables || []).slice();
+    let seq = 0;
+    function nextVar() {
+      if (seq >= vars.length) {
+        restored = vars.filter(hasVar).length;
+        window.__m1Resume = {
+          templateId: snap.templateId,
+          versionNo: snap.versionNo,
+          contentHash: snap.contentHash,
+          variables: snap.variables,
+          restoredCount: restored,
+          restoredAt: new Date().toISOString()
+        };
+        toast('已恢复草稿快照 ' + snap.templateId + ' · 变量 ' + restored + '/' + vars.length + ' 个', 'ok');
+        return;
+      }
+      insertVarSilent(vars[seq++]);
+      setTimeout(nextVar, 260);
+    }
+    window.__m1Resume = {
+      templateId: snap.templateId,
+      versionNo: snap.versionNo,
+      contentHash: snap.contentHash,
+      variables: snap.variables,
+      restoredCount: 0,
+      restoredAt: new Date().toISOString(),
+      restoring: true
+    };
+    nextVar();
   }
 
   function showHtml(html, sizeKb, over) {
@@ -465,7 +559,7 @@
       const w = frame.contentWindow;
       const orig = w.prompt;
       w.prompt = function () { return key; };
-      send('insertVariable');
+      send('insertVariable', { key: key });
       setTimeout(function () { try { w.prompt = orig; } catch (e) {} }, 800);
       toast('已插入 {{' + key + '}}', 'ok');
       closeVarModal();

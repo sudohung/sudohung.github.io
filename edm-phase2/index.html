@@ -4,7 +4,7 @@
 <base href="/edm-phase2/">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r27" />
+<meta name="build" content="edm-2026-12-08-r30" />
 <title>营销邮件二期 · PRD 与原型</title>
 <style>
   :root{--bg:#0b1220;--card:#111c2e;--line:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--brand:#3b82f6;--brand2:#22d3ee;--ok:#34d399}
@@ -45,7 +45,7 @@
     下方为可交互 HTML 原型与飞书 PRD 文档（文档为私有，需飞书账号有权限）。
   </p>
   <div class="meta">
-    <span class="tag">GrapesJS + MJML</span>
+    <span class="tag">Templatical 编辑器</span>
     <span class="tag">模板版本 / 素材索引</span>
     <span class="tag">静态 + 动态人群</span>
     <span class="tag">事件驱动事务邮件</span>
@@ -76,7 +76,7 @@
   <div class="grid">
     <a class="card demo" href="m1-editor.html">
       <span class="no">M1 / EDITOR</span><b>邮件编辑器工作台</b>
-      <p>真实嵌入 GrapesJS + MJML：15 个区块、变量、素材库、双端预览、HTML 导出与 102KB 门禁、保存版本回执。</p>
+      <p>真实嵌入 Templatical：变量插入、素材、双端预览、保存版本回执；与 M2 预览同一编辑器。</p>
       <span class="go">打开原型 →</span>
     </a>
     <a class="card demo" href="m2-template-asset.html">
@@ -99,9 +99,14 @@
       <p>统一管理邮件变量（营销/事务两套，共用全局底表）与触发器对象变量；展示两类变量对比、联动关系与管理入口。</p>
       <span class="go">打开 M5 变量管理 →</span>
     </a>
+    <a class="card doc" href="email-pipeline.html">
+      <span class="no">PIPELINE / HTML</span><b>邮件产物转换流程</b>
+      <p>从 M5 变量 → M1 编辑 → M2 版本/发布 → M4 事件/绑定 → 渲染 → 发送 → 回调，展示每步产物形态、变量替换与失败分支。</p>
+      <span class="go">打开流程图 →</span>
+    </a>
     <a class="card doc" href="evidence-round8.html">
       <span class="no">EVIDENCE / ROUND 8</span><b>交互统一证据页</b>
-      <p>70 项断言逐项 PASS、M1/M5 前后对比、变量列表→抽屉→编辑/启停/删除、5 处 confirm 文案、git/curl 原始输出。</p>
+      <p>88 项断言逐项 PASS、M1/M5 前后对比、变量列表→抽屉→编辑/启停/删除、5 处 confirm 文案、git/curl 原始输出。</p>
       <span class="go">打开证据页 →</span>
     </a>
   </div>

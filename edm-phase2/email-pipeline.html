@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>营销二期 · 邮件从编辑器到发送的产物转换流程</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --panel2:#0f172a; --line:#243049;
+    --text:#e5e7eb; --muted:#94a3b8; --accent:#60a5fa; --green:#34d399;
+    --amber:#fbbf24; --red:#f87171; --purple:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  header h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+  header p{margin:0;color:var(--muted);font-size:13px}
+  .meta{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel2)}
+  h2{margin:34px 0 12px;font-size:18px;border-left:3px solid var(--accent);padding-left:10px}
+  h3{margin:22px 0 8px;font-size:15px;color:#cbd5e1}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .diagram{overflow:auto;background:#fff;border-radius:12px;padding:10px}
+  .diagram.dark{background:var(--panel)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stage .no{position:absolute;top:-10px;left:12px;background:var(--accent);color:#071022;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px}
+  .stage h4{margin:8px 0 8px;font-size:14px}
+  .stage .who{font-size:11px;color:var(--accent);margin-bottom:6px}
+  .stage .io{font-size:11.5px;color:var(--muted)}
+  .stage code{color:#bfdbfe;background:#0a1322;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:11px}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:20px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+  th{background:#0a1322;color:#cbd5e1;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre{margin:8px 0 0;background:#070f1d;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:11.5px;line-height:1.6;color:#c7d2fe}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:6px 12px;font-size:12.5px}
+  .kv .k{color:var(--muted)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:10px 0 0}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+  .ok{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)} .purple{color:var(--purple)}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px}
+  summary{cursor:pointer;font-size:13px;color:#cbd5e1}
+  .flowline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:8px 0}
+  .flowline b{color:var(--text)}
+  .chip{background:#0a1322;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>营销二期 · 邮件从编辑器到发送的产物转换流程</h1>
+    <p>从 M5 变量字典 → M1 编辑器 → M2 模板版本/发布 → M4 事件/绑定 → 渲染 → 发送 → 回调，展示每一步「产物形态」与「转换动作」。</p>
+    <div class="meta">
+      <span class="tag">M1 编辑器：Templatical</span>
+      <span class="tag">M2 版本：MJML + HTML + hash</span>
+      <span class="tag">M4 事件：objectVariables 快照</span>
+      <span class="tag">发送：sendTemplateMailAsync</span>
+      <span class="tag">构建：edm-2026-12-08-r30</span>
+    </div>
+  </header>
+
+  <h2>1. 端到端流程图</h2>
+  <div class="card">
+    <div class="chart" id="flow" style="min-height:320px"></div>
+    <div class="legend">
+      <span><i style="background:#60a5fa"></i>M1/M2 模板域</span>
+      <span><i style="background:#a78bfa"></i>M5 变量域</span>
+      <span><i style="background:#fbbf24"></i>M4 触发器域</span>
+      <span><i style="background:#34d399"></i>发送/供应商</span>
+      <span><i style="background:#f87171"></i>失败/DLQ</span>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0">若浏览器无法加载 Mermaid，下面第 2 节的 8 阶段卡片为同等信息的静态版。</p>
+  </div>
+
+  <h2>2. 8 个阶段的产物与转换</h2>
+  <div class="grid">
+    <div class="stage"><span class="no">1</span><div class="who">M5 变量域</div><h4>变量字典</h4>
+      <div class="io">产物：邮件变量（<code>variable_code/type/required/sample</code>）+ 对象变量（<code>object_type/field_path/schema_version</code>）<br>转换：为编辑器提供 mergeTags，为绑定提供来源</div></div>
+    <div class="stage"><span class="no">2</span><div class="who">M1 编辑器（Templatical）</div><h4>设计源</h4>
+      <div class="io">产物：<code>editorSchema</code>（Templatical content JSON）+ 正文 <code>{{key}}</code><br>转换：插入变量/素材、双端预览、保存草稿</div></div>
+    <div class="stage"><span class="no">3</span><div class="who">M2 模板库</div><h4>不可变版本</h4>
+      <div class="io">产物：<code>templateVersionId</code> + <code>mjml</code> + <code>html_content</code> + <code>content_hash</code> + <code>variables_json</code> + <code>asset_manifest</code><br>转换：保存即冻结版本，生成 102KB 门禁</div></div>
+    <div class="stage"><span class="no">4</span><div class="who">M2 → 供应商</div><h4>发布</h4>
+      <div class="io">产物：<code>provider_out_id</code> + <code>provider_content_hash</code><br>转换：<code>{{key}}</code> → <code>${key}</code>；设计源仍保留 <code>{{key}}</code></div></div>
+    <div class="stage"><span class="no">5</span><div class="who">M4 事件接入</div><h4>事件实例</h4>
+      <div class="io">产物：<code>eventId</code> + <code>objectType/objectId</code> + <code>from/toStatus</code> + <code>statusVersion</code> + <code>payload.objectVariables</code><br>转换：去重（eventId/dedupe_key）后落 inbox</div></div>
+    <div class="stage"><span class="no">6</span><div class="who">M4 触发器</div><h4>匹配 + 绑定</h4>
+      <div class="io">产物：动作（EMAIL/SMS/WEBHOOK）+ 绑定映射 <code>channelVar ← objectVar/常量/系统值</code><br>转换：按 priority 匹配，校验 42042/42044/42047</div></div>
+    <div class="stage"><span class="no">7</span><div class="who">发送链</div><h4>渲染</h4>
+      <div class="io">产物：最终 HTML + subject + recipient + locale<br>转换：<code>${key}</code> 用事件快照值替换；系统注入 <code>unsubscribeUrl</code></div></div>
+    <div class="stage"><span class="no">8</span><div class="who">供应商 / 回调</div><h4>发送 + 回执</h4>
+      <div class="io">产物：<code>messageId</code> → delivered/bounce/open/click<br>转换：写 <code>trigger_log</code>；失败重试 5 次 → <code>trigger_dlq</code></div></div>
+  </div>
+
+  <h2>3. 产物转换表</h2>
+  <table>
+    <thead><tr><th>阶段</th><th>输入产物</th><th>转换动作</th><th>输出产物</th><th>关键字段</th></tr></thead>
+    <tbody>
+      <tr><td>1 变量字典</td><td>运营配置</td><td>建变量、分组、变量集、类型/必填/样例</td><td>邮件变量 / 对象变量</td><td><code>variable_code</code>、<code>variable_sets</code>、<code>field_path</code>、<code>schema_version</code></td></tr>
+      <tr><td>2 编辑</td><td>变量字典 + 素材</td><td>插入 <code>{{key}}</code>、拖拽区块、预览</td><td><code>editorSchema</code>（Templatical JSON）</td><td><code>blocks</code>、<code>content</code>、<code>assetId</code></td></tr>
+      <tr><td>3 保存版本</td><td><code>editorSchema</code></td><td>导出 MJML/HTML、提取变量、算 hash、量体积</td><td>不可变版本</td><td><code>templateVersionId</code>、<code>mjml</code>、<code>html_content</code>、<code>content_hash</code>、<code>variables_json</code></td></tr>
+      <tr><td>4 发布</td><td>草稿版本</td><td><code>{{key}}</code>→<code>${key}</code>，上传供应商</td><td>已发布版本</td><td><code>provider_out_id</code>、<code>provider_content_hash</code></td></tr>
+      <tr><td>5 事件</td><td>业务状态变更/点击/过期</td><td>组信封、去重、落 inbox</td><td>事件实例 + 快照</td><td><code>eventId</code>、<code>objectVariables</code>、<code>schemaVersion</code></td></tr>
+      <tr><td>6 匹配绑定</td><td>事件 + 触发器</td><td>匹配 object/event/status，解析动作与绑定</td><td>待发送任务 + 变量映射</td><td><code>trigger_code</code>、<code>action.seq</code>、<code>variable_key</code>、<code>source_path</code></td></tr>
+      <tr><td>7 渲染</td><td>模板版本 + 快照 + 映射</td><td>变量替换、系统值注入、必填校验</td><td>最终发送内容</td><td><code>recipient</code>、<code>locale</code>、<code>subject</code>、<code>html</code></td></tr>
+      <tr><td>8 发送/回执</td><td>最终内容</td><td>调用供应商、记录日志、重试/DLQ</td><td>messageId + 状态</td><td><code>log_no</code>、<code>retry_count</code>、<code>error_code</code>、<code>replay_status</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. 变量替换链路（最关键的一次转换）</h2>
+  <div class="card">
+    <div class="flowline">
+      <span class="chip">M5 定义 <code>customer.firstName</code></span> <b>→</b>
+      <span class="chip">M1 正文 <code>{{customer.firstName}}</code></span> <b>→</b>
+      <span class="chip">M2 发布 <code>${customer.firstName}</code></span> <b>→</b>
+      <span class="chip">M4 绑定 <code>customer.firstName ← event.recipient.firstName</code></span> <b>→</b>
+      <span class="chip">发送时 <code>Alex</code></span>
+    </div>
+    <pre>// M1 设计源（保留 mustache）
+"content": "{{customer.firstName}}，感谢您完成 {{testDrive.model}} 的试驾"
+
+// M2 发布转换（给消息服务）
+"html_content": "${customer.firstName}，感谢您完成 ${testDrive.model} 的试驾"
+
+// M4 绑定（动作级）
+{ "variable_key": "customer.firstName", "source_type": "OBJECT_VARIABLE", "source_path": "recipient.firstName" }
+
+// 事件快照（运行时值）
+"objectVariables": { "recipient.firstName": "Alex", "attributes.vehicleModel": "XPENG G6" }
+
+// 渲染结果
+"Alex，感谢您完成 XPENG G6 的试驾"</pre>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0">规则：设计源保留 <code>{{key}}</code>；发布转 <code>${key}</code>；发送按绑定取值；必填缺失 → 42047，类型不兼容 → 42044，停用 → 42046。</p>
+  </div>
+
+  <h2>5. 各阶段产物示例</h2>
+  <details open>
+    <summary>① M1 保存回执（IF-01）</summary>
+<pre>{
+  "templateId": "tpl_1001",
+  "templateVersionId": "ver_1001_4",
+  "versionNo": 4,
+  "contentMode": "MJML",
+  "editorProvider": "templatical",
+  "contentHash": "d14d00550c66…75f0",
+  "sizeKb": 12.3,
+  "variables": ["customer.firstName","testDrive.model","unsubscribeUrl","tx.chainVar"],
+  "assetManifest": [{ "assetId": "asset_88", "variant": "w600" }]
+}</pre>
+  </details>
+  <details>
+    <summary>② M2 版本记录（不可变）</summary>
+<pre>{
+  "templateId": "tpl_1001",
+  "versionId": "ver_1001_4",
+  "versionNo": 4,
+  "contentMode": "MJML",
+  "editorSchema": { "blocks": ["…Templatical 设计源…"] },
+  "mjml": "&lt;mjml&gt;…&lt;/mjml&gt;",
+  "htmlContent": "&lt;!doctype html&gt;…",
+  "contentHash": "sha256:…",
+  "sizeKb": 12.3,
+  "variablesJson": [{ "key": "customer.firstName", "type": "TEXT", "required": true }],
+  "assetManifest": [{ "assetId": "asset_88", "variant": "w600" }],
+  "status": "DRAFT"
+}</pre>
+  </details>
+  <details>
+    <summary>③ M2 发布记录</summary>
+<pre>{
+  "templateId": "tpl_1001",
+  "versionId": "ver_1001_4",
+  "accountCode": "xp-eu",
+  "providerName": "mailchimp",
+  "providerOutId": "mc_tpl_9f3a",
+  "providerContentHash": "mc:…",
+  "publishStatus": 1
+}</pre>
+  </details>
+  <details>
+    <summary>④ M4 事件信封 + 快照</summary>
+<pre>{
+  "eventId": "evt:TEST_DRIVE:td_88:4:17",
+  "eventType": "STATUS_CHANGED",
+  "objectType": "TEST_DRIVE",
+  "objectId": "td_88",
+  "fromStatus": "2",
+  "toStatus": "4",
+  "statusVersion": 17,
+  "schemaVersion": "1.0",
+  "payload": {
+    "objectVariables": {
+      "recipient.firstName": "Alex",
+      "recipient.email": "alex@example.com",
+      "attributes.vehicleModel": "XPENG G6",
+      "links.reportUrl": "https://xpeng.com/report/td_88"
+    }
+  }
+}</pre>
+  </details>
+  <details>
+    <summary>⑤ 发送任务 / 供应商回执</summary>
+<pre>// 发送
+sendTemplateMailAsync({
+  templateVersionId: "ver_1001_4",
+  accountCode: "xp-eu",
+  recipient: "alex@example.com",
+  locale: "en-GB",
+  variables: { "customer.firstName": "Alex", "testDrive.model": "XPENG G6" }
+})
+
+// 回执
+{ "messageId": "mc_msg_7c1", "status": "DELIVERED", "triggerLogNo": "log_20261208_001" }</pre>
+  </details>
+
+  <h2>6. 失败与回退分支</h2>
+  <table>
+    <thead><tr><th>阶段</th><th>失败场景</th><th>处理</th><th>落点</th></tr></thead>
+    <tbody>
+      <tr><td>3 保存版本</td><td>HTML &gt; 102KB</td><td>阻断保存，提示压缩</td><td><code>413 HTML_TOO_LARGE</code></td></tr>
+      <tr><td>3 保存版本</td><td>变量未定义/类型不符</td><td>阻断保存</td><td><code>422 VARIABLE_INVALID</code></td></tr>
+      <tr><td>4 发布</td><td>素材缺失/供应商失败</td><td>保留草稿，可重试</td><td><code>424</code> / <code>502 PROVIDER_FAILED</code></td></tr>
+      <tr><td>5 事件</td><td>重复 eventId / 迁移重复</td><td>幂等丢弃，不重发</td><td><code>event_inbox.dedupe_key</code></td></tr>
+      <tr><td>6 绑定</td><td>对象变量不存在/停用/缺必填</td><td>阻断动作或重置默认</td><td><code>42042/42046/42047</code></td></tr>
+      <tr><td>7 渲染</td><td>必填变量缺失</td><td>不发送半成品，进 DLQ</td><td><code>trigger_dlq</code></td></tr>
+      <tr><td>8 发送</td><td>超时/5xx/限流</td><td>5s→30s→2m→10m→1h，最多 5 次</td><td><code>trigger_log.retry_count</code></td></tr>
+      <tr><td>8 发送</td><td>超过最大重试</td><td>写死信，可人工重放</td><td><code>trigger_dlq.replay_status</code></td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:28px;font-size:11.5px;color:#64748b">生成时间：2026-12-08 · 依据《PRD-营销二期-整合版》§3/§4/§6/§7 与 §8 契约。</p>
+</div>
+
+<script type="module">
+  const fallback = document.getElementById('flow');
+  try {
+    const mermaid = (await import('https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs')).default;
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif',
+        primaryColor: '#eef2ff', primaryBorderColor: '#6366f1', primaryTextColor: '#0f172a',
+        lineColor: '#64748b', fontSize: '13px'
+      },
+      flowchart: { curve: 'basis', htmlLabels: true }
+    });
+    const src = `
+flowchart TD
+  A["M5 变量字典<br/>邮件变量 / 对象变量"] --> B["M1 编辑<br/>editorSchema + {{key}}"]
+  B --> C["M2 版本<br/>MJML + HTML + contentHash"]
+  C --> D["M2 发布<br/>{{key}} → \${key}<br/>providerOutId"]
+  D --> E["M4 事件<br/>eventId + objectVariables"]
+  E --> F["M4 匹配 / 绑定<br/>channelVar ← objectVar"]
+  F --> G["渲染<br/>\${key} → 实际值<br/>+ unsubscribeUrl"]
+  G --> H["发送<br/>sendTemplateMailAsync"]
+  H --> I["供应商<br/>messageId"]
+  I --> J["回调<br/>delivered / bounce / open / click"]
+  G -.必填缺失.-> X["DLQ"]
+  H -.5xx/超时 重试5次.-> X
+  C -.102KB.-> Y["阻断 413"]
+  classDef v fill:#ede9fe,stroke:#7c3aed,color:#1e1b4b;
+  classDef e fill:#dbeafe,stroke:#2563eb,color:#0f172a;
+  classDef t fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e;
+  classDef m fill:#fef3c7,stroke:#d97706,color:#78350f;
+  classDef s fill:#dcfce7,stroke:#16a34a,color:#052e16;
+  classDef x fill:#fee2e2,stroke:#dc2626,color:#7f1d1d;
+  class A v; class B e; class C,D t; class E,F m; class G,H,I,J s; class X,Y x;
+`;
+    const { svg } = await mermaid.render('flowSvg', src);
+    fallback.innerHTML = svg;
+  } catch (e) {
+    fallback.innerHTML = '<div style="color:#334155;font-size:13px;padding:16px">Mermaid 未加载（离线）。请查看下方 8 阶段卡片与转换表。</div>';
+  }
+</script>
+</body>
+</html>

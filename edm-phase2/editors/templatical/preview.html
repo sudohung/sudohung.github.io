@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模板预览 · Templatical 样例数据</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #eef2f7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    #f { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    #badge { position: fixed; left: 12px; bottom: 12px; z-index: 10; background: #101828; color: #fff; padding: 7px 10px; border-radius: 7px; font-size: 11px; box-shadow: 0 6px 18px #0003; }
+    #badge b { color: #a5b4fc; }
+  </style>
+</head>
+<body>
+  <iframe id="f" title="Templatical 样例数据预览"></iframe>
+  <div id="badge"><b>Templatical</b> · 样例数据预览</div>
+  <script>
+    (function () {
+      var qs = new URLSearchParams(location.search);
+      var src = './index.html?embed=1';
+      if (qs.get('templateType')) src += '&templateType=' + encodeURIComponent(qs.get('templateType'));
+      if (qs.get('draftId')) src += '&draftId=' + encodeURIComponent(qs.get('draftId'));
+      if (qs.get('name')) src += '&name=' + encodeURIComponent(qs.get('name'));
+      if (qs.get('templateId')) src += '&templateId=' + encodeURIComponent(qs.get('templateId'));
+      var f = document.getElementById('f');
+      f.src = src;
+
+      function sampleMap() {
+        var d = {
+          'customer.firstName': 'Alex', 'customer.lastName': 'Chen', 'customer.email': 'alex@example.com',
+          'testDrive.model': 'XPENG G6', 'testDrive.storeName': 'XPENG London',
+          'testDrive.bookedTime': '2026-12-06 10:00', 'unsubscribeUrl': 'https://xpeng.com/unsubscribe'
+        };
+        try {
+          var list = JSON.parse(localStorage.getItem('edm2_variable_mock_v1') || '[]');
+          (Array.isArray(list) ? list : []).forEach(function (v) { if (v.sample) d[v.key] = v.sample; });
+        } catch (e) {}
+        return d;
+      }
+      function substitute(node, map) {
+        if (Array.isArray(node)) { node.forEach(function (n) { substitute(n, map); }); return; }
+        if (!node || typeof node !== 'object') return;
+        Object.keys(node).forEach(function (k) {
+          var v = node[k];
+          if (typeof v === 'string') {
+            node[k] = v.replace(/\{\{([a-zA-Z0-9_.]+)\}\}/g, function (s, key) { return map[key] != null ? map[key] : s; });
+          } else if (v && typeof v === 'object') { substitute(v, map); }
+        });
+      }
+      function walk(n, fn) {
+        if (!n) return;
+        if (Array.isArray(n)) { n.forEach(function (x) { walk(x, fn); }); return; }
+        if (typeof n !== 'object') return;
+        fn(n);
+        if (Array.isArray(n.children)) n.children.forEach(function (x) { walk(x, fn); });
+        if (Array.isArray(n.columns)) n.columns.forEach(function (x) { walk(x, fn); });
+      }
+      function decorate(c) {
+        var titleDone = false, paraDone = false, btnDone = false;
+        walk(c.blocks, function (n) {
+          if (n.type === 'title' && !titleDone) { n.content = '{{customer.firstName}}，感谢您完成试驾'; titleDone = true; }
+          else if (n.type === 'paragraph' && !paraDone) { n.content = '您已完成 {{testDrive.model}} 的试驾体验，以下是本次专属权益。'; paraDone = true; }
+          else if (n.type === 'button' && !btnDone) { n.text = '查看试驾报告'; btnDone = true; }
+        });
+      }
+      function seedContent(w) {
+        var c = w.__templaticalEditor.getContent();
+        var isDraft = !!qs.get('draftId');
+        if (!isDraft) decorate(c);
+        return c;
+      }
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        var w = f.contentWindow;
+        if (w && w.__templaticalEditor) {
+          clearInterval(timer);
+          setTimeout(async function () {
+            try {
+              var c = seedContent(w);
+              substitute(c, sampleMap());
+              var ret = w.__templaticalEditor.setContent(c);
+              if (ret && ret.then) await ret;
+              setTimeout(function () { window.__previewApplied = true; }, 700);
+            } catch (e) { window.__previewError = String(e); }
+          }, qs.get('draftId') ? 1400 : 200);
+        } else if (tries > 80) {
+          clearInterval(timer);
+          window.__previewError = 'editor not ready';
+        }
+      }, 250);
+    })();
+  </script>
+</body>
+</html>

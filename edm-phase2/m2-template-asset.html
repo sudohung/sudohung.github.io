@@ -345,7 +345,7 @@ event(recipient, vars)
     </div>
     <div class="dbody">
       <div class="sec">
-        <h4>预览（样例数据）</h4>
+        <h4>预览（样例数据 · Templatical）</h4>
         <div class="previewbox"><iframe id="dPreview" title="模板预览"></iframe></div>
         <div style="display:flex;gap:6px;margin-top:8px">
           <button class="btn" id="dOpenEditor">在 Templatical 编辑器中打开</button>
@@ -518,7 +518,7 @@ event(recipient, vars)
   };
 
   function templaticalEditUrl(t){
-    var q='templateType='+encodeURIComponent(t.templateType||'MARKETING')+'&name='+encodeURIComponent(t.name);
+    var q='templateType='+encodeURIComponent(t.templateType||'MARKETING')+'&name='+encodeURIComponent(t.name)+'&templateId='+encodeURIComponent(t.id);
     if(String(t.id).indexOf('tpl_draft_')===0) q+='&draftId='+encodeURIComponent(t.id);
     return 'editors/templatical/index.html?'+q;
   }
@@ -534,7 +534,7 @@ event(recipient, vars)
           id:id, name:r.name, category:'草稿', templateType:r.templateType||'MARKETING',
           car:'通用', locale:'en-GB', status:'DRAFT', currentVersion:1, updatedBy:'Templatical',
           updatedAt:r.savedAt?new Date(r.savedAt).toLocaleString('sv-SE').slice(0,16):'',
-          description:'来自 Templatical「保存草稿」',
+          description:'来自 Templatical「保存草稿」'+(r.variables&&r.variables.length?(' · 变量 '+r.variables.length+' 个'):'')+(r.sourceTemplateId?(' · 源 '+r.sourceTemplateId):''),
           versions:[{no:1,status:'DRAFT',publishedAt:'',providerOutId:''}], usage:[]
         };
         if(idx>=0) state.templates[idx]=row; else state.templates.unshift(row);
@@ -622,12 +622,17 @@ event(recipient, vars)
 
   /* ---------- 模板详情 ---------- */
   let currentTpl=null;
+  function templaticalPreviewUrl(t){
+    var q='templateType='+encodeURIComponent(t.templateType||'MARKETING')+'&name='+encodeURIComponent(t.name)+'&templateId='+encodeURIComponent(t.id);
+    if(String(t.id).indexOf('tpl_draft_')===0) q+='&draftId='+encodeURIComponent(t.id);
+    return 'editors/templatical/preview.html?'+q;
+  }
   function openDrawer(id, scrollPreview){
     const t=state.templates.find(x=>x.id===id); if(!t) return;
     currentTpl=t; state.selectedTemplate=t;
     $('#dTitle').textContent=t.name;
     $('#dMeta').textContent=t.id+' · '+(t.bizLine||'—')+'/'+(t.country||'—')+' · '+t.category+' · '+t.car+' · '+t.locale;
-    $('#dPreview').srcdoc=buildEmailHtml(t);
+    $('#dPreview').src=templaticalPreviewUrl(t);
     renderVersions(t); renderUsage(t); renderTplKv(t);
     $('#drawer').classList.add('open');
     $('#dArchive').disabled = t.usage.length>0;
@@ -704,7 +709,7 @@ event(recipient, vars)
   $('#dOpenEditor').addEventListener('click',()=>{ window.open(templaticalEditUrl(currentTpl),'_blank'); });
   $('#dPreviewFull').addEventListener('click',()=>{
     $('#pmTitle').textContent=currentTpl.name+' · 预览';
-    $('#pmFrame').srcdoc=buildEmailHtml(currentTpl);
+    $('#pmFrame').src=templaticalPreviewUrl(currentTpl);
     $('#previewModal').classList.add('open');
   });
   $('#dNewDraft').addEventListener('click',()=>{
