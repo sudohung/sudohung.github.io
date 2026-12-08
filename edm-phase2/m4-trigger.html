@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r26" />
+<meta name="build" content="edm-2026-12-08-r27" />
 <title>M4 · 事件触发事务邮件（PRD 原型）</title>
 <link rel="icon" href="data:," />
 <style>
@@ -973,8 +973,8 @@ CRM 侧建议：
   $('#btnTestEvent').addEventListener('click',()=>runTrigger(state.draft,true));
 
   /* ---------- 模拟事件 ---------- */
-  function runTrigger(t,fromBuilder){
-    const ev=renderSample();
+  function runTrigger(t,fromBuilder,event){
+    const ev=event||renderSample();
     const dedupKey=ev.objectType+':'+ev.objectId+':'+ev.toStatus+':'+ev.statusVersion;
     const dup=state.logs.some(l=>l.eventId===ev.eventId);
     if(dup){ toast('eventId 重复，已幂等丢弃','warn'); return; }
@@ -997,9 +997,11 @@ CRM 侧建议：
   }
   $('#btnSimulate').addEventListener('click',()=>{
     const t=state.triggers.find(x=>x.code==='trg_testdrive_complete')||state.triggers[0];
-    $('#simJson').textContent=JSON.stringify(renderSample(),null,2);
+    const sample=renderSample();
+    $('#simJson').textContent=JSON.stringify(sample,null,2);
     $('#simModal').classList.add('open');
-    $('#btnRunSim').onclick=()=>{ $('#simModal').classList.remove('open'); runTrigger(t,false); renderList(); };
+    // 复用同一事件：再次点击可验证幂等去重路径
+    $('#btnRunSim').onclick=()=>{ runTrigger(t,false,sample); renderList(); };
   });
 
   /* ---------- 日志 ---------- */

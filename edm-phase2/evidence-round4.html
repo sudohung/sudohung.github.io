@@ -33,6 +33,7 @@
     <div class="kpi"><div class="k">交互断言</div><div class="v ok">88 / 88</div><div class="muted">逐项 PASS</div></div>
     <div class="kpi"><div class="k">危险操作 confirm</div><div class="v">5</div><div class="muted">M2/M3/M4/邮件变量/对象变量</div></div>
     <div class="kpi"><div class="k">远程页面</div><div class="v">7</div><div class="muted">均 200 + ui-shell</div></div>
+    <div class="kpi"><div class="k">Mock 边界</div><div class="v">8 / 8</div><div class="muted">异常路径可运行</div></div>
     <div class="kpi"><div class="k">截图</div><div class="v">22</div><div class="muted">前后对比/抽屉/弹窗/toast</div></div>
   </div>
 
@@ -48,7 +49,7 @@
       <tr><td>对象变量抽屉</td><td>True</td></tr>
       <tr><td>M2 弹窗按钮顺序</td><td>[&#x27;取消&#x27;, &#x27;创建并编辑&#x27;]</td></tr>
       <tr><td>M2 toast</td><td>正在从 Mailchimp 同步模板（增量）…</td></tr>
-      <tr><td>远程变量抽屉 / M5 Tab / build</td><td>None / [&#x27;变量总览&#x27;, &#x27;邮件变量&#x27;, &#x27;对象变量&#x27;] / edm-2026-12-08-r26</td></tr>
+      <tr><td>远程变量抽屉 / M5 Tab / build</td><td>None / [&#x27;变量总览&#x27;, &#x27;邮件变量&#x27;, &#x27;对象变量&#x27;] / edm-2026-12-08-r25</td></tr>
       <tr><td>远程 M1 Tab</td><td>[&#x27;编辑器&#x27;, &#x27;契约回执&#x27;, &#x27;变量管理&#x27;, &#x27;模板库&#x27;]</td></tr>
       <tr><td>远程 M5 列表 / 抽屉</td><td>行数：8；抽屉：True</td></tr>
     </table>
@@ -57,11 +58,93 @@
   <h2>2. 五处危险操作 confirm 文案</h2>
   <div class="panel"><table><tr><th>操作</th><th>确认文案</th><th>截图</th></tr><tr><td>M2 归档</td><td><code>归档模板「G9L 上市发布邀请」？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/40-m2-confirm.png</td></tr><tr><td>M3 归档</td><td><code>归档人群「已退订黑名单（内部）」？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/41-m3-confirm.png</td></tr><tr><td>M4 删除</td><td><code>删除触发器「试驾取消 → 挽回邮件」？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/42-m4-confirm.png</td></tr><tr><td>邮件变量删除</td><td><code>删除变量 customer.firstName？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/43-variable-confirm.png</td></tr><tr><td>对象变量删除</td><td><code>删除对象变量 recipient.phone？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/44-object-variable-confirm.png</td></tr></table></div>
 
-  <h2>3. 前后对比与关键交互截图</h2>
+  <h2>3. 跨模块一致性 / Mock 边界</h2>
+  <div class="panel"><h3>Mock 边界 8 / 8</h3>
+    <table><tr><th>场景</th><th>结果</th><th>实际输出</th></tr><tr><td>M2 模板保存失败（名称为空）</td><td>PASS</td><td><code>toast=请填写模板名称; rows=6-&gt;6</code></td></tr><tr><td>M2 被引用模板禁止归档</td><td>PASS</td><td><code>disabled=True; title=被引用中，禁止删除/归档</code></td></tr><tr><td>M3 空结果</td><td>PASS</td><td><code>没有匹配的人群</code></td></tr><tr><td>M3 零成员人群</td><td>PASS</td><td><code>count=0</code></td></tr><tr><td>M4 事件重复触发</td><td>PASS</td><td><code>first=eventId 重复，已幂等丢弃; second=eventId 重复，已幂等丢弃</code></td></tr><tr><td>M4 变量不存在引导</td><td>PASS</td><td><code>guide=当前对象「合同（空态演示）」尚未定义业务对象变量
+动作无法绑定渠道变量。请先到 对象变量管理 为该对象新增字段（如 attributes.contractNo）</code></td></tr><tr><td>M4 触发器名称为空</td><td>PASS</td><td><code>toast=请填写触发器名称</code></td></tr><tr><td>M4 触发器无动作</td><td>PASS</td><td><code>toast=至少配置一个动作</code></td></tr></table>
+  </div>
+  <div class="panel"><h3>交互一致性矩阵（节选）</h3><pre># 营销二期 · M1–M5 交互一致性对照表
+
+&gt; 目的：逐项对照 5 个模块在导航、页面骨架、列表/抽屉、空态、Toast、危险操作上的落地情况。
+&gt; 证据：`24-interaction-spec.json`（88 项断言）、`evidence-round4/` 截图、`32-mock-boundaries.json`。
+
+---
+
+## 1. 全局交互
+
+| 检查项 | M1 | M2 | M3 | M4 | M5 | 证据 |
+|-|-|-|-|-|-|-|
+| 统一左侧导航 | ✅ | ✅ | ✅ | ✅ | ✅ | `ui-shell.js`；10 页 `groups=M1–M3/触发器域/变量域` |
+| 面包屑 `营销二期 / …` | ✅ | ✅ | ✅ | ✅ | ✅ | 88 项断言「面包屑」 |
+| 仅一套导航 | ✅ rail=1 | ✅ | ✅ | ✅ | ✅ | M1 `rail=1, topbar=1` |
+| 当前页高亮 | ✅ | ✅ | ✅ | ✅ | ✅ | 88 项断言「当前页高亮」 |
+
+## 2. 页面骨架
+
+| 检查项 | M1 | M2 | M3 | M4 | M5 | 证据 |
+|-|-|-|-|-|-|-|
+| Tab 骨架 | ✅ 编辑器/契约回执/变量管理/模板库 | ✅ 模板库/素材库/契约 | ✅ 列表/构建器/API | ✅ 列表/构建器/日志/API | ✅ 总览/邮件变量/对象变量 | 截图 11/13；DOM 断言 |
+| Topbar/Toolbar | ✅ 编辑器工具栏 | ✅ 筛选+主操作 | ✅ 筛选+主操作 | ✅ 筛选+主操作 | ✅ 筛选+管理入口 | 截图 11/13/20/27 |
+| 主操作置右 | ✅ 保存草稿 | ✅ 新建邮件模板 | ✅ 新建人群 | ✅ 新建触发器 | ✅ 邮件变量管理 | 截图 |
+| 卡片入口 | — | — | — | — | ✅ 已移除（entry=0） | `M5 卡片入口已移除` |
+
+## 3. 列表 / 抽屉
+
+| 检查项 | M1 | M2 | M3 | M4 | M5 | 证据 |
+|-|-|-|-|-|-|-|
+| 列表行点击 | —（编辑器） | ✅ | ✅ | ✅ | ✅ | 88 项断言「行点击打开抽屉」 |
+| 右侧抽屉 | ✅ 契约回执抽屉 | ✅ | ✅ | ✅ | ✅ | 截图 13b/21/22/29 |
+| 抽屉关闭 | ✅ | ✅ | ✅ | ✅ | ✅ | 88 项断言「抽屉关闭」 |
+| 表格/列表数据 | — | ✅ | ✅ | ✅ | ✅ rows=8 | `M5 变量清单存在 rows=8` |
+
+## 4. 空态 / Toast / 状态
+
+| 检查项 | M1 | M2 | M3 | M4 | M5 | 证据 |
+|-|-|-|-|-|-|-|
+| 空态文案 | — | ✅ 没有匹配的模板 | ✅ 没有匹配的人群 | ✅ 没有匹配的触发器 | ✅ 暂无变量 | 88 项断言「空态」；`32-mock-boundaries.json` |
+| Toast 出现/消失 | ✅ | ✅ | ✅ | ✅ | — | 88 项断言「toast 出现/消失」 |
+| 状态 pill | ✅ 草稿 | ✅ 草稿/已发布/已归档 | ✅ 生效/草稿/归档 | ✅ 启用/停用 | ✅ 启用/停用 | 88 项断言「状态 pill」 |
+| 保存/启停反馈 | ✅ | ✅ | ✅ | ✅ | ✅ | 截图 23/28 |
+
+## 5. 弹窗 / 危险操作
+
+| 检查项 | M1 | M2 | M3 | M4 | M5 | 证据 |
+|-|-|-|-|-|-|-|
+| 弹窗按钮顺序 | ✅ 插入变量（关闭） | ✅ 取消/创建并编辑 | ✅ 取消/确认保存 | ✅ 取消/保存 | — | 88 项断言「弹窗按钮顺序」 |
+| 自定义确认弹窗 | — | ✅ 归档 | ✅ 归档 | ✅ 删除 | — | `ui-confirm.js`；截图 40~44 |
+| 确认文案精确 | — | ✅ | ✅ | ✅ | — | 88 项断言「· 文案」 |
+| 取消关闭 | — | ✅ | ✅ | ✅ | — | 88 项断言「· 取消关闭」 |
+| 被引用保护 | — | ✅ 按钮禁用+title | ✅ 按钮禁用+title | ✅ 运行中先停用 | — | `32-mock-boundaries.json` |
+
+## 6. Mock 边界/异常
+
+| 场景 | 结果 | 证据 |
+|-|-|-|
+| M2 模板保存失败（名称为空） | toast「请填写模板名称」，行数 6→6 | `32-mock-boundaries.json` |
+| M2 被引用模板归档 | 按钮 disabled，title「被引用中，禁止删除/归档」 | 同上 |
+| M3 Segment 空结果 | 「没有匹配的人群」 | 同上 |
+| M3 零成员人群 | count=0 | 同上 |
+| M4 事件重复触发 | 「eventId 重复，已幂等丢弃」 | 同上 |
+| M4 变量不存在 | 引导含 42042/42047 | 同上 |
+| M4 触发器名称为空 | toast「请填写触发器名称」 | 同上 |
+| M4 触发器无动作 | toast「至少配置一个动作」 | 同上 |
+
+---
+
+## 7. 结论
+
+- 5 个模块共用同一导航、面包屑、Tab/Toolbar 骨架、列表+抽屉、空态、Toast、状态 pill；
+- M1 的 topbar 是编辑器工具栏，不再是第二套导航；M1 只有一套 rail；
+- M5 已移除卡片入口，主内容为变量清单+抽屉；
+- 5 处危险操作统一为自定义确认弹窗，文案可精确断言；
+- Mock 边界 8/8 通过，异常路径可运行验证。
+</pre></div>
+
+  <h2>4. 前后对比与关键交互截图</h2>
   <div class="grid"><figure><img src="evidence-assets/10-before-m1.png" alt="M1 前"><figcaption>M1 前</figcaption></figure><figure><img src="evidence-assets/11-after-m1.png" alt="M1 后"><figcaption>M1 后</figcaption></figure><figure><img src="evidence-assets/12-before-m5.png" alt="M5 前"><figcaption>M5 前</figcaption></figure><figure><img src="evidence-assets/13-after-m5.png" alt="M5 后"><figcaption>M5 后</figcaption></figure><figure><img src="evidence-assets/13b-after-m5-drawer.png" alt="M5 变量抽屉"><figcaption>M5 变量抽屉</figcaption></figure><figure><img src="evidence-assets/20-before-variable-list.png" alt="变量列表（前）"><figcaption>变量列表（前）</figcaption></figure><figure><img src="evidence-assets/21-after-variable-drawer.png" alt="变量抽屉"><figcaption>变量抽屉</figcaption></figure><figure><img src="evidence-assets/22-after-variable-edit.png" alt="变量编辑"><figcaption>变量编辑</figcaption></figure><figure><img src="evidence-assets/23-after-variable-toggle.png" alt="变量启停"><figcaption>变量启停</figcaption></figure><figure><img src="evidence-assets/24-after-variable-delete-button.png" alt="变量删除按钮"><figcaption>变量删除按钮</figcaption></figure><figure><img src="evidence-assets/25-after-object-variable-drawer.png" alt="对象变量抽屉"><figcaption>对象变量抽屉</figcaption></figure><figure><img src="evidence-assets/26-after-object-variable-edit.png" alt="对象变量编辑"><figcaption>对象变量编辑</figcaption></figure><figure><img src="evidence-assets/27-after-m2-modal.png" alt="M2 新建弹窗"><figcaption>M2 新建弹窗</figcaption></figure><figure><img src="evidence-assets/28-after-m2-toast.png" alt="M2 toast"><figcaption>M2 toast</figcaption></figure><figure><img src="evidence-assets/29-after-m2-drawer.png" alt="M2 抽屉"><figcaption>M2 抽屉</figcaption></figure><figure><img src="evidence-assets/30-remote-variable-drawer.png" alt="远程变量抽屉"><figcaption>远程变量抽屉</figcaption></figure><figure><img src="evidence-assets/31-remote-m5-tabs.png" alt="远程 M5 Tab"><figcaption>远程 M5 Tab</figcaption></figure><figure><img src="evidence-assets/40-m2-confirm.png" alt="M2 归档确认"><figcaption>M2 归档确认</figcaption></figure><figure><img src="evidence-assets/41-m3-confirm.png" alt="M3 归档确认"><figcaption>M3 归档确认</figcaption></figure><figure><img src="evidence-assets/42-m4-confirm.png" alt="M4 删除确认"><figcaption>M4 删除确认</figcaption></figure><figure><img src="evidence-assets/43-variable-confirm.png" alt="邮件变量删除确认"><figcaption>邮件变量删除确认</figcaption></figure><figure><img src="evidence-assets/44-object-variable-confirm.png" alt="对象变量删除确认"><figcaption>对象变量删除确认</figcaption></figure></div>
 
-  <h2>4. 70 项断言原始 stdout（节选）</h2>
-  <div class="panel"><pre>run_at=2026-12-08 15:37:29 
+  <h2>5. 88 项断言原始 stdout（节选）</h2>
+  <div class="panel"><pre>run_at=2026-12-08 15:47:12 
 ---- negative controls ----
 PASS NEGATIVE 错误高亮 -&gt; expected fail, caught=True
 PASS NEGATIVE 错误抽屉选择器 -&gt; expected fail, caught=True
@@ -172,7 +255,7 @@ PASS 失败注入断言可被捕获                                           ca
 JSON: /root/workspace/edm/docs/phase2-m1-m4/24-interaction-spec.json
 </pre></div>
 
-  <h2>5. git / 公网 / 语法校验原始输出</h2>
+  <h2>6. git / 公网 / 语法校验原始输出</h2>
   <div class="panel"><h3>git show --stat 8564070</h3><pre>8564070 feat(营销二期原型)：变量管理列表+抽屉、统一确认与交互断言、构建指纹r19
  edm-phase2/download/edm-phase2-prototypes.zip | Bin 6828880 -&gt; 6830522 bytes
  edm-phase2/event-admin.html                   |   2 +-
