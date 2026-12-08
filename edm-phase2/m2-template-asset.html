@@ -800,6 +800,13 @@ event(recipient, vars)
   function mark(id){ const n=$('#'+id); if(n&&!n.classList.contains('done')){ n.classList.add('done'); n.textContent=n.textContent.replace('○','●'); } }
 
   /* ---------- 事件绑定 ---------- */
+  function syncTypeEntries(){
+    const t=$('#tplType').value==='TRANSACTIONAL'?'TRANSACTIONAL':'MARKETING';
+    $('#btnNewTplTc').href='editors/templatical/index.html?templateType='+t;
+    $('#btnVarAdmin').href='variable-admin.html?set='+t;
+  }
+  $('#tplType').addEventListener('change',syncTypeEntries);
+  syncTypeEntries();
   ['tplSearch','tplType','tplCategory','tplCar','tplStatus','tplLocale'].forEach(id=>{
     const n=$('#'+id); n.addEventListener('input',renderTemplates); n.addEventListener('change',renderTemplates);
   });
