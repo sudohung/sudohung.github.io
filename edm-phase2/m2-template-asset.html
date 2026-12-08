@@ -170,6 +170,11 @@
     <div id="view-templates" style="display:flex;flex-direction:column;flex:1;min-height:0">
       <div class="toolbar">
         <input class="search" id="tplSearch" placeholder="搜索模板名称 / 编码" />
+        <select id="tplType">
+          <option value="">全部类型</option>
+          <option value="MARKETING">营销邮件</option>
+          <option value="TRANSACTIONAL">事务邮件</option>
+        </select>
         <select id="tplCategory">
           <option value="">全部分类</option>
           <option>生命周期</option><option>上市发布</option><option>活动邀请</option>
@@ -189,7 +194,9 @@
         </select>
         <div class="spacer"></div>
         <button class="btn" id="btnSyncMc">↻ 同步 Mailchimp 模板</button>
-        <button class="btn primary" id="btnNewTpl">+ 新建模板</button>
+        <a class="btn" id="btnVarAdmin" href="variable-admin.html">邮件变量管理</a>
+        <a class="btn primary" id="btnNewTplTc" href="editors/templatical/index.html?templateType=MARKETING">新建邮件模板</a>
+        <button class="btn" id="btnNewTpl">+ 新建（向导）</button>
       </div>
       <div class="content">
         <div class="stats">
@@ -201,7 +208,7 @@
         <div class="panel">
           <table>
             <thead><tr>
-              <th style="width:34%">模板</th><th>分类</th><th>车系 / 语言</th><th>当前版本</th>
+              <th style="width:30%">模板</th><th>类型</th><th>分类</th><th>车系 / 语言</th><th>当前版本</th>
               <th>状态</th><th>引用</th><th>更新人 / 时间</th><th style="width:120px;text-align:right">操作</th>
             </tr></thead>
             <tbody id="tplBody"></tbody>
@@ -427,7 +434,7 @@ event(recipient, vars)
   const state = {
     tab: 'templates',
     templates: [
-      { id:'tpl_1001', name:'试驾完成感谢信', category:'生命周期', car:'通用', locale:'en-GB',
+      { id:'tpl_1001', name:'试驾完成感谢信', category:'生命周期', templateType:'TRANSACTIONAL', car:'通用', locale:'en-GB',
         status:'PUBLISHED', currentVersion:3, updatedBy:'伍耀鸿', updatedAt:'2026-12-03 18:20',
         description:'试驾完成后自动发送，引用事件触发器 trg_testdrive_complete',
         versions:[
@@ -439,19 +446,19 @@ event(recipient, vars)
           { type:'事件触发器', name:'试驾完成 → 感谢信', ref:'trg_testdrive_complete' },
           { type:'营销活动', name:'EU Q4 Test Drive Follow-up', ref:'camp_8821' }
         ] },
-      { id:'tpl_1002', name:'G9L 上市发布邀请', category:'上市发布', car:'G9L', locale:'en-GB',
+      { id:'tpl_1002', name:'G9L 上市发布邀请', category:'上市发布', templateType:'MARKETING', car:'G9L', locale:'en-GB',
         status:'DRAFT', currentVersion:2, updatedBy:'董俊峰', updatedAt:'2026-12-04 11:02',
         description:'G9L launch invite，含 hero 与预约按钮',
         versions:[
           { no:2, status:'DRAFT', publishedAt:'', providerOutId:'' },
           { no:1, status:'ARCHIVED', publishedAt:'2026-11-25 14:00', providerOutId:'mc_tpl_6b20' }
         ], usage:[] },
-      { id:'tpl_1003', name:'P7 路演邀请（移动端）', category:'活动邀请', car:'P7', locale:'de-DE',
+      { id:'tpl_1003', name:'P7 路演邀请（移动端）', category:'活动邀请', templateType:'MARKETING', car:'P7', locale:'de-DE',
         status:'PUBLISHED', currentVersion:1, updatedBy:'伍耀鸿', updatedAt:'2026-12-02 09:30',
         description:'移动端 375 优化，路演报名',
         versions:[{ no:1, status:'PUBLISHED', publishedAt:'2026-12-02 09:30', providerOutId:'mc_tpl_5d77' }],
         usage:[{ type:'营销活动', name:'DE Roadshow Dec', ref:'camp_8830' }] },
-      { id:'tpl_1004', name:'订阅确认 Double Opt-in', category:'交易通知', car:'通用', locale:'en-GB',
+      { id:'tpl_1004', name:'订阅确认 Double Opt-in', category:'交易通知', templateType:'TRANSACTIONAL', car:'通用', locale:'en-GB',
         status:'PUBLISHED', currentVersion:4, updatedBy:'系统', updatedAt:'2026-11-30 22:10',
         description:'GDPR 双确认邮件，事务类',
         versions:[
@@ -459,12 +466,12 @@ event(recipient, vars)
           { no:3, status:'ARCHIVED', publishedAt:'2026-11-18 10:00', providerOutId:'mc_tpl_39b2' }
         ],
         usage:[{ type:'事件触发器', name:'新订阅 → 确认邮件', ref:'trg_double_optin' }] },
-      { id:'tpl_1005', name:'12 月 Newsletter', category:'Newsletter', car:'通用', locale:'fr-FR',
+      { id:'tpl_1005', name:'12 月 Newsletter', category:'Newsletter', templateType:'MARKETING', car:'通用', locale:'fr-FR',
         status:'ARCHIVED', currentVersion:1, updatedBy:'伍耀鸿', updatedAt:'2026-11-10 17:45',
         description:'已归档，保留历史',
         versions:[{ no:1, status:'ARCHIVED', publishedAt:'2026-11-10 17:45', providerOutId:'mc_tpl_2e90' }],
         usage:[] },
-      { id:'tpl_1006', name:'试驾预约提醒（24h）', category:'生命周期', car:'通用', locale:'nl-NL',
+      { id:'tpl_1006', name:'试驾预约提醒（24h）', category:'生命周期', templateType:'TRANSACTIONAL', car:'通用', locale:'nl-NL',
         status:'PUBLISHED', currentVersion:2, updatedBy:'董俊峰', updatedAt:'2026-12-01 08:15',
         description:'预约前 24 小时提醒',
         versions:[
@@ -516,9 +523,10 @@ event(recipient, vars)
   }
   function renderTemplates(){
     const q=($('#tplSearch').value||'').toLowerCase();
-    const cat=$('#tplCategory').value, car=$('#tplCar').value, st=$('#tplStatus').value, loc=$('#tplLocale').value;
+    const typ=$('#tplType').value, cat=$('#tplCategory').value, car=$('#tplCar').value, st=$('#tplStatus').value, loc=$('#tplLocale').value;
     const list=state.templates.filter(t=>{
       if(q && !(t.name.toLowerCase().includes(q)||t.id.includes(q))) return false;
+      if(typ && t.templateType!==typ) return false;
       if(cat && t.category!==cat) return false;
       if(car && t.car!==car) return false;
       if(st && t.status!==st) return false;
@@ -526,11 +534,12 @@ event(recipient, vars)
       return true;
     });
     const body=$('#tplBody'); body.innerHTML='';
-    if(!list.length){ body.innerHTML='<tr><td colspan="8"><div class="empty">没有匹配的模板</div></td></tr>'; }
+    if(!list.length){ body.innerHTML='<tr><td colspan="9"><div class="empty">没有匹配的模板</div></td></tr>'; }
     list.forEach(t=>{
       const tr=el('tr');
       tr.innerHTML =
         '<td><div class="tname"><img class="cover" src="'+IMG+coverOf(t)+'" alt=""><div><b>'+esc(t.name)+'</b><small>'+esc(t.id)+'</small></div></div></td>'+
+        '<td><span class="chip '+(t.templateType==='TRANSACTIONAL'?'pub':'blue')+'">'+(t.templateType==='TRANSACTIONAL'?'事务邮件':'营销邮件')+'</span></td>'+
         '<td><span class="chip blue">'+esc(t.category)+'</span></td>'+
         '<td>'+esc(t.car)+' · '+esc(t.locale)+'</td>'+
         '<td>v'+t.currentVersion+'</td>'+
@@ -644,7 +653,7 @@ event(recipient, vars)
     '</table></td></tr></table></body></html>';
   }
   $('#btnCloseDrawer').addEventListener('click',()=>$('#drawer').classList.remove('open'));
-  $('#dOpenEditor').addEventListener('click',()=>{ toast('跳转 M1 编辑器（同源原型页 m1-editor.html）'); });
+  $('#dOpenEditor').addEventListener('click',()=>{ const url='m1-editor.html?templateType='+encodeURIComponent(currentTpl.templateType||'MARKETING'); window.open(url,'_blank'); });
   $('#dPreviewFull').addEventListener('click',()=>{
     $('#pmTitle').textContent=currentTpl.name+' · 预览';
     $('#pmFrame').srcdoc=buildEmailHtml(currentTpl);
@@ -791,7 +800,7 @@ event(recipient, vars)
   function mark(id){ const n=$('#'+id); if(n&&!n.classList.contains('done')){ n.classList.add('done'); n.textContent=n.textContent.replace('○','●'); } }
 
   /* ---------- 事件绑定 ---------- */
-  ['tplSearch','tplCategory','tplCar','tplStatus','tplLocale'].forEach(id=>{
+  ['tplSearch','tplType','tplCategory','tplCar','tplStatus','tplLocale'].forEach(id=>{
     const n=$('#'+id); n.addEventListener('input',renderTemplates); n.addEventListener('change',renderTemplates);
   });
   ['assetSearch','assetCar','assetType','assetScene','assetSpec'].forEach(id=>{

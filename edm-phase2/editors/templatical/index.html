@@ -71,5 +71,20 @@
         <a id="view" href="/mailchimp/#step-templates" target="_blank" rel="noreferrer" style="display:none"></a>
       </div>
     </div>
-  </body>
+  <div id="edm-var-banner" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#101828;color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;box-shadow:0 8px 24px #0004">
+  变量集：<b id="edm-var-set">营销变量</b> · <a id="edm-var-link" href="/edm-phase2/variable-admin.html" style="color:#b9a9ff">邮件变量管理</a>
+</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var t=p.get('templateType')||p.get('type');
+  if(t==='TRANSACTIONAL'||t==='MARKETING') localStorage.setItem('edm.templateType',t);
+  var s=localStorage.getItem('edm.templateType')||'MARKETING';
+  var el=document.getElementById('edm-var-set');
+  if(el) el.textContent=s==='TRANSACTIONAL'?'事务变量':'营销变量';
+  var a=document.getElementById('edm-var-link');
+  if(a) a.href='/edm-phase2/variable-admin.html?set='+s;
+})();
+</script>
+</body>
 </html>

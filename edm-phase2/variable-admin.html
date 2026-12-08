@@ -169,6 +169,12 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
   </div>
 
   <h2>变量字典</h2>
+  <div class="tabs" id="setTabs" style="display:flex;align-items:center;gap:8px;margin:8px 0 10px">
+    <button class="btn primary" data-set="MARKETING">营销变量</button>
+    <button class="btn" data-set="TRANSACTIONAL">事务变量</button>
+    <span class="spacer"></span>
+    <span class="hint" id="setHint">两套变量共用全局底表，管理视图分开</span>
+  </div>
   <div class="panel">
     <div class="toolbar">
       <input class="search" id="q" placeholder="搜索 key / label / group" />
@@ -182,7 +188,7 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
     <div class="scroll">
       <table>
         <thead><tr>
-          <th style="width:24%">key</th><th>label</th><th>分组</th><th>类型</th><th>必填</th>
+          <th style="width:22%">key</th><th>label</th><th>分组</th><th>变量集</th><th>类型</th><th>必填</th>
           <th>示例值</th><th>状态</th><th style="width:100px;text-align:right">操作</th>
         </tr></thead>
         <tbody id="rows"></tbody>
@@ -217,6 +223,7 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
         <div class="full"><label>key（点号命名，如 customer.firstName）</label><input id="fKey" placeholder="customer.firstName" /></div>
         <div><label>显示名 label</label><input id="fLabel" placeholder="客户名" /></div>
         <div><label>分组 group</label><input id="fGroup" placeholder="客户" /></div>
+        <div><label>变量集 sets</label><select id="fSets"><option value="MARKETING">营销变量</option><option value="TRANSACTIONAL">事务变量</option><option value="BOTH">两套共用</option></select></div>
         <div><label>类型 type</label><select id="fType"><option>TEXT</option><option>URL</option><option>DATE</option><option>MONEY</option></select></div>
         <div><label>示例值 sample</label><input id="fSample" placeholder="Alex" /></div>
         <div class="full"><label>描述 description</label><input id="fDesc" placeholder="可选，给运营看的说明" /></div>
@@ -243,23 +250,28 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
   let calls=0, editingKey=null;
 
   const SEED=[
-    {key:'customer.firstName',label:'客户名',group:'客户',type:'TEXT',required:true,sample:'Alex',description:'收件人名字',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
-    {key:'customer.email',label:'客户邮箱',group:'客户',type:'TEXT',required:true,sample:'alex@example.com',description:'收件人邮箱',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
-    {key:'testDrive.model',label:'车型',group:'试驾',type:'TEXT',required:true,sample:'XPENG G6',description:'试驾车型',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
-    {key:'testDrive.storeName',label:'门店',group:'试驾',type:'TEXT',required:false,sample:'XPENG London',description:'试驾门店',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
-    {key:'links.reportUrl',label:'报告链接',group:'链接',type:'URL',required:true,sample:'https://xpeng.com/report/td_88',description:'试驾报告链接',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
-    {key:'promo.code',label:'活动码',group:'活动',type:'TEXT',required:false,sample:'XPENG2026',description:'活动优惠码',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
-    {key:'promo.amount',label:'活动金额',group:'活动',type:'MONEY',required:false,sample:'1,299.00',description:'活动优惠金额',scope:'GLOBAL',currency:'EUR',defaultValue:'0.00',status:'ACTIVE'},
-    {key:'promo.expire',label:'活动截止',group:'活动',type:'DATE',required:false,sample:'2026-12-31',description:'活动截止日期',scope:'GLOBAL',currency:'',defaultValue:'',status:'INACTIVE'}
+    {key:'customer.firstName',label:'客户名',group:'客户',type:'TEXT',required:true,sample:'Alex',description:'收件人名字',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE',sets:['MARKETING','TRANSACTIONAL']},
+    {key:'customer.email',label:'客户邮箱',group:'客户',type:'TEXT',required:true,sample:'alex@example.com',description:'收件人邮箱',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE',sets:['MARKETING','TRANSACTIONAL']},
+    {key:'testDrive.model',label:'车型',group:'试驾',type:'TEXT',required:true,sample:'XPENG G6',description:'试驾车型',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE',sets:['TRANSACTIONAL']},
+    {key:'testDrive.storeName',label:'门店',group:'试驾',type:'TEXT',required:false,sample:'XPENG London',description:'试驾门店',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE',sets:['TRANSACTIONAL']},
+    {key:'links.reportUrl',label:'报告链接',group:'链接',type:'URL',required:true,sample:'https://xpeng.com/report/td_88',description:'试驾报告链接',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE',sets:['TRANSACTIONAL']},
+    {key:'promo.code',label:'活动码',group:'活动',type:'TEXT',required:false,sample:'XPENG2026',description:'活动优惠码',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE',sets:['MARKETING']},
+    {key:'promo.amount',label:'活动金额',group:'活动',type:'MONEY',required:false,sample:'1,299.00',description:'活动优惠金额',scope:'GLOBAL',currency:'EUR',defaultValue:'0.00',status:'ACTIVE',sets:['MARKETING']},
+    {key:'promo.expire',label:'活动截止',group:'活动',type:'DATE',required:false,sample:'2026-12-31',description:'活动截止日期',scope:'GLOBAL',currency:'',defaultValue:'',status:'INACTIVE',sets:['MARKETING']}
   ];
 
+  function normalize(v){ if(!v.sets||!v.sets.length) v.sets=['MARKETING','TRANSACTIONAL']; return v; }
   function load(){
-    try{const s=localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){}
-    localStorage.setItem(KEY,JSON.stringify(SEED));
-    return JSON.parse(JSON.stringify(SEED));
+    try{const s=localStorage.getItem(KEY); if(s){const d=JSON.parse(s); if(Array.isArray(d)&&d.length){return d.map(normalize);}}}catch(e){}
+    const seed=JSON.parse(JSON.stringify(SEED));
+    localStorage.setItem(KEY,JSON.stringify(seed));
+    return seed;
   }
   function save(list){ localStorage.setItem(KEY,JSON.stringify(list)); }
   let db=load();
+  const validSet=(x)=>x==='TRANSACTIONAL'?'TRANSACTIONAL':'MARKETING';
+  let activeSet=validSet(new URLSearchParams(location.search).get('set')||'MARKETING');
+  const setNames={MARKETING:'营销变量',TRANSACTIONAL:'事务变量'};
 
   function log(method,path,status,ms,extra){
     calls++;
@@ -277,12 +289,14 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
       if(params.q){const q=params.q.toLowerCase();data=data.filter(v=>v.key.toLowerCase().includes(q)||v.label.toLowerCase().includes(q)||v.group.toLowerCase().includes(q));}
       if(params.group)data=data.filter(v=>v.group===params.group);
       if(params.status)data=data.filter(v=>v.status===params.status);
+      if(params.set)data=data.filter(v=>(v.sets||[]).includes(params.set));
       log('GET','/api/variables',200,Math.round(performance.now()-t0),'items='+data.length);
       return {ok:true,data,total:data.length};
     },
     async mergeTags(params={}){
       const t0=performance.now(); await delay(100);
       const tags=db.filter(v=>v.status==='ACTIVE')
+        .filter(v=>!params.set||(v.sets||[]).includes(params.set))
         .filter(v=>!params.bizLine||v.bizLine===params.bizLine)
         .filter(v=>!params.locale||v.locale===params.locale)
         .map(v=>({label:v.label,value:'{{'+v.key+'}}',sample:v.sample,group:v.group,description:v.description}));
@@ -321,14 +335,15 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
     if([...g.options].some(o=>o.value===cur))g.value=cur;
   }
   async function refresh(){
-    const res=await API.list({q:$('#q').value.trim(),group:$('#group').value,status:$('#status').value});
+    const res=await API.list({q:$('#q').value.trim(),group:$('#group').value,status:$('#status').value,set:activeSet});
     const tb=$('#rows'); tb.innerHTML='';
-    if(!res.data.length){tb.innerHTML='<tr><td colspan="8" style="text-align:center;color:#64748b;padding:26px">没有匹配的变量</td></tr>';}
+    if(!res.data.length){tb.innerHTML='<tr><td colspan="9" style="text-align:center;color:#64748b;padding:26px">当前变量集没有匹配的变量</td></tr>';}
     res.data.forEach(v=>{
       const tr=document.createElement('tr');
       tr.innerHTML='<td><code>'+esc(v.key)+'</code></td>'+
         '<td>'+esc(v.label)+'</td>'+
         '<td>'+esc(v.group||'—')+'</td>'+
+        '<td>'+(v.sets||[]).map(x=>'<span class="pill '+(x==='MARKETING'?'on':'off')+'">'+esc(setNames[x]||x)+'</span>').join(' ')+'</td>'+
         '<td><span class="pill type">'+esc(v.type)+(v.type==='MONEY'&&v.currency?' · '+esc(v.currency):'')+'</span></td>'+
         '<td>'+(v.required?'✅':'—')+'</td>'+
         '<td style="color:#94a3b8">'+esc(v.sample||'—')+'</td>'+
@@ -343,15 +358,16 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
       tr.querySelector('[data-act=del]').onclick=async()=>{if(!confirm('删除 '+v.key+'？'))return;await API.remove(v.key);await refresh();toast('已删除','ok');};
       tb.appendChild(tr);
     });
-    $('#stTotal').textContent=db.length;
-    $('#stActive').textContent=db.filter(v=>v.status==='ACTIVE').length;
+    const inSet=db.filter(v=>(v.sets||[]).includes(activeSet));
+    $('#stTotal').textContent=inSet.length;
+    $('#stActive').textContent=inSet.filter(v=>v.status==='ACTIVE').length;
     $('#stGroups').textContent=groups().length;
     renderFilters();
     await renderConfig();
   }
 
   async function renderConfig(){
-    const res=await API.mergeTags({bizLine:'EU',locale:'en-GB'});
+    const res=await API.mergeTags({set:activeSet,bizLine:'EU',locale:'en-GB'});
     const cfg={mergeTags:{syntax:'handlebars',autocomplete:true,tags:res.data}};
     $('#config').textContent=JSON.stringify(cfg,null,2);
   }
@@ -362,6 +378,8 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
     $('#fKey').value=v?v.key:''; $('#fKey').disabled=!!v;
     $('#fLabel').value=v?v.label:'';
     $('#fGroup').value=v?v.group:'';
+    const vv=v?(v.sets||[]):[activeSet];
+    $('#fSets').value=(vv.includes('MARKETING')&&vv.includes('TRANSACTIONAL'))?'BOTH':(vv[0]||activeSet);
     $('#fType').value=v?v.type:'TEXT';
     $('#fSample').value=v?v.sample:'';
     $('#fDesc').value=v?v.description:'';
@@ -379,6 +397,7 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
       key:$('#fKey').value.trim(), label:$('#fLabel').value.trim(), group:$('#fGroup').value.trim(),
       type:$('#fType').value, sample:$('#fSample').value.trim(), description:$('#fDesc').value.trim(), defaultValue:$('#fDefault').value.trim(), currency:$('#fCurrency').value,
       scope:'GLOBAL',
+      sets: $('#fSets').value==='BOTH'?['MARKETING','TRANSACTIONAL']:[$('#fSets').value],
       required:$('#fRequired').checked, status:$('#fActive').checked?'ACTIVE':'INACTIVE'
     };
     if(!payload.key||!payload.label){$('#formError').textContent='key 和 label 必填';return;}
@@ -399,7 +418,13 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
   $('#btnCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#config').textContent);toast('已复制配置','ok');}catch(e){toast('复制失败','bad');}};
   $('#btnClearLog').onclick=()=>{$('#log').innerHTML='';};
   $('#btnReset').onclick=()=>{if(!confirm('恢复示例数据？当前修改会丢失'))return;db=JSON.parse(JSON.stringify(SEED));save(db);refresh();toast('已重置','ok');};
+  function renderSetTabs(){
+    document.querySelectorAll('#setTabs [data-set]').forEach(b=>{b.className='btn'+(b.dataset.set===activeSet?' primary':'');});
+    $('#setHint').textContent='当前：'+setNames[activeSet]+'（两套变量共用全局底表，管理视图分开）';
+  }
+  document.querySelectorAll('#setTabs [data-set]').forEach(b=>b.onclick=()=>{activeSet=b.dataset.set;renderSetTabs();refresh();});
 
+  renderSetTabs();
   refresh();
 })();
 </script>

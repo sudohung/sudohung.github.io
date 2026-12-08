@@ -109,6 +109,14 @@
   .modal .mb { padding: 12px 16px; overflow: auto; background: #0b1220; }
   .modal pre { margin: 0; color: #cbd5e1; font-size: 11px; line-height: 1.55; white-space: pre-wrap; word-break: break-all; }
   .modal .mf { padding: 10px 16px; border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+  .varmodal .mb { background: #fff; }
+  .varmodal .vtabs { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .varmodal .vlist { display: flex; flex-direction: column; gap: 6px; }
+  .varmodal .vrow { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .varmodal .vrow:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .varmodal .vrow .k { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #1d4ed8; }
+  .varmodal .vrow .l { font-weight: 600; font-size: 12px; }
+  .varmodal .vrow .meta { margin-left: auto; font-size: 10px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -150,6 +158,8 @@
       <button class="btn ghost" id="btnUndo" title="撤销">↶</button>
       <button class="btn ghost" id="btnRedo" title="重做">↷</button>
       <button class="btn" id="btnVar">插入变量</button>
+      <span class="chip" id="varSetChip">营销变量</span>
+      <a class="btn ghost" id="btnVarAdmin" href="variable-admin.html">管理变量</a>
       <button class="btn" id="btnAsset">素材库</button>
       <div class="divider"></div>
       <button class="btn" id="btnPreview">预览</button>
@@ -227,11 +237,31 @@
     </div>
   </div>
 
+<div class="modal-back varmodal" id="varModal">
+  <div class="modal" style="width:min(720px,100%)">
+    <div class="mh"><b>插入变量</b><span class="chip" id="varModalSet">营销变量</span><span class="spacer"></span><a class="btn ghost" id="btnVarAdmin2" href="variable-admin.html" target="_blank">管理变量</a><button class="btn" id="btnCloseVar">关闭</button></div>
+    <div class="mb">
+      <div class="vtabs">
+        <button class="btn primary" data-vset="MARKETING">营销变量</button>
+        <button class="btn" data-vset="TRANSACTIONAL">事务变量</button>
+        <span class="hint" id="varModalHint"></span>
+      </div>
+      <input id="varSearch" placeholder="搜索 key / 名称" style="width:100%;height:30px;border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-bottom:8px" />
+      <div class="vlist" id="varListModal"></div>
+      <div class="hint" id="varEmpty" style="display:none;padding:12px;color:#64748b">当前变量集暂无启用变量</div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   const frame = document.getElementById('editorFrame');
   const drawer = document.getElementById('drawer');
   const state = { ready: false, device: 'desktop', preview: false, lastPayload: null, blocks: 0 };
+  const VAR_KEY = 'edm2_variable_mock_v1';
+  const VAR_NAMES = { MARKETING: '营销变量', TRANSACTIONAL: '事务变量' };
+  const varParams = new URLSearchParams(location.search);
+  let varSet = varParams.get('templateType') === 'TRANSACTIONAL' ? 'TRANSACTIONAL' : 'MARKETING';
 
   function toast(text, kind) {
     const box = document.getElementById('toast');
@@ -366,7 +396,69 @@
   document.getElementById('devMobile').addEventListener('click', function () { send('setDevice', { device: 'mobile' }); });
   document.getElementById('btnUndo').addEventListener('click', function () { send('undo'); });
   document.getElementById('btnRedo').addEventListener('click', function () { send('redo'); });
-  document.getElementById('btnVar').addEventListener('click', function () { send('insertVariable'); });
+  function readVars() {
+    try {
+      const list = JSON.parse(localStorage.getItem(VAR_KEY) || '[]');
+      return (Array.isArray(list) ? list : []).map(function (v) {
+        if (!v.sets || !v.sets.length) v.sets = ['MARKETING', 'TRANSACTIONAL'];
+        return v;
+      });
+    } catch (e) { return []; }
+  }
+  function renderVarSet() {
+    document.getElementById('varSetChip').textContent = VAR_NAMES[varSet];
+    document.getElementById('varModalSet').textContent = VAR_NAMES[varSet];
+    document.getElementById('varModalHint').textContent = '变量来自 M2 邮件变量管理（' + VAR_NAMES[varSet] + '）';
+    document.getElementById('btnVarAdmin').href = 'variable-admin.html?set=' + varSet;
+    document.getElementById('btnVarAdmin2').href = 'variable-admin.html?set=' + varSet;
+    document.querySelectorAll('#varModal [data-vset]').forEach(function (b) {
+      b.className = 'btn' + (b.dataset.vset === varSet ? ' primary' : '');
+    });
+  }
+  function renderVarList() {
+    const q = (document.getElementById('varSearch').value || '').toLowerCase();
+    const list = readVars().filter(function (v) {
+      return v.status === 'ACTIVE' && (v.sets || []).indexOf(varSet) >= 0 &&
+        (!q || v.key.toLowerCase().indexOf(q) >= 0 || (v.label || '').toLowerCase().indexOf(q) >= 0);
+    });
+    const box = document.getElementById('varListModal');
+    box.innerHTML = '';
+    document.getElementById('varEmpty').style.display = list.length ? 'none' : 'block';
+    list.forEach(function (v) {
+      const row = document.createElement('div');
+      row.className = 'vrow';
+      row.innerHTML = '<span class="k">{{' + v.key + '}}</span><span class="l">' + (v.label || v.key) + '</span>' +
+        '<span class="meta">' + v.type + (v.required ? ' · 必填' : ' · 可选') + (v.sample ? ' · ' + v.sample : '') + '</span>';
+      row.onclick = function () { insertVar(v.key); };
+      box.appendChild(row);
+    });
+  }
+  function openVarModal() {
+    renderVarSet(); renderVarList();
+    document.getElementById('varModal').classList.add('open');
+  }
+  function closeVarModal() { document.getElementById('varModal').classList.remove('open'); }
+  function insertVar(key) {
+    try {
+      const w = frame.contentWindow;
+      const orig = w.prompt;
+      w.prompt = function () { return key; };
+      send('insertVariable');
+      setTimeout(function () { try { w.prompt = orig; } catch (e) {} }, 800);
+      toast('已插入 {{' + key + '}}', 'ok');
+      closeVarModal();
+    } catch (e) {
+      toast('插入失败：' + e.message, 'warn');
+    }
+  }
+  document.getElementById('btnVar').addEventListener('click', openVarModal);
+  document.getElementById('btnCloseVar').addEventListener('click', closeVarModal);
+  document.getElementById('varModal').addEventListener('click', function (e) { if (e.target.id === 'varModal') closeVarModal(); });
+  document.getElementById('varSearch').addEventListener('input', renderVarList);
+  document.querySelectorAll('#varModal [data-vset]').forEach(function (b) {
+    b.addEventListener('click', function () { varSet = b.dataset.vset; renderVarSet(); renderVarList(); });
+  });
+  renderVarSet();
   document.getElementById('btnAsset').addEventListener('click', function () { send('openLibrary'); });
   document.getElementById('btnPreview').addEventListener('click', function () { send('preview', { preview: !state.preview }); });
   document.getElementById('btnSave').addEventListener('click', function () {
