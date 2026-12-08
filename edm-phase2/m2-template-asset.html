@@ -726,6 +726,7 @@ event(recipient, vars)
   });
   $('#dArchive').addEventListener('click',()=>{
     if(currentTpl.usage.length){ toast('被引用中，禁止归档','warn'); return; }
+    if(!confirm('归档模板「'+currentTpl.name+'」？')) return;
     currentTpl.status='ARCHIVED'; renderTemplates(); openDrawer(currentTpl.id); toast('已归档','ok');
   });
 

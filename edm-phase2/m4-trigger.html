@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r18" />
+<meta name="build" content="edm-2026-12-08-r19" />
 <title>M4 · 事件触发事务邮件（PRD 原型）</title>
 <link rel="icon" href="data:," />
 <style>
@@ -673,6 +673,7 @@ CRM 侧建议：
   $('#dDelete').addEventListener('click',()=>{
     const t=state.selected;
     if(t.actions.length && t.status==='ENABLED' && t.today>0){ toast('运行中的触发器请先停用','warn'); return; }
+    if(!confirm('删除触发器「'+t.name+'」？')) return;
     state.triggers=state.triggers.filter(x=>x.id!==t.id); $('#drawer').classList.remove('open'); renderList(); toast('已删除','ok');
   });
 

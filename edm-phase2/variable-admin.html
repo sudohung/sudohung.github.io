@@ -123,6 +123,14 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
 .log{color:#64748b} .log .m{color:#2563eb} .log .s{color:#16a34a} .log .e{color:#dc2626}
 .hint{color:var(--muted)} .modal{background:#fff;border-color:var(--line)}
 .modal-back{background:rgba(15,23,42,.35)} .toast{background:#0f172a;color:#fff}
+.drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(15,23,42,.12);transform:translateX(100%);transition:transform .2s;z-index:45;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer .dh{height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:12.5px}
+.drawer .db{flex:1;overflow:auto;padding:14px}
+.drawer .df{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.drawer .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:11.5px}
+.drawer .kv span:nth-child(odd){color:var(--muted)}
+.drawer .kv code{word-break:break-all}
 </style>
 </head>
 <body>
@@ -216,6 +224,12 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
   <div class="foot">VARIABLE MOCK · localStorage key <code>edm2_variable_mock_v1</code> · 仅用于原型演示</div>
 </div>
 
+<aside class="drawer" id="varDrawer">
+  <div class="dh"><b id="dTitle">变量详情</b><span class="spacer"></span><button class="iconbtn" id="dClose">×</button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df"><button class="btn" id="dEdit">编辑</button><button class="btn" id="dToggle">停用</button><button class="btn danger" id="dDelete">删除</button></div>
+</aside>
+
 <!-- 新增/编辑 -->
 <div class="modal-back" id="modal">
   <div class="modal">
@@ -249,7 +263,7 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
   const $=(s)=>document.querySelector(s);
   const esc=(s)=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const delay=(ms)=>new Promise(r=>setTimeout(r,ms));
-  let calls=0, editingKey=null;
+  let calls=0, editingKey=null, drawerKey=null;
 
   const SEED=[
     {key:'customer.firstName',label:'客户名',group:'客户',type:'TEXT',required:true,sample:'Alex',description:'收件人名字',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE',sets:['MARKETING','TRANSACTIONAL']},
@@ -355,9 +369,11 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
           '<button class="iconbtn" data-act="toggle" title="启停">'+(v.status==='ACTIVE'?'⏸':'▶')+'</button>'+
           '<button class="iconbtn" data-act="del" title="删除">×</button>'+
         '</div></td>';
-      tr.querySelector('[data-act=edit]').onclick=()=>openModal(v);
-      tr.querySelector('[data-act=toggle]').onclick=async()=>{await API.update(v.key,{status:v.status==='ACTIVE'?'INACTIVE':'ACTIVE'});await refresh();toast('已更新状态','ok');};
-      tr.querySelector('[data-act=del]').onclick=async()=>{if(!confirm('删除 '+v.key+'？'))return;await API.remove(v.key);await refresh();toast('已删除','ok');};
+      tr.style.cursor='pointer';
+      tr.onclick=(e)=>{ if(e.target.closest('button')) return; openDrawer(v.key); };
+      tr.querySelector('[data-act=edit]').onclick=(e)=>{e.stopPropagation();openModal(v);};
+      tr.querySelector('[data-act=toggle]').onclick=(e)=>{e.stopPropagation();toggleVar(v);};
+      tr.querySelector('[data-act=del]').onclick=(e)=>{e.stopPropagation();deleteVar(v);};
       tb.appendChild(tr);
     });
     const inSet=db.filter(v=>(v.sets||[]).includes(activeSet));
@@ -365,8 +381,32 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
     $('#stActive').textContent=inSet.filter(v=>v.status==='ACTIVE').length;
     $('#stGroups').textContent=groups().length;
     renderFilters();
+    if(drawerKey){ const v=db.find(x=>x.key===drawerKey); if(v) renderDrawer(); else closeDrawer(); }
     await renderConfig();
   }
+
+  function openDrawer(key){ drawerKey=key; renderDrawer(); $('#varDrawer').classList.add('open'); }
+  function closeDrawer(){ drawerKey=null; $('#varDrawer').classList.remove('open'); }
+  function renderDrawer(){
+    const v=db.find(x=>x.key===drawerKey); if(!v){ closeDrawer(); return; }
+    const sets=(v.sets||[]).map(x=>setNames[x]||x).join(' / ')||'—';
+    $('#dTitle').textContent='变量详情 · '+v.key;
+    $('#dBody').innerHTML='<div class="kv">'+
+      '<span>key</span><code>'+esc(v.key)+'</code>'+
+      '<span>名称</span><span>'+esc(v.label)+'</span>'+
+      '<span>变量集</span><span>'+esc(sets)+'</span>'+
+      '<span>分组</span><span>'+esc(v.group||'—')+'</span>'+
+      '<span>类型</span><span>'+esc(v.type)+(v.type==='MONEY'&&v.currency?' · '+esc(v.currency):'')+'</span>'+
+      '<span>必填</span><span>'+(v.required?'是':'否')+'</span>'+
+      '<span>示例值</span><span>'+esc(v.sample||'—')+'</span>'+
+      '<span>默认值</span><span>'+esc(v.defaultValue||'—')+'</span>'+
+      '<span>状态</span><span><span class="pill '+(v.status==='ACTIVE'?'on':'off')+'">'+(v.status==='ACTIVE'?'启用':'停用')+'</span></span>'+
+      '<span>描述</span><span>'+esc(v.description||'—')+'</span>'+
+      '</div>';
+    $('#dToggle').textContent=v.status==='ACTIVE'?'停用':'启用';
+  }
+  async function toggleVar(v){ await API.update(v.key,{status:v.status==='ACTIVE'?'INACTIVE':'ACTIVE'}); await refresh(); toast('已更新状态','ok'); }
+  async function deleteVar(v){ if(!confirm('删除变量 '+v.key+'？')) return; await API.remove(v.key); if(drawerKey===v.key) closeDrawer(); await refresh(); toast('已删除','ok'); }
 
   async function renderConfig(){
     const res=await API.mergeTags({set:activeSet,bizLine:'EU',locale:'en-GB'});
@@ -425,6 +465,11 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
     $('#setHint').textContent='当前：'+setNames[activeSet]+'（两套变量共用全局底表，管理视图分开）';
   }
   document.querySelectorAll('#setTabs [data-set]').forEach(b=>b.onclick=()=>{activeSet=b.dataset.set;renderSetTabs();refresh();});
+
+  $('#dClose').onclick=closeDrawer;
+  $('#dEdit').onclick=()=>{ const v=db.find(x=>x.key===drawerKey); if(v) openModal(v); };
+  $('#dToggle').onclick=()=>{ const v=db.find(x=>x.key===drawerKey); if(v) toggleVar(v); };
+  $('#dDelete').onclick=()=>{ const v=db.find(x=>x.key===drawerKey); if(v) deleteVar(v); };
 
   renderSetTabs();
   refresh();

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r18" />
+<meta name="build" content="edm-2026-12-08-r19" />
 <title>M2 邮件变量 · 对象变量管理</title>
 <link rel="icon" href="data:," />
 <style>
@@ -67,6 +67,14 @@
   .toast.on{opacity:1;transform:none}
   .emptyhint{display:none;margin:8px 0 10px;padding:10px 12px;border:1px dashed #bfdbfe;background:#eff6ff;color:#1e40af;border-radius:8px;font-size:11.5px;line-height:1.6}
   .emptyhint.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(15,23,42,.12);transform:translateX(100%);transition:transform .2s;z-index:45;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer .dh{height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:12.5px}
+.drawer .db{flex:1;overflow:auto;padding:14px}
+.drawer .df{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.drawer .kv{display:grid;grid-template-columns:100px 1fr;gap:6px 10px;font-size:11.5px}
+.drawer .kv span:nth-child(odd){color:var(--muted)}
+.drawer .kv code{word-break:break-all}
 </style>
 </head>
 <body>
@@ -121,6 +129,12 @@
     </section>
   </div>
 </div>
+
+<aside class="drawer" id="objDrawer">
+  <div class="dh"><b id="odTitle">对象变量详情</b><span class="spacer"></span><button class="iconbtn" id="odClose">×</button></div>
+  <div class="db" id="odBody"></div>
+  <div class="df"><button class="btn" id="odEdit">编辑</button><button class="btn" id="odToggle">停用</button><button class="btn danger" id="odDelete">删除</button></div>
+</aside>
 
 <div class="modal-back" id="modal">
   <div class="modal">
@@ -197,7 +211,7 @@
     return false;
   }
   window.addEventListener('storage',e=>{ if(e.key===STORE_KEY){ loadStore(); renderAll(); } });
-  let cur=0, edit=null;
+  let cur=0, edit=null, drawerPath=null;
   const obj=()=>objects[cur];
   function renderObjects(){
     $('#objects').innerHTML=objects.map((o,i)=>`<div class="obj ${i===cur?'on':''}" data-i="${i}"><div><div class="nm">${o.name}</div><div class="cd">${o.type}</div></div><span class="cnt">${o.fields.length}</span></div>`).join('');
@@ -223,9 +237,10 @@
       <td><span class="pill ${f.enabled?'on':'off'}">${f.enabled?'启用':'停用'}</span></td><td>${f.refs||0}</td>
       <td><div style="display:flex;gap:4px"><button class="iconbtn" data-edit="${f.path}">✎</button><button class="iconbtn" data-toggle="${f.path}">${f.enabled?'⏸':'▶'}</button><button class="iconbtn" data-del="${f.path}">×</button></div></td>
     </tr>`).join('')||'<tr><td colspan="9" class="muted">无对象变量</td></tr>';
-    $$('[data-edit]').forEach(b=>b.onclick=()=>openField(o.fields.find(f=>f.path===b.dataset.edit)));
-    $$('[data-toggle]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.toggle);if(f.sys){toast('系统对象变量不可停用');return;}f.enabled=f.enabled?0:1;saveStore();renderAll();toast(f.enabled?'已启用，绑定恢复可用':('已停用'+(f.refs>0?'；'+f.refs+' 条绑定标记 42046':'')));});
-    $$('[data-del]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.del);if(f.sys){toast('系统对象变量不可删除');return;}if(f.refs>0){toast('对象变量被绑定引用，不能删除（42043）');return;}o.fields=o.fields.filter(x=>x.path!==f.path);saveStore();renderAll();toast('已删除');});
+    $$('#rows tr').forEach((tr,i)=>{ const f=list[i]; if(!f)return; tr.style.cursor='pointer'; tr.onclick=(e)=>{ if(e.target.closest('button'))return; openDrawer(f.path); }; });
+    $$('[data-edit]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();openField(o.fields.find(f=>f.path===b.dataset.edit));});
+    $$('[data-toggle]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();const f=o.fields.find(x=>x.path===b.dataset.toggle);if(f)toggleField(f);});
+    $$('[data-del]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();const f=o.fields.find(x=>x.path===b.dataset.del);if(f)deleteField(f);});
     renderCompat();
   }
   function renderCompat(){
@@ -267,9 +282,43 @@
     if(edit)Object.assign(edit,row);else o.fields.push(row);saveStore();
     $('#modal').classList.remove('open');renderAll();toast('对象变量已保存');
   };
-  function renderAll(){renderObjects();renderRows();}
+  function openDrawer(path){ drawerPath=path; renderDrawer(); $('#objDrawer').classList.add('open'); }
+  function closeDrawer(){ drawerPath=null; $('#objDrawer').classList.remove('open'); }
+  function renderDrawer(){
+    const o=obj(); const f=o.fields.find(x=>x.path===drawerPath); if(!f){ closeDrawer(); return; }
+    $('#odTitle').textContent='对象变量详情 · '+f.path;
+    $('#odBody').innerHTML='<div class="kv">'+
+      '<span>路径</span><code>'+f.path+'</code>'+
+      '<span>名称</span><span>'+f.name+'</span>'+
+      '<span>类型</span><span class="pill '+f.type+'">'+f.type+'</span>'+
+      '<span>必填</span><span>'+(f.req?'是':'否')+'</span>'+
+      '<span>版本</span><span>'+f.ver+'</span>'+
+      '<span>状态</span><span class="pill '+(f.enabled?'on':'off')+'">'+(f.enabled?'启用':'停用')+'</span>'+
+      '<span>引用数</span><span>'+(f.refs||0)+'</span>'+
+      '<span>示例值</span><span>'+(f.example||'—')+'</span>'+
+      '<span>系统变量</span><span>'+(f.sys?'是':'否')+'</span>'+
+      '<span>描述</span><span>'+(f.desc||'—')+'</span>'+
+      '</div>';
+    $('#odToggle').textContent=f.enabled?'停用':'启用';
+  }
+  function toggleField(f){
+    if(f.sys){toast('系统对象变量不可停用');return;}
+    f.enabled=f.enabled?0:1; saveStore(); renderAll();
+    toast(f.enabled?'已启用，绑定恢复可用':('已停用'+(f.refs>0?'；'+f.refs+' 条绑定标记 42046':'')));
+  }
+  function deleteField(f){
+    if(f.sys){toast('系统对象变量不可删除');return;}
+    if(f.refs>0){toast('对象变量被绑定引用，不能删除（42043）');return;}
+    if(!confirm('删除对象变量 '+f.path+'？')) return;
+    const o=obj(); o.fields=o.fields.filter(x=>x.path!==f.path); saveStore(); if(drawerPath===f.path) closeDrawer(); renderAll(); toast('已删除');
+  }
+  function renderAll(){renderObjects();renderRows(); if(drawerPath){ const o=obj(); const f=o.fields.find(x=>x.path===drawerPath); if(f) renderDrawer(); else closeDrawer(); }}
   $('#q').oninput=renderRows;$('#ftype').onchange=renderRows;$('#varType').onchange=updateCompat;$('#fieldSel').onchange=updateCompat;
   const qp=new URLSearchParams(location.search).get("object");
+  $('#odClose').onclick=closeDrawer;
+  $('#odEdit').onclick=()=>{ const f=obj().fields.find(x=>x.path===drawerPath); if(f) openField(f); };
+  $('#odToggle').onclick=()=>{ const f=obj().fields.find(x=>x.path===drawerPath); if(f) toggleField(f); };
+  $('#odDelete').onclick=()=>{ const f=obj().fields.find(x=>x.path===drawerPath); if(f) deleteField(f); };
   loadStore();
   if(qp){const i=objects.findIndex(o=>o.type===qp);if(i>=0)cur=i;}
   renderAll();

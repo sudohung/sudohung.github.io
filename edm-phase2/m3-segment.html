@@ -951,6 +951,7 @@ POST /segment/release
   $('#dArchive').addEventListener('click',()=>{
     const s=state.selected;
     if(s.channels.length){ toast('被渠道引用中，禁止归档','warn'); return; }
+    if(!confirm('归档人群「'+s.name+'」？')) return;
     s.status='ARCHIVED'; renderList(); openDetail(s.id); toast('已归档','ok');
   });
   $('#btnRefreshAll').addEventListener('click',()=>{
