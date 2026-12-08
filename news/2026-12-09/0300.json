@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-09",
+  "time": "0300",
+  "label": "海外科技资讯快报",
+  "total": 43,
+  "sources": [
+    "Hacker News",
+    "The Verge",
+    "Ars Technica",
+    "Engadget",
+    "InfoQ",
+    "MIT Technology Review",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "Nano Banana 3",
+      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+      "link": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+      "source": "The Verge"
+    },
+    {
+      "title": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
+      "link": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Here's what you can do when your Fitbit won't sync",
+      "link": "https://www.engadget.com/2335587/what-do-fitbit-wont-sync/",
+      "source": "Engadget"
+    },
+    {
+      "title": "Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model",
+      "link": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ"
+    },
+    {
+      "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+      "link": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+      "source": "MIT Technology Review"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Nano Banana 3",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        },
+        {
+          "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+          "link": "https://www.inkl.com/news/19-senators-at-jensen-huangs-nvidia-china-chips-hearing-linked-to-1-2m-in-anthropic-related-donations"
+        },
+        {
+          "title": "Security Update Regarding HashiCorp CI Systems",
+          "link": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
+        },
+        {
+          "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+          "link": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+        },
+        {
+          "title": "State of AI 2026 by OpenRouter",
+          "link": "https://openrouter.ai/state-of-ai/2026"
+        },
+        {
+          "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+          "link": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        },
+        {
+          "title": "Updates to R2 Pricing in 2027",
+          "link": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/"
+        },
+        {
+          "title": "'War Thunder' Forum, Famous for Leaking Government Secrets, Is Shutting Down",
+          "link": "https://warthunder.com/en/news/10366-the-war-thunder-forum-closure-en"
+        },
+        {
+          "title": "Ask HN: I'm Burned Out",
+          "link": "https://news.ycombinator.com/item?id=50808749"
+        },
+        {
+          "title": "The EU is sneaking Chat Control mass surveillance through the backdoor",
+          "link": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+          "link": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety"
+        },
+        {
+          "title": "Xbox brings GTA VI to Samsung’s smart TVs, no console required",
+          "link": "https://www.theverge.com/news/1052113/grand-theft-auto-6-xbox-cloud-gaming-samsung-smart-tvs"
+        },
+        {
+          "title": "Canva’s new AI agent can design across its entire platform",
+          "link": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch"
+        },
+        {
+          "title": "Kai Cenat signs Amazon deal that spans Twitch and Prime Video",
+          "link": "https://www.theverge.com/entertainment/1052061/amazon-kai-cenat-twitch-prime-video-deal"
+        },
+        {
+          "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
+          "link": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator"
+        },
+        {
+          "title": "The Apple Watch Series 12 has returned to its lowest price to date",
+          "link": "https://www.theverge.com/gadgets/1051670/apple-watch-series-12-magic-mouse-usb-c-deal-sale"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "items": [
+        {
+          "title": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
+          "link": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/"
+        },
+        {
+          "title": "A tale of two production designs: Ramayana and Whalefall",
+          "link": "https://arstechnica.com/culture/2026/12/a-tale-of-two-production-designs-ramayana-and-whalefall/"
+        },
+        {
+          "title": "Reminder: Donate to win swag in our annual Charity Drive sweepstakes",
+          "link": "https://arstechnica.com/gaming/2026/12/reminder-donate-to-win-swag-in-our-annual-charity-drive-sweepstakes-19/"
+        },
+        {
+          "title": "Google unveils Nano Banana 3 image model supporting transparency and layers",
+          "link": "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/"
+        },
+        {
+          "title": "Toba supervolcano has fuel for eruptions, but not as big as its past ones",
+          "link": "https://arstechnica.com/science/2026/12/toba-supervolcano-has-fuel-for-eruptions-but-not-as-big-as-its-past-ones/"
+        },
+        {
+          "title": "The EV market isn't getting a fair shake in America",
+          "link": "https://arstechnica.com/cars/2026/12/automakers-say-ev-demand-is-weak-but-are-they-making-enough-to-find-out/"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "items": [
+        {
+          "title": "Here's what you can do when your Fitbit won't sync",
+          "link": "https://www.engadget.com/2335587/what-do-fitbit-wont-sync/"
+        },
+        {
+          "title": "NYT sues SpaceX over copyright infringement",
+          "link": "https://www.engadget.com/2339649/nyt-sues-spacex-over-copyright-infringement/"
+        },
+        {
+          "title": "Why IBM stopped making its PCs (including the ThinkPad)",
+          "link": "https://www.engadget.com/2335589/why-ibm-stopped-making-pcs-thinkpads/"
+        },
+        {
+          "title": "Used parts can make for a great gaming PC if you know what you're doing",
+          "link": "https://www.engadget.com/2335580/used-parts-for-great-gaming-pc/"
+        },
+        {
+          "title": "Google's Nano Banana 3 can generate transparent images",
+          "link": "https://www.engadget.com/2339490/google-nano-banana-3-can-generate-transparent-images/"
+        },
+        {
+          "title": "Dex is making its AI language learning camera even more useful for kids",
+          "link": "https://www.engadget.com/2339293/dex-is-making-its-ai-language-learning-camera-even-more-useful-for-kids/"
+        }
+      ]
+    },
+    {
+      "name": "InfoQ",
+      "items": [
+        {
+          "title": "Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model",
+          "link": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "OpenAI Builds AI-Powered Performance Factory to Keep ChatGPT Running Fast",
+          "link": "https://www.infoq.com/news/2026/12/openai-performance-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Article Series: Engineering on Shifting Ground: Building Dependable AI Systems",
+          "link": "https://www.infoq.com/articles/engineering-shifting-ground-article-series/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Article: Dependable Decisions from Probabilistic Components: Distributional Guarantees and Sealed Decision Manifests",
+          "link": "https://www.infoq.com/articles/dependable-ai-sealed-decision-manifests/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Amazon API Gateway Adds API Portal to Discover APIs and AI Endpoints",
+          "link": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ]
+    },
+    {
+      "name": "MIT Technology Review",
+      "items": [
+        {
+          "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+          "link": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/"
+        },
+        {
+          "title": "Energy Systems for the Future",
+          "link": "https://www.technologyreview.com/2026/12/08/1151604/energy-systems-for-the-future/"
+        },
+        {
+          "title": "The Download: The retro tech revival and AI’s communication problem",
+          "link": "https://www.technologyreview.com/2026/12/08/1151583/the-download-the-download-retro-tech-ai-cryptography-communication/"
+        },
+        {
+          "title": "Why nostalgia and retro tech went mainstream this year",
+          "link": "https://www.technologyreview.com/2026/12/08/1150606/nostalgia-retro-tech-mainstream/"
+        },
+        {
+          "title": "AI’s cryptography scare exposed a communication problem that isn’t going away",
+          "link": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
+          "link": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/"
+        },
+        {
+          "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
+          "link": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/"
+        },
+        {
+          "title": "Uber backs Brazil’s newest unicorn Mottu in $125M deal",
+          "link": "https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal/"
+        },
+        {
+          "title": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
+          "link": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/"
+        },
+        {
+          "title": "Google’s Nano Banana 3 adds layers to take on pro image editing",
+          "link": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
+        }
+      ]
+    }
+  ]
+}
