@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="build" content="edm-2026-12-08-r17" />
+<title>M5 · 变量管理 · 营销二期</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a;--warn:#d97706;--nav:#0b1220}
+  *{box-sizing:border-box}html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:208px;flex:0 0 208px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#64748b}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .toolbar{height:48px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .spacer{flex:1}
+  .content{flex:1;overflow:auto;padding:16px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 14px;max-width:980px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi .k{color:var(--muted);font-size:11px}.kpi .v{font-size:24px;font-weight:800;margin-top:4px}
+  .kpi .s{color:var(--muted);font-size:10.5px;margin-top:3px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ph{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:12.5px}
+  .pb{padding:14px}
+  .entry{display:flex;flex-direction:column;gap:8px;height:100%}
+  .entry h3{margin:0;font-size:15px}
+  .entry p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.7}
+  .entry .tagrow{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:10px;padding:2px 7px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe}
+  .tag.tx{background:#f5f3ff;color:#6d28d9;border-color:#ede9fe}
+  .tag.gray{background:#f1f5f9;color:#475569;border-color:#e2e8f0}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:11.5px;text-align:left;vertical-align:top}
+  th{background:#f8fafc;color:var(--muted);font-weight:600}
+  code{background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:11px}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .node{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;font-size:11.5px}
+  .node b{display:block;font-size:11.5px;margin-bottom:2px}
+  .arrow{color:#94a3b8;font-size:14px}
+  .list{display:flex;flex-direction:column;gap:6px}
+  .row{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff}
+  .row .k{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#1d4ed8}
+  .row .m{margin-left:auto;color:var(--muted);font-size:10px}
+  .empty{color:var(--muted);font-size:11.5px;padding:10px}
+  .note{margin-top:12px;padding:10px 12px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;border-radius:8px;font-size:11.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">M1–M3</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <div class="group">触发器域</div>
+  <a href="m4-trigger.html">M4 触发器配置</a>
+  <a href="event-admin.html">事件管理</a>
+  <div class="group">变量域</div>
+  <a class="active" href="m5-variable.html">M5 变量管理</a>
+  <a href="variable-admin.html">邮件变量</a>
+  <a href="object-admin.html">对象管理</a>
+  <a href="object-variable-admin.html">对象变量</a>
+  <div class="foot">M5 · 统一变量域</div>
+</aside>
+<div class="main">
+  <div class="crumb"><b>营销邮件</b><span>/</span><span>变量</span><span>/</span><b>M5 变量管理</b></div>
+  <div class="toolbar">
+    <a class="btn primary" href="variable-admin.html">邮件变量管理</a>
+    <a class="btn" href="object-admin.html">对象管理</a>
+    <a class="btn" href="object-variable-admin.html">对象变量管理</a>
+    <span class="spacer"></span>
+    <a class="btn" href="m2-template-asset.html">M2 模板库</a>
+    <a class="btn" href="m4-trigger.html">M4 触发器</a>
+    <a class="btn" href="index.html">原型首页</a>
+  </div>
+
+  <div class="content">
+    <h1>M5 · 变量管理</h1>
+    <p class="sub">
+      营销二期统一变量域：<b>邮件变量</b>是渠道/模板侧变量字典（营销、事务两套管理视图，共用全局底表）；
+      <b>触发器对象变量</b>是对象业务字段，作为触发器动作绑定的来源。两者通过「变量绑定」连接。
+    </p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">邮件变量总数</div><div class="v" id="kEmail">0</div><div class="s">全局变量表</div></div>
+      <div class="kpi"><div class="k">营销变量</div><div class="v" id="kMk">0</div><div class="s">MARKETING 变量集</div></div>
+      <div class="kpi"><div class="k">事务变量</div><div class="v" id="kTx">0</div><div class="s">TRANSACTIONAL 变量集</div></div>
+      <div class="kpi"><div class="k">对象变量</div><div class="v" id="kObj">0</div><div class="s">跨对象类型累计</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <div class="ph">M5-A · 邮件变量管理 <span class="spacer"></span><span class="tag">渠道侧</span></div>
+        <div class="pb entry">
+          <h3>邮件变量字典</h3>
+          <p>模板编辑器插入 <code>{{key}}</code>；M2 发布转 <code>${key}</code>；发送时替换。营销变量与事务变量管理分开，但共用 <code>t_marketing_email_variable</code>。</p>
+          <div class="tagrow">
+            <span class="tag">营销变量</span><span class="tag tx">事务变量</span><span class="tag gray">TEXT / URL / DATE / MONEY</span>
+          </div>
+          <div><a class="btn primary" href="variable-admin.html">进入邮件变量管理 →</a></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph">M5-B · 触发器对象变量 <span class="spacer"></span><span class="tag tx">来源侧</span></div>
+        <div class="pb entry">
+          <h3>对象业务字段</h3>
+          <p>按对象类型维护 <code>recipient.*</code> / <code>attributes.*</code> / <code>links.*</code> 等字段；触发器动作卡片用它与邮件/短信/Webhook 变量绑定。</p>
+          <div class="tagrow">
+            <span class="tag">TEST_DRIVE</span><span class="tag">OPPORTUNITY</span><span class="tag gray">schemaVersion</span>
+          </div>
+          <div><a class="btn primary" href="object-variable-admin.html">进入对象变量管理 →</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="ph">两类变量对比</div>
+      <div class="pb" style="padding:0">
+        <table>
+          <thead><tr><th>维度</th><th>邮件变量（M5-A）</th><th>触发器对象变量（M5-B）</th></tr></thead>
+          <tbody>
+            <tr><td>归属域</td><td>渠道/模板侧</td><td>对象/业务侧</td></tr>
+            <tr><td>解决什么</td><td>模板里能插哪些变量</td><td>业务对象有哪些可取字段</td></tr>
+            <tr><td>承载表</td><td><code>t_marketing_email_variable</code></td><td><code>t_marketing_object_variable</code></td></tr>
+            <tr><td>管理入口</td><td><code>variable-admin.html</code>（营销/事务 Tab）</td><td><code>object-variable-admin.html</code>（按对象类型）</td></tr>
+            <tr><td>典型 key</td><td><code>customer.firstName</code></td><td><code>recipient.firstName</code></td></tr>
+            <tr><td>与发送的关系</td><td>作为目标变量被替换</td><td>作为来源值提供数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="ph">联动关系</div>
+      <div class="pb">
+        <div class="flow">
+          <div class="node"><b>对象</b>TEST_DRIVE</div><span class="arrow">→</span>
+          <div class="node"><b>对象变量</b>recipient.firstName</div><span class="arrow">→</span>
+          <div class="node"><b>变量绑定</b>动作卡片</div><span class="arrow">→</span>
+          <div class="node"><b>邮件变量</b>customer.firstName</div><span class="arrow">→</span>
+          <div class="node"><b>模板 / 发送</b>事件快照取值</div>
+        </div>
+        <div class="note">
+          状态字典与事件不是变量：状态码进入事件信封 <code>status.from/to</code>；事件只携带对象变量快照。
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <div class="ph">最近邮件变量 <span class="spacer"></span><a class="btn" href="variable-admin.html">管理</a></div>
+        <div class="pb"><div class="list" id="emailList"><div class="empty">打开邮件变量管理后生成数据</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph">最近对象变量 <span class="spacer"></span><a class="btn" href="object-variable-admin.html">管理</a></div>
+        <div class="pb"><div class="list" id="objList"><div class="empty">打开对象变量管理后生成数据</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function readEmail(){ try{ const a=JSON.parse(localStorage.getItem('edm2_variable_mock_v1')||'[]'); return Array.isArray(a)?a.map(v=>{ if(!v.sets||!v.sets.length) v.sets=['MARKETING','TRANSACTIONAL']; return v;}):[]; }catch(e){ return []; } }
+  function readObjects(){ try{ const a=JSON.parse(localStorage.getItem('edm.objectVariables.v1')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+
+  const emails=readEmail();
+  const objs=readObjects();
+  const mk=emails.filter(v=>(v.sets||[]).includes('MARKETING'));
+  const tx=emails.filter(v=>(v.sets||[]).includes('TRANSACTIONAL'));
+  const objFields=objs.reduce((n,o)=>n+((o.fields||[]).filter(f=>!f.sys).length),0);
+  $('#kEmail').textContent=emails.length;
+  $('#kMk').textContent=mk.length;
+  $('#kTx').textContent=tx.length;
+  $('#kObj').textContent=objFields;
+
+  const eb=$('#emailList');
+  if(emails.length){
+    eb.innerHTML=emails.slice(0,6).map(v=>'<div class="row"><span class="k">{{'+esc(v.key)+'}}</span><span>'+esc(v.label||v.key)+'</span><span class="m">'+esc((v.sets||[]).map(s=>s==='MARKETING'?'营销':'事务').join('/'))+' · '+esc(v.type||'')+'</span></div>').join('');
+  }
+  const ob=$('#objList');
+  const rows=[];
+  objs.forEach(o=>{(o.fields||[]).filter(f=>!f.sys).slice(0,3).forEach(f=>rows.push({o:o.type,f:f}));});
+  if(rows.length){
+    ob.innerHTML=rows.slice(0,6).map(x=>'<div class="row"><span class="k">'+esc(x.f.path)+'</span><span>'+esc(x.o)+'</span><span class="m">'+esc(x.f.type||'')+(x.f.enabled?' · 启用':' · 停用')+'</span></div>').join('');
+  }
+})();
+</script>
+</body>
+</html>
