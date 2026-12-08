@@ -48,12 +48,14 @@ WEBHOOK = {
 }
 
 ERRORS = {
+    "not-found": (42042, "对象变量不存在或已删除"),
     "delete-referenced": (42043, "对象变量被绑定引用，不能删除"),
     "type": (42044, "对象变量类型与目标变量不兼容"),
     "rename": (42045, "对象变量路径已变更，请重新绑定"),
     "disabled": (42046, "对象变量已停用"),
     "required": (42047, "绑定缺少必填目标变量"),
     "conflict": (42048, "绑定目标变量命名冲突"),
+    "object-referenced": (42049, "对象/状态/事件被引用，不能删除"),
 }
 
 STATE_FILE = Path(__file__).with_name("scan-state.json")
