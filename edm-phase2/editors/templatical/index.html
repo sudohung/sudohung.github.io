@@ -82,6 +82,8 @@
   var t=p.get('templateType')||p.get('type');
   if(t==='TRANSACTIONAL'||t==='MARKETING') localStorage.setItem('edm.templateType',t);
   var s=localStorage.getItem('edm.templateType')||'MARKETING';
+  var nm=p.get('name');
+  if(nm){ [300,900,1800].forEach(function(ms){ setTimeout(function(){ var i=document.getElementById('name'); if(i) i.value=nm; }, ms); }); }
   var el=document.getElementById('edm-var-set');
   if(el) el.textContent=s==='TRANSACTIONAL'?'事务变量':'营销变量';
   var a=document.getElementById('edm-var-link');

@@ -333,7 +333,7 @@ event(recipient, vars)
         <h4>预览（样例数据）</h4>
         <div class="previewbox"><iframe id="dPreview" title="模板预览"></iframe></div>
         <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="btn" id="dOpenEditor">在编辑器中打开（M1）</button>
+          <button class="btn" id="dOpenEditor">在 Templatical 编辑器中打开</button>
           <button class="btn" id="dPreviewFull">全屏预览</button>
         </div>
       </div>
@@ -370,7 +370,7 @@ event(recipient, vars)
           <div><label>语言</label><select id="nLocale"><option>en-GB</option><option>de-DE</option><option>fr-FR</option><option>nl-NL</option><option>es-ES</option></select></div>
           <div><label>起始方式</label><select id="nStart"><option value="blank">空白模板（进入编辑器）</option><option value="dup">复制现有模板</option><option value="mc">从 Mailchimp 模板导入</option></select></div>
         </div>
-        <div class="rules" style="margin-top:12px">创建后进入 M1 编辑器；首次保存才会生成 v1 草稿版本。</div>
+        <div class="rules" style="margin-top:12px">创建后进入 Templatical 编辑器；首次保存才会生成 v1 草稿版本。</div>
       </div>
       <div class="mf"><button class="btn" data-close="newModal">取消</button><button class="btn primary" id="btnCreateTpl">创建并编辑</button></div>
     </div>
@@ -568,12 +568,12 @@ event(recipient, vars)
         '<td style="color:#64748b;font-size:11px">'+esc(t.updatedBy)+'<br>'+esc(t.updatedAt)+'</td>'+
         '<td><div class="rowacts">'+
           '<button class="iconbtn" data-act="preview" title="预览">◉</button>'+
-          '<button class="iconbtn" data-act="edit" title="编辑（M1）">✎</button>'+
+          '<button class="iconbtn" data-act="edit" title="编辑（Templatical）">✎</button>'+
           '<button class="iconbtn" data-act="more" title="详情">⋯</button>'+
         '</div></td>';
       tr.addEventListener('click',(e)=>{
         const act=e.target.getAttribute('data-act');
-        if(act==='edit'){ toast('跳转 M1 编辑器：'+t.id+'（原型未实际跳转）'); return; }
+        if(act==='edit'){ window.open('editors/templatical/index.html?templateType='+encodeURIComponent(t.templateType||'MARKETING')+'&name='+encodeURIComponent(t.name),'_blank'); return; }
         openDrawer(t.id, act==='preview');
       });
       body.appendChild(tr);
@@ -673,7 +673,7 @@ event(recipient, vars)
     '</table></td></tr></table></body></html>';
   }
   $('#btnCloseDrawer').addEventListener('click',()=>$('#drawer').classList.remove('open'));
-  $('#dOpenEditor').addEventListener('click',()=>{ const url='m1-editor.html?templateType='+encodeURIComponent(currentTpl.templateType||'MARKETING'); window.open(url,'_blank'); });
+  $('#dOpenEditor').addEventListener('click',()=>{ const url='editors/templatical/index.html?templateType='+encodeURIComponent(currentTpl.templateType||'MARKETING')+'&name='+encodeURIComponent(currentTpl.name); window.open(url,'_blank'); });
   $('#dPreviewFull').addEventListener('click',()=>{
     $('#pmTitle').textContent=currentTpl.name+' · 预览';
     $('#pmFrame').srcdoc=buildEmailHtml(currentTpl);
@@ -711,7 +711,7 @@ event(recipient, vars)
       updatedBy:'伍耀鸿', updatedAt:nowStr(), description:'新建模板',
       versions:[{no:1,status:'DRAFT',publishedAt:'',providerOutId:''}], usage:[] };
     state.templates.unshift(t); renderTemplates(); $('#newModal').classList.remove('open');
-    toast('已创建，进入 M1 编辑器（原型模拟）','ok'); openDrawer(t.id);
+    toast('已创建，进入 Templatical 编辑器（原型模拟）','ok'); openDrawer(t.id);
   });
   $('#btnSyncMc').addEventListener('click',()=>{
     toast('正在从 Mailchimp 同步模板（增量）…');
