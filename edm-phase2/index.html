@@ -4,7 +4,7 @@
 <base href="/edm-phase2/">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r8" />
+<meta name="build" content="edm-2026-12-08-r9" />
 <title>营销邮件二期 · PRD 与原型</title>
 <style>
   :root{--bg:#0b1220;--card:#111c2e;--line:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--brand:#3b82f6;--brand2:#22d3ee;--ok:#34d399}
@@ -52,6 +52,26 @@
     <span class="tag">2026-12</span>
   </div>
 
+  <h2>触发器域 · 三概念入口</h2>
+  <p style="color:var(--muted);max-width:900px;margin:-4px 0 12px;line-height:1.7">对象是业务实体类型；对象变量是对象的业务字段；事件属于触发器定义，不属于对象管理。三者并列入口如下。</p>
+  <div class="grid">
+    <a class="card demo" href="m4-trigger.html">
+      <span class="no">TRIGGER</span><b>触发器管理</b>
+      <p>选择对象 + 事件 + 状态条件，编排邮件/短信/Webhook 动作；事件在此被引用。</p>
+      <span class="go">进入触发器 →</span>
+    </a>
+    <a class="card demo" href="object-admin.html">
+      <span class="no">OBJECT</span><b>对象管理</b>
+      <p>维护对象、对象变量、状态字典；不包含事件管理。</p>
+      <span class="go">进入对象 →</span>
+    </a>
+    <a class="card demo" href="event-admin.html">
+      <span class="no">EVENT</span><b>事件管理</b>
+      <p>触发器定义域的事件类型字典：状态变更/状态过期；不属于对象管理。</p>
+      <span class="go">进入事件 →</span>
+    </a>
+  </div>
+
   <h2>交互原型</h2>
   <div class="grid">
     <a class="card demo" href="m1-editor.html">
@@ -71,7 +91,7 @@
     </a>
     <a class="card demo" href="m4-trigger.html">
       <span class="no">M4 / TRANSACTIONAL</span><b>事件触发事务邮件</b>
-      <p>触发器配置、EMAIL 动作内变量绑定、日志/重试/DLQ；顶栏提供「对象管理」「对象变量」「事件管理」入口；已移除条件过滤。</p>
+      <p>触发器配置、EMAIL 动作内变量绑定、日志/重试/DLQ；顶栏提供「对象管理」「事件管理」入口，对象变量从对象详情进入；已移除条件过滤。</p>
       <span class="go">打开触发器配置 →</span>
     </a>
   </div>

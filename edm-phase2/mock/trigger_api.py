@@ -57,7 +57,7 @@ ERRORS = {
     "disabled": (42046, "对象变量已停用"),
     "required": (42047, "绑定缺少必填目标变量"),
     "conflict": (42048, "绑定目标变量命名冲突"),
-    "object-referenced": (42049, "对象/状态/事件被引用，不能删除"),
+    "object-referenced": (42049, "对象/对象变量/事件被引用，不能删除"),
 }
 
 STATE_FILE = Path(__file__).with_name("scan-state.json")

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r8" />
+<meta name="build" content="edm-2026-12-08-r9" />
 <title>M2 邮件变量 · 对象管理</title>
 <link rel="icon" href="data:," />
 <style>
@@ -99,13 +99,12 @@
         <div class="statgrid">
           <div class="stat"><div class="k">对象变量</div><div class="v" id="cVars">0</div></div>
           <div class="stat"><div class="k">状态值</div><div class="v" id="cStatus">0</div></div>
-          <div class="stat"><div class="k">事件类型</div><div class="v" id="cEvents">0</div></div>
         </div>
         <div class="cards">
           <div class="subcard"><b>对象变量</b><p>对象的业务字段，用于动作变量绑定（邮件/短信/Webhook）。</p><a class="go" id="goVars" href="#">进入对象变量 →</a></div>
-          <div class="subcard"><b>状态集合</b><p>对象状态值、终态、合法迁移；事件引用状态。</p><a class="go" id="goStatus" href="#">进入状态定义 →</a></div>
-          <div class="subcard"><b>事件类型</b><p>状态变更 / 状态过期等触发动作。</p><a class="go" id="goEvents" href="#">进入事件管理 →</a></div>
+          <div class="subcard"><b>状态字典</b><p>对象状态值、终态、合法迁移；属于对象定义，事件可引用状态。</p><a class="go" id="goStatus" href="#">进入状态定义 →</a></div>
         </div>
+        <div class="hint" style="margin-top:10px">事件属于触发器定义，入口在触发器顶栏「事件管理」，不在对象管理内。</div>
       </div>
     </section>
   </div>
@@ -148,10 +147,9 @@
     $('#dType').textContent=o.type;$('#dName').textContent=o.name;$('#dDesc').textContent=o.desc||'—';
     $('#dStatus').innerHTML='<span class="pill '+(o.enabled?'on':'off')+'">'+(o.enabled?'启用':'停用')+'</span>';
     $('#btnToggle').textContent=o.enabled?'停用':'启用';
-    $('#cVars').textContent=o.vars;$('#cStatus').textContent=o.statuses;$('#cEvents').textContent=o.events;
+    $('#cVars').textContent=o.vars;$('#cStatus').textContent=o.statuses;
     $('#goVars').href='object-variable-admin.html?object='+encodeURIComponent(o.type);
     $('#goStatus').href='object-status-admin.html?object='+encodeURIComponent(o.type);
-    $('#goEvents').href='event-admin.html?object='+encodeURIComponent(o.type);
   }
   function openObj(o){
     edit=o||null;$('#modalTitle').textContent=o?'编辑对象':'新增对象';

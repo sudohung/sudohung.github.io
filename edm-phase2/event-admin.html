@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r8" />
+<meta name="build" content="edm-2026-12-08-r9" />
 <title>M2 邮件变量 · 事件管理</title>
 <link rel="icon" href="data:," />
 <style>
@@ -69,7 +69,19 @@
       </table>
     </div>
     <div class="note">
-      事件是“调用触发器的动作”，不是字段来源。事件运行时携带对象变量快照；绑定来源是对象变量，不是事件。
+      <b>页面定位：</b>事件属于<b>触发器定义</b>，不归属对象管理。事件是“调用触发器的动作”，不是字段来源；运行时携带对象变量快照。对象管理只维护对象、对象变量与状态字典。
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <div class="toolbar" style="border-bottom:1px solid var(--line)">
+        <b style="font-size:12.5px">事件被哪些触发器引用</b>
+        <span class="spacer"></span>
+        <span class="hint">触发器在「触发器配置 → 基本信息与事件」中选择事件</span>
+      </div>
+      <table>
+        <thead><tr><th>事件类型</th><th>触发器编码</th><th>触发器名称</th><th>对象</th><th>状态条件</th><th>状态</th></tr></thead>
+        <tbody id="refRows"></tbody>
+      </table>
     </div>
 
     <div class="panel" style="margin-top:14px">
@@ -153,7 +165,19 @@
   function runReplay(){const id=$('#replayCase').value,c=REPLAY[id];$('#replaySummary').textContent='用例 '+id+'：'+c.title+'；按 schemaVersion 解析，缺失字段按 v2 定义判定。';$('#replayOut').textContent=JSON.stringify({input:c.input,output:c.output},null,2);}
   $('#btnReplay').onclick=runReplay;$('#replayCase').onchange=runReplay;runReplay();
   $('#btnAdd').onclick=()=>alert('原型预留：新增事件类型（建议 P2）');
-  render();renderScan(false);
+  const REFS=[
+    {event:'STATUS_CHANGED',code:'trg_testdrive_complete',name:'试驾完成 → 感谢信',object:'TEST_DRIVE',cond:'2/6 → 4',enabled:1},
+    {event:'STATUS_CHANGED',code:'trg_testdrive_reminder',name:'试驾预约 → 24h 提醒',object:'TEST_DRIVE',cond:'1 → 2',enabled:1},
+    {event:'STATUS_CHANGED',code:'trg_lead_td_done_notify',name:'线索试驾完成 → 销售通知',object:'OPPORTUNITY',cond:'40 → 50',enabled:1},
+    {event:'STATUS_EXPIRED',code:'trg_status_expired',name:'状态过期 → 唤醒',object:'TEST_DRIVE',cond:'status=2, 24h',enabled:1}
+  ];
+  function renderRefs(){
+    $('#refRows').innerHTML=REFS.map(r=>`<tr>
+      <td><code>${r.event}</code></td><td><code>${r.code}</code></td><td>${r.name}</td><td>${r.object}</td>
+      <td class="hint">${r.cond}</td><td><span class="pill ${r.enabled?'on':'off'}">${r.enabled?'启用':'停用'}</span></td>
+    </tr>`).join('');
+  }
+  render();renderScan(false);renderRefs();
 })();
 </script>
 </body>

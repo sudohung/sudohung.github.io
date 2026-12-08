@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r8" />
+<meta name="build" content="edm-2026-12-08-r9" />
 <title>M4 · 事件触发事务邮件（PRD 原型）</title>
 <link rel="icon" href="data:," />
 <style>
@@ -216,11 +216,11 @@
               <div class="formgrid">
                 <div class="full"><label>触发器名称</label><input type="text" id="bName" placeholder="如：试驾完成 → 感谢信" /></div>
                 <div><label>对象</label><select id="bObject"></select></div>
-                <div><label>事件类型</label><select id="bEvent"><option value="STATUS_CHANGED">状态变更（STATUS_CHANGED）</option></select></div>
+                <div><label>事件类型（属于触发器定义）</label><select id="bEvent"><option value="STATUS_CHANGED">状态变更（STATUS_CHANGED）</option><option value="STATUS_EXPIRED">状态过期（STATUS_EXPIRED）</option></select></div>
                 <div class="full"><label>从状态（可多选）</label><div class="chips" id="bFrom"></div></div>
                 <div class="full"><label>到状态（单选）</label><div class="chips" id="bTo"></div></div>
               </div>
-              <div class="hint" style="margin-top:8px">状态值：<a href="object-status-admin.html">对象状态定义</a> · 对象变量：<a href="object-variable-admin.html">对象变量管理</a> · 事件：<a href="event-admin.html">事件管理</a></div>
+              <div class="hint" style="margin-top:8px">事件属于触发器定义，在此选择；事件类型在「事件管理」维护，不归属对象管理。状态值：<a href="object-status-admin.html">对象状态定义</a> · 对象变量：<a href="object-variable-admin.html">对象变量管理</a> · 事件：<a href="event-admin.html">事件管理</a></div>
             </div>
 
             <div class="sec">
