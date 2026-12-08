@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r20" />
+<meta name="build" content="edm-2026-12-08-r21" />
 <title>M5 · 变量管理 · 营销二期</title>
 <link rel="icon" href="data:," />
 <style>
@@ -60,6 +60,15 @@
   .row .m{margin-left:auto;color:var(--muted);font-size:10px}
   .empty{color:var(--muted);font-size:11.5px;padding:10px}
   .note{margin-top:12px;padding:10px 12px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;border-radius:8px;font-size:11.5px;line-height:1.7}
+  .note{margin-top:12px;padding:10px 12px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;border-radius:8px;font-size:11.5px;line-height:1.7}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(15,23,42,.12);transform:translateX(100%);transition:transform .2s;z-index:45;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer .dh{height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:12.5px}
+  .drawer .db{flex:1;overflow:auto;padding:14px}
+  .drawer .df{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+  .drawer .kv{display:grid;grid-template-columns:100px 1fr;gap:6px 10px;font-size:11.5px}
+  .drawer .kv span:nth-child(odd){color:var(--muted)}
+  #m5Rows tr{cursor:pointer}
 </style>
 </head>
 <body>
@@ -112,28 +121,20 @@
       <div class="kpi"><div class="k">对象变量</div><div class="v" id="kObj">0</div><div class="s">跨对象类型累计</div></div>
     </div>
 
-    <div class="grid2">
-      <div class="panel">
-        <div class="ph">M5-A · 邮件变量管理 <span class="spacer"></span><span class="tag">渠道侧</span></div>
-        <div class="pb entry">
-          <h3>邮件变量字典</h3>
-          <p>模板编辑器插入 <code>{{key}}</code>；M2 发布转 <code>${key}</code>；发送时替换。营销变量与事务变量管理分开，但共用 <code>t_marketing_email_variable</code>。</p>
-          <div class="tagrow">
-            <span class="tag">营销变量</span><span class="tag tx">事务变量</span><span class="tag gray">TEXT / URL / DATE / MONEY</span>
-          </div>
-          <div><a class="btn primary" href="variable-admin.html">进入邮件变量管理 →</a></div>
-        </div>
+    <div class="panel" style="margin-bottom:14px">
+      <div class="ph">变量清单 <span class="spacer"></span>
+        <input id="m5Search" placeholder="搜索 key / 名称" style="height:28px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:11px;width:180px" />
+        <select id="m5Set" style="height:28px;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:11px">
+          <option value="">全部变量集</option><option value="MARKETING">营销变量</option><option value="TRANSACTIONAL">事务变量</option>
+        </select>
+        <a class="btn" href="variable-admin.html">管理邮件变量</a>
+        <a class="btn" href="object-variable-admin.html">管理对象变量</a>
       </div>
-      <div class="panel">
-        <div class="ph">M5-B · 触发器对象变量 <span class="spacer"></span><span class="tag tx">来源侧</span></div>
-        <div class="pb entry">
-          <h3>对象业务字段</h3>
-          <p>按对象类型维护 <code>recipient.*</code> / <code>attributes.*</code> / <code>links.*</code> 等字段；触发器动作卡片用它与邮件/短信/Webhook 变量绑定。</p>
-          <div class="tagrow">
-            <span class="tag">TEST_DRIVE</span><span class="tag">OPPORTUNITY</span><span class="tag gray">schemaVersion</span>
-          </div>
-          <div><a class="btn primary" href="object-variable-admin.html">进入对象变量管理 →</a></div>
-        </div>
+      <div class="pb" style="padding:0">
+        <table>
+          <thead><tr><th>key</th><th>名称</th><th>变量集</th><th>类型</th><th>必填</th><th>状态</th></tr></thead>
+          <tbody id="m5Rows"></tbody>
+        </table>
       </div>
     </div>
 
@@ -170,18 +171,14 @@
       </div>
     </div>
 
-    <div class="grid2">
-      <div class="panel">
-        <div class="ph">最近邮件变量 <span class="spacer"></span><a class="btn" href="variable-admin.html">管理</a></div>
-        <div class="pb"><div class="list" id="emailList"><div class="empty">打开邮件变量管理后生成数据</div></div></div>
-      </div>
-      <div class="panel">
-        <div class="ph">最近对象变量 <span class="spacer"></span><a class="btn" href="object-variable-admin.html">管理</a></div>
-        <div class="pb"><div class="list" id="objList"><div class="empty">打开对象变量管理后生成数据</div></div></div>
-      </div>
-    </div>
   </div>
 </div>
+
+<aside class="drawer" id="m5Drawer">
+  <div class="dh"><b id="m5dTitle">变量详情</b><span class="spacer"></span><button class="iconbtn" id="m5dClose">×</button></div>
+  <div class="db" id="m5dBody"></div>
+  <div class="df"><a class="btn primary" id="m5dManage" href="variable-admin.html">去邮件变量管理</a></div>
+</aside>
 <script>
 (function(){
   const $=s=>document.querySelector(s);
@@ -199,16 +196,47 @@
   $('#kTx').textContent=tx.length;
   $('#kObj').textContent=objFields;
 
-  const eb=$('#emailList');
-  if(emails.length){
-    eb.innerHTML=emails.slice(0,6).map(v=>'<div class="row"><span class="k">{{'+esc(v.key)+'}}</span><span>'+esc(v.label||v.key)+'</span><span class="m">'+esc((v.sets||[]).map(s=>s==='MARKETING'?'营销':'事务').join('/'))+' · '+esc(v.type||'')+'</span></div>').join('');
+  let drawerKey=null;
+  function renderRows(){
+    const q=(document.getElementById('m5Search').value||'').toLowerCase();
+    const set=document.getElementById('m5Set').value;
+    const list=emails.filter(v=>{
+      if(set && !(v.sets||[]).includes(set)) return false;
+      if(q && !((v.key||'').toLowerCase().includes(q)||(v.label||'').toLowerCase().includes(q))) return false;
+      return true;
+    });
+    const tb=document.getElementById('m5Rows');
+    if(!list.length){ tb.innerHTML='<tr><td colspan="6" class="empty">暂无变量；请先在邮件变量管理中新增</td></tr>'; return; }
+    tb.innerHTML=list.map(v=>'<tr data-key="'+esc(v.key)+'">'+
+      '<td><code>'+esc(v.key)+'</code></td><td>'+esc(v.label||v.key)+'</td>'+
+      '<td>'+esc((v.sets||[]).map(x=>x==='MARKETING'?'营销':'事务').join(' / '))+'</td>'+
+      '<td><span class="tag gray">'+esc(v.type||'')+'</span></td>'+
+      '<td>'+(v.required?'是':'否')+'</td>'+
+      '<td>'+(v.status==='ACTIVE'?'<span class="tag">启用</span>':'<span class="tag gray">停用</span>')+'</td></tr>').join('');
+    tb.querySelectorAll('tr[data-key]').forEach(tr=>tr.onclick=()=>openDrawer(tr.dataset.key));
   }
-  const ob=$('#objList');
-  const rows=[];
-  objs.forEach(o=>{(o.fields||[]).filter(f=>!f.sys).slice(0,3).forEach(f=>rows.push({o:o.type,f:f}));});
-  if(rows.length){
-    ob.innerHTML=rows.slice(0,6).map(x=>'<div class="row"><span class="k">'+esc(x.f.path)+'</span><span>'+esc(x.o)+'</span><span class="m">'+esc(x.f.type||'')+(x.f.enabled?' · 启用':' · 停用')+'</span></div>').join('');
+  function openDrawer(key){
+    const v=emails.find(x=>x.key===key); if(!v) return;
+    drawerKey=key;
+    document.getElementById('m5dTitle').textContent='变量详情 · '+v.key;
+    document.getElementById('m5dBody').innerHTML='<div class="kv">'+
+      '<span>key</span><code>'+esc(v.key)+'</code>'+
+      '<span>名称</span><span>'+esc(v.label||v.key)+'</span>'+
+      '<span>变量集</span><span>'+esc((v.sets||[]).map(x=>x==='MARKETING'?'营销':'事务').join(' / '))+'</span>'+
+      '<span>类型</span><span>'+esc(v.type||'')+'</span>'+
+      '<span>必填</span><span>'+(v.required?'是':'否')+'</span>'+
+      '<span>示例值</span><span>'+esc(v.sample||'—')+'</span>'+
+      '<span>状态</span><span>'+(v.status==='ACTIVE'?'启用':'停用')+'</span>'+
+      '<span>描述</span><span>'+esc(v.description||'—')+'</span>'+
+      '</div>';
+    document.getElementById('m5dManage').href='variable-admin.html?set='+((v.sets||['MARKETING'])[0]);
+    document.getElementById('m5Drawer').classList.add('open');
   }
+  function closeDrawer(){ drawerKey=null; document.getElementById('m5Drawer').classList.remove('open'); }
+  document.getElementById('m5dClose').onclick=closeDrawer;
+  document.getElementById('m5Search').oninput=renderRows;
+  document.getElementById('m5Set').onchange=renderRows;
+  renderRows();
 })();
 </script>
 

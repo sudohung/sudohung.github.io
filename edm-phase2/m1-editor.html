@@ -117,6 +117,9 @@
   .varmodal .vrow .k { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #1d4ed8; }
   .varmodal .vrow .l { font-weight: 600; font-size: 12px; }
   .varmodal .vrow .meta { margin-left: auto; font-size: 10px; color: var(--muted); }
+  .tabs{display:flex;align-items:center;gap:6px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .tabs .tab{height:28px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:12px;color:#475569;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .tabs .tab.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;font-weight:600}
 </style>
 </head>
 <body>
@@ -139,6 +142,15 @@
   <div class="main">
     <div class="crumb"><b>营销二期</b><span>/</span><span>M1 编辑器</span>
       <span style="margin-left:auto;color:#94a3b8">Demo · 真实嵌入 GrapesJS + MJML（BSD-3-Clause）</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" id="tabEditor">编辑器</button>
+      <button class="tab" id="tabReceipt">契约回执</button>
+      <a class="tab" href="variable-admin.html">变量管理</a>
+      <a class="tab" href="m2-template-asset.html">模板库</a>
+      <span class="spacer"></span>
+      <span class="hint" style="color:#94a3b8;font-size:11px">M1 · 编辑器工作台</span>
     </div>
 
     <div class="topbar">
@@ -434,7 +446,17 @@
     });
   }
   function openVarModal() {
-    renderVarSet(); renderVarList();
+    renderVarSet();
+  document.getElementById('tabReceipt').addEventListener('click', function () {
+    drawer.classList.toggle('collapsed');
+    this.classList.toggle('on', !drawer.classList.contains('collapsed'));
+    document.getElementById('tabEditor').classList.toggle('on', drawer.classList.contains('collapsed'));
+  });
+  document.getElementById('tabEditor').addEventListener('click', function () {
+    drawer.classList.add('collapsed');
+    this.classList.add('on');
+    document.getElementById('tabReceipt').classList.remove('on');
+  }); renderVarList();
     document.getElementById('varModal').classList.add('open');
   }
   function closeVarModal() { document.getElementById('varModal').classList.remove('open'); }
