@@ -406,7 +406,7 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
     $('#dToggle').textContent=v.status==='ACTIVE'?'停用':'启用';
   }
   async function toggleVar(v){ await API.update(v.key,{status:v.status==='ACTIVE'?'INACTIVE':'ACTIVE'}); await refresh(); toast('已更新状态','ok'); }
-  async function deleteVar(v){ if(!confirm('删除变量 '+v.key+'？')) return; await API.remove(v.key); if(drawerKey===v.key) closeDrawer(); await refresh(); toast('已删除','ok'); }
+  async function deleteVar(v){ if(!(await uiConfirm({title:'删除变量',message:'删除变量 '+v.key+'？',confirmText:'删除',danger:true}))) return; await API.remove(v.key); if(drawerKey===v.key) closeDrawer(); await refresh(); toast('已删除','ok'); }
 
   async function renderConfig(){
     const res=await API.mergeTags({set:activeSet,bizLine:'EU',locale:'en-GB'});
@@ -476,6 +476,7 @@ pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
 })();
 </script>
 
+<script src="ui-confirm.js"></script>
 <script src="ui-shell.js"></script>
 </body>
 </html>

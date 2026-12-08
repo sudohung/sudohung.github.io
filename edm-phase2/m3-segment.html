@@ -948,10 +948,10 @@ POST /segment/release
     copy.updatedAt=nowStr();
     state.segments.unshift(copy); renderList(); openDetail(copy.id); toast('已复制人群','ok');
   });
-  $('#dArchive').addEventListener('click',()=>{
+  $('#dArchive').addEventListener('click',async ()=>{
     const s=state.selected;
     if(s.channels.length){ toast('被渠道引用中，禁止归档','warn'); return; }
-    if(!confirm('归档人群「'+s.name+'」？')) return;
+    if(!(await uiConfirm({title:'归档人群',message:'归档人群「'+s.name+'」？',confirmText:'归档',danger:true}))) return;
     s.status='ARCHIVED'; renderList(); openDetail(s.id); toast('已归档','ok');
   });
   $('#btnRefreshAll').addEventListener('click',()=>{
@@ -978,6 +978,7 @@ POST /segment/release
 })();
 </script>
 
+<script src="ui-confirm.js"></script>
 <script src="ui-shell.js"></script>
 </body>
 </html>

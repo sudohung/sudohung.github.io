@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>营销二期 M1–M5 · 第 6 轮证据</title>
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px}
+  .wrap{max-width:1400px;margin:0 auto;padding:20px}
+  h1{font-size:22px;margin:0 0 4px} h2{font-size:15px;margin:24px 0 10px}
+  .sub{color:var(--muted);font-size:12px;line-height:1.7}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .kpi .k{color:var(--muted);font-size:11px} .kpi .v{font-size:22px;font-weight:800;margin-top:4px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse} th,td{padding:8px 10px;border-bottom:1px solid #f1f5f9;text-align:left;font-size:11.5px;vertical-align:top}
+  th{background:#f8fafc;color:var(--muted)} code{background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:11px}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;font-size:11px;line-height:1.55;overflow:auto;max-height:360px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  figure img{width:100%;display:block} figcaption{padding:7px 10px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+  .ok{color:var(--ok);font-weight:700} .muted{color:var(--muted)}
+  a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>营销二期 M1–M5 · 第 6 轮证据</h1>
+  <p class="sub">本页由脚本读取 <code>verify-interaction.py</code>、<code>collect-round4.py</code>、git/curl 原始输出生成；截图来自 Playwright 实际渲染。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">交互断言</div><div class="v ok">88 / 88</div><div class="muted">逐项 PASS</div></div>
+    <div class="kpi"><div class="k">危险操作 confirm</div><div class="v">5</div><div class="muted">M2/M3/M4/邮件变量/对象变量</div></div>
+    <div class="kpi"><div class="k">远程页面</div><div class="v">7</div><div class="muted">均 200 + ui-shell</div></div>
+    <div class="kpi"><div class="k">截图</div><div class="v">22</div><div class="muted">前后对比/抽屉/弹窗/toast</div></div>
+  </div>
+
+  <h2>1. 关键交互结果</h2>
+  <div class="panel">
+    <table>
+      <tr><th>项</th><th>结果</th></tr>
+      <tr><td>M1 导航分组</td><td>前：[&#x27;Main&#x27;, &#x27;Marketing&#x27;, &#x27;Insights&#x27;] → 后：[&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]</td></tr>
+      <tr><td>M5 首页 Tab</td><td>前：0 → 后：[&#x27;变量总览&#x27;, &#x27;邮件变量&#x27;, &#x27;对象变量&#x27;]</td></tr>
+      <tr><td>M5 变量列表 / 抽屉</td><td>行数：8；抽屉：True</td></tr>
+      <tr><td>邮件变量抽屉</td><td>True</td></tr>
+      <tr><td>变量启停</td><td>启用 → 停用；toast：已更新状态</td></tr>
+      <tr><td>对象变量抽屉</td><td>True</td></tr>
+      <tr><td>M2 弹窗按钮顺序</td><td>[&#x27;取消&#x27;, &#x27;创建并编辑&#x27;]</td></tr>
+      <tr><td>M2 toast</td><td>正在从 Mailchimp 同步模板（增量）…</td></tr>
+      <tr><td>远程变量抽屉 / M5 Tab / build</td><td>None / [&#x27;变量总览&#x27;, &#x27;邮件变量&#x27;, &#x27;对象变量&#x27;] / edm-2026-12-08-r21</td></tr>
+      <tr><td>远程 M1 Tab</td><td>[&#x27;编辑器&#x27;, &#x27;契约回执&#x27;, &#x27;变量管理&#x27;, &#x27;模板库&#x27;]</td></tr>
+      <tr><td>远程 M5 抽屉</td><td>True</td></tr>
+    </table>
+  </div>
+
+  <h2>2. 五处危险操作 confirm 文案</h2>
+  <div class="panel"><table><tr><th>操作</th><th>确认文案</th><th>截图</th></tr><tr><td>M2 归档</td><td><code>归档模板「G9L 上市发布邀请」？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/40-m2-confirm.png</td></tr><tr><td>M3 归档</td><td><code>归档人群「已退订黑名单（内部）」？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/41-m3-confirm.png</td></tr><tr><td>M4 删除</td><td><code>删除触发器「试驾取消 → 挽回邮件」？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/42-m4-confirm.png</td></tr><tr><td>邮件变量删除</td><td><code>删除变量 customer.firstName？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/43-variable-confirm.png</td></tr><tr><td>对象变量删除</td><td><code>删除对象变量 recipient.phone？</code></td><td>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/44-object-variable-confirm.png</td></tr></table></div>
+
+  <h2>3. 前后对比与关键交互截图</h2>
+  <div class="grid"><figure><img src="evidence-assets/10-before-m1.png" alt="M1 前"><figcaption>M1 前</figcaption></figure><figure><img src="evidence-assets/11-after-m1.png" alt="M1 后"><figcaption>M1 后</figcaption></figure><figure><img src="evidence-assets/12-before-m5.png" alt="M5 前"><figcaption>M5 前</figcaption></figure><figure><img src="evidence-assets/13-after-m5.png" alt="M5 后"><figcaption>M5 后</figcaption></figure><figure><img src="evidence-assets/13b-after-m5-drawer.png" alt="M5 变量抽屉"><figcaption>M5 变量抽屉</figcaption></figure><figure><img src="evidence-assets/20-before-variable-list.png" alt="变量列表（前）"><figcaption>变量列表（前）</figcaption></figure><figure><img src="evidence-assets/21-after-variable-drawer.png" alt="变量抽屉"><figcaption>变量抽屉</figcaption></figure><figure><img src="evidence-assets/22-after-variable-edit.png" alt="变量编辑"><figcaption>变量编辑</figcaption></figure><figure><img src="evidence-assets/23-after-variable-toggle.png" alt="变量启停"><figcaption>变量启停</figcaption></figure><figure><img src="evidence-assets/24-after-variable-delete-button.png" alt="变量删除按钮"><figcaption>变量删除按钮</figcaption></figure><figure><img src="evidence-assets/25-after-object-variable-drawer.png" alt="对象变量抽屉"><figcaption>对象变量抽屉</figcaption></figure><figure><img src="evidence-assets/26-after-object-variable-edit.png" alt="对象变量编辑"><figcaption>对象变量编辑</figcaption></figure><figure><img src="evidence-assets/27-after-m2-modal.png" alt="M2 新建弹窗"><figcaption>M2 新建弹窗</figcaption></figure><figure><img src="evidence-assets/28-after-m2-toast.png" alt="M2 toast"><figcaption>M2 toast</figcaption></figure><figure><img src="evidence-assets/29-after-m2-drawer.png" alt="M2 抽屉"><figcaption>M2 抽屉</figcaption></figure><figure><img src="evidence-assets/30-remote-variable-drawer.png" alt="远程变量抽屉"><figcaption>远程变量抽屉</figcaption></figure><figure><img src="evidence-assets/31-remote-m5-tabs.png" alt="远程 M5 Tab"><figcaption>远程 M5 Tab</figcaption></figure><figure><img src="evidence-assets/40-m2-confirm.png" alt="M2 归档确认"><figcaption>M2 归档确认</figcaption></figure><figure><img src="evidence-assets/41-m3-confirm.png" alt="M3 归档确认"><figcaption>M3 归档确认</figcaption></figure><figure><img src="evidence-assets/42-m4-confirm.png" alt="M4 删除确认"><figcaption>M4 删除确认</figcaption></figure><figure><img src="evidence-assets/43-variable-confirm.png" alt="邮件变量删除确认"><figcaption>邮件变量删除确认</figcaption></figure><figure><img src="evidence-assets/44-object-variable-confirm.png" alt="对象变量删除确认"><figcaption>对象变量删除确认</figcaption></figure></div>
+
+  <h2>4. 70 项断言原始 stdout（节选）</h2>
+  <div class="panel"><pre>run_at=2026-12-08 15:37:29 
+---- negative controls ----
+PASS NEGATIVE 错误高亮 -&gt; expected fail, caught=True
+PASS NEGATIVE 错误抽屉选择器 -&gt; expected fail, caught=True
+PASS NEGATIVE 错误 confirm 文案 -&gt; expected fail, caught=True
+negative total=3 caught=3
+total=88 passed=88 failed=0
+---- checks ----
+PASS m1-editor.html · 导航分组                                [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS m1-editor.html · 当前页高亮                               [&#x27;M1 编辑器&#x27;]
+PASS m1-editor.html · 面包屑                                 营销二期 / M1 编辑器 Demo · 真实嵌入 GrapesJS + MJML（BSD-3-Clause）
+PASS m1-editor.html · 无 JS 错误                             []
+PASS m2-template-asset.html · 导航分组                        [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS m2-template-asset.html · 当前页高亮                       [&#x27;M2 模板 / 素材&#x27;]
+PASS m2-template-asset.html · 面包屑                         营销二期 / M2 模板库 &amp; 素材库 Demo · 数据为 Mock，上传走预签名流程模拟
+PASS m2-template-asset.html · 无 JS 错误                     []
+PASS m3-segment.html · 导航分组                               [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS m3-segment.html · 当前页高亮                              [&#x27;M3 人群&#x27;]
+PASS m3-segment.html · 面包屑                                营销二期 / M3 人群 Segment Demo · 不实现计算引擎，人数为模拟估算
+PASS m3-segment.html · 无 JS 错误                            []
+PASS m4-trigger.html · 导航分组                               [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS m4-trigger.html · 当前页高亮                              [&#x27;M4 触发器&#x27;]
+PASS m4-trigger.html · 面包屑                                营销二期 / M4 事务邮件触发器 Demo · 不实现事件引擎，触发为模拟
+PASS m4-trigger.html · 无 JS 错误                            []
+PASS m5-variable.html · 导航分组                              [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS m5-variable.html · 当前页高亮                             [&#x27;M5 变量管理&#x27;]
+PASS m5-variable.html · 面包屑                               营销二期 / M5 变量管理
+PASS m5-variable.html · 无 JS 错误                           []
+PASS event-admin.html · 导航分组                              [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS event-admin.html · 当前页高亮                             [&#x27;事件管理&#x27;]
+PASS event-admin.html · 面包屑                               营销二期 / 触发器域 / 事件管理
+PASS event-admin.html · 无 JS 错误                           []
+PASS object-admin.html · 导航分组                             [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS object-admin.html · 当前页高亮                            [&#x27;对象管理&#x27;]
+PASS object-admin.html · 面包屑                              营销二期 / 触发器域 / 对象管理
+PASS object-admin.html · 无 JS 错误                          []
+PASS object-variable-admin.html · 导航分组                    [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS object-variable-admin.html · 当前页高亮                   [&#x27;对象变量&#x27;]
+PASS object-variable-admin.html · 面包屑                     营销二期 / 变量域 / 对象变量管理
+PASS object-variable-admin.html · 无 JS 错误                 []
+PASS object-status-admin.html · 导航分组                      [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS object-status-admin.html · 当前页高亮                     [&#x27;对象状态&#x27;]
+PASS object-status-admin.html · 面包屑                       营销二期 / 触发器域 / 对象状态定义
+PASS object-status-admin.html · 无 JS 错误                   []
+PASS variable-admin.html · 导航分组                           [&#x27;M1–M3&#x27;, &#x27;触发器域&#x27;, &#x27;变量域&#x27;]
+PASS variable-admin.html · 当前页高亮                          [&#x27;邮件变量&#x27;]
+PASS variable-admin.html · 面包屑                            营销二期 / 变量域 / 邮件变量
+PASS variable-admin.html · 无 JS 错误                        []
+PASS M1 Tab 骨架                                            [&#x27;编辑器&#x27;, &#x27;契约回执&#x27;, &#x27;变量管理&#x27;, &#x27;模板库&#x27;]
+PASS M1 只有一套导航                                            rail=1, topbar=1
+PASS M1 topbar 为编辑器工具栏                                    保存/变量按钮存在
+PASS M5 变量清单存在                                            rows=8
+PASS M5 卡片入口已移除                                           entry=0
+PASS M5 行点击打开抽屉                                           #m5Drawer.open
+PASS M5 抽屉含变量详情                                           key
+customer.firstName
+名称
+客户名
+变量集
+营销 / 事务
+类型
+TEXT
+必填
+是
+示例值
+A
+PASS m2-template-asset.html · 行点击打开抽屉                     #drawer
+PASS m2-template-asset.html · 抽屉关闭                        
+PASS m3-segment.html · 行点击打开抽屉                            #drawer
+PASS m3-segment.html · 抽屉关闭                               
+PASS m4-trigger.html · 行点击打开抽屉                            #drawer
+PASS m4-trigger.html · 抽屉关闭                               
+PASS variable-admin.html · 行点击打开抽屉                        #varDrawer
+PASS variable-admin.html · 抽屉关闭                           
+PASS object-variable-admin.html · 行点击打开抽屉                 #objDrawer
+PASS object-variable-admin.html · 抽屉关闭                    
+PASS m2-template-asset.html · 弹窗按钮顺序                      [&#x27;取消&#x27;, &#x27;创建并编辑&#x27;]
+PASS m3-segment.html · 弹窗按钮顺序                             [&#x27;取消&#x27;, &#x27;确认保存&#x27;]
+PASS variable-admin.html · 弹窗按钮顺序                         [&#x27;取消&#x27;, &#x27;保存&#x27;]
+PASS object-variable-admin.html · 弹窗按钮顺序                  [&#x27;取消&#x27;, &#x27;保存&#x27;]
+PASS m2-template-asset.html · toast 出现                    正在从 Mailchimp 同步模板（增量）…
+PASS m2-template-asset.html · toast 消失                    
+PASS variable-admin.html · toast 出现                       已调用 GET /api/variables/merge-tags
+PASS variable-admin.html · toast 消失                       
+PASS M2 状态 pill                                           ● 已发布 2 处引用 ● 草稿 ● 已发布 1 处引用 ● 已发布 1 处引用 ● 已归档 ● 已发布 1 处引用
+PASS 邮件变量状态 pill                                          营销变量 事务变量 TEXT 启用 营销变量 事务变量 TEXT 启用 营销变量 TEXT 启用 营销变量 MONEY · EUR 启用 营销变量 DATE 停用
+PASS m2-template-asset.html · 空态                          没有匹配的模板
+PASS m3-segment.html · 空态                                 没有匹配的人群
+PASS m4-trigger.html · 空态                                 没有匹配的触发器
+PASS variable-admin.html · 空态                             当前变量集没有匹配的变量
+PASS M2 归档二次确认                                            custom confirm visible
+PASS M2 归档二次确认 · 文案                                       归档模板「G9L 上市发布邀请」？
+PASS M2 归档二次确认 · 取消关闭                                     closed
+PASS M3 归档二次确认                                            custom confirm visible
+PASS M3 归档二次确认 · 文案                                       归档人群「已退订黑名单（内部）」？
+PASS M3 归档二次确认 · 取消关闭                                     closed
+PASS M4 删除二次确认                                            custom confirm visible
+PASS M4 删除二次确认 · 文案                                       删除触发器「试驾取消 → 挽回邮件」？
+PASS M4 删除二次确认 · 取消关闭                                     closed
+PASS 邮件变量删除二次确认                                           custom confirm visible
+PASS 邮件变量删除二次确认 · 文案                                      删除变量 customer.firstName？
+PASS 邮件变量删除二次确认 · 取消关闭                                    closed
+PASS 对象变量删除二次确认                                           custom confirm visible
+PASS 对象变量删除二次确认 · 文案                                      删除对象变量 recipient.phone？
+PASS 对象变量删除二次确认 · 取消关闭                                    closed
+PASS M5 模块 Tab                                            [&#x27;变量总览&#x27;, &#x27;邮件变量&#x27;, &#x27;对象变量&#x27;]
+PASS 失败注入断言可被捕获                                           caught=3/3
+---- failures ----
+JSON: /root/workspace/edm/docs/phase2-m1-m4/24-interaction-spec.json
+</pre></div>
+
+  <h2>5. git / 公网 / 语法校验原始输出</h2>
+  <div class="panel"><h3>git show --stat 8564070</h3><pre>8564070 feat(营销二期原型)：变量管理列表+抽屉、统一确认与交互断言、构建指纹r19
+ edm-phase2/download/edm-phase2-prototypes.zip | Bin 6828880 -&gt; 6830522 bytes
+ edm-phase2/event-admin.html                   |   2 +-
+ edm-phase2/index.html                         |   2 +-
+ edm-phase2/m2-template-asset.html             |   1 +
+ edm-phase2/m3-segment.html                    |   1 +
+ edm-phase2/m4-trigger.html                    |   3 +-
+ edm-phase2/m5-variable.html                   |   9 +++-
+ edm-phase2/object-admin.html                  |   2 +-
+ edm-phase2/object-status-admin.html           |   2 +-
+ edm-phase2/object-variable-admin.html         |  61 +++++++++++++++++++++++---
+ edm-phase2/variable-admin.html                |  53 ++++++++++++++++++++--
+ 11 files changed, 120 insertions(+), 16 deletions(-)
+</pre></div>
+  <div class="panel"><h3>curl -I + SHA256</h3><pre># remote curl -I (r19)
+--- m1-editor
+HTTP/2 200 
+date: Tue, 08 Dec 2026 07:22:21 GMT
+content-type: text/html; charset=utf-8
+nel: {&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}
+server: cloudflare
+--- m2-template-asset
+HTTP/2 200 
+date: Tue, 08 Dec 2026 07:22:21 GMT
+content-type: text/html; charset=utf-8
+nel: {&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}
+server: cloudflare
+--- m3-segment
+HTTP/2 200 
+date: Tue, 08 Dec 2026 07:22:21 GMT
+content-type: text/html; charset=utf-8
+nel: {&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}
+server: cloudflare
+--- m4-trigger
+HTTP/2 200 
+date: Tue, 08 Dec 2026 07:22:22 GMT
+content-type: text/html; charset=utf-8
+nel: {&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}
+server: cloudflare
+--- m5-variable
+HTTP/2 200 
+date: Tue, 08 Dec 2026 07:22:22 GMT
+content-type: text/html; charset=utf-8
+nel: {&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}
+server: cloudflare
+--- variable-admin
+HTTP/2 200 
+date: Tue, 08 Dec 2026 07:22:22 GMT
+content-type: text/html; charset=utf-8
+nel: {&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}
+server: cloudflare
+--- object-variable-admin
+HTTP/2 200 
+date: Tue, 08 Dec 2026 07:22:23 GMT
+content-type: text/html; charset=utf-8
+nel: {&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}
+server: cloudflare
+--- ui-shell.js
+HTTP/2 200 
+date: Tue, 08 Dec 2026 07:22:23 GMT
+content-type: application/javascript; charset=utf-8
+report-to: {&quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800,&quot;endpoints&quot;:[{&quot;url&quot;:&quot;https://a.nel.cloudflare.com/report/v4?s=PEUet5Utc6or5HU7HAQB0U4XQOd62S5EMr0%2Fs553iISjpx%2BrOV6YzckHo4LnVWEp%2BLGpRGbjU5zXCQaMJXD8BS1kZ3bVES%2F3Fnes6yQeKVKULJmAtyZ%2FtQ9qG1vLFOIkBZ2eyw%3D%3D&quot;}]}
+server: cloudflare
+
+# downloaded HTML SHA256
+m1-editor                d7773c1fb695387e6f114466291bf8dcc01ab21fe4ebe7819edda55bfcb3bcea
+m2-template-asset        a6c8c5d7d49171d18aebe541688fe609f9ab8b535e9eabe0c8b1ef4ea7a7e0a0
+m3-segment               94c4bf97b5591d98c753641e2427538e0af61ae0d94dd4522f7230f74f716e17
+m4-trigger               2fa077050b10abb0d293029749ee14eb6928aa9feeeb90c6a3dd7e7558b22325
+m5-variable              c15b8e0f66d6832b32c9d13d025c78358e307ff4fe6978531228c7466294ca6a
+variable-admin           572d7b292b5c80fa4c019b930d898240219e2704341e64bf6f3edb41591db6d0
+object-variable-admin    adc7883608715d6700eaf2c4cf3a16b4a0fcea425dd8a7037209bbd19dda83dc
+</pre></div>
+  <div class="panel"><h3>注入事故 before/after</h3><pre># 注入事故语法校验复现（before/after）
+
+## [BEFORE] 跨行单引号字符串（复现）
+     1	function buildHtml(){
+     2	  return &#x27;&lt;/table&gt;
+     3	&lt;/body&gt;&lt;/html&gt;&#x27;;
+     4	}
+/tmp/opencode/broken.js:2
+  return &#x27;&lt;/table&gt;
+         ^^^^^^^^^
+
+SyntaxError: Invalid or unexpected token
+    at wrapSafe (node:internal/modules/cjs/loader:1743:18)
+    at checkSyntax (node:internal/main/check_syntax:76:3)
+
+Node.js v24.14.0
+
+## [FIXED] 合并为单行
+     1	function buildHtml(){
+     2	  return &#x27;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;&#x27;;
+     3	}
+node --check: OK
+
+## [CURRENT] ui-shell.js
+ui-shell.js: OK
+
+## [CURRENT] 页面内联脚本（提取后 node --check）
+demo/m1-editor.html: OK
+demo/m2-template-asset.html: OK
+demo/m3-segment.html: OK
+demo/m4-trigger.html: OK
+demo/m5-variable.html: OK
+demo/variable-admin.html: OK
+demo/object-variable-admin.html: OK
+demo/object-admin.html: OK
+demo/object-status-admin.html: OK
+demo/event-admin.html: OK
+</pre></div>
+
+  <p class="sub">原始文件：<code>/root/workspace/edm/docs/phase2-m1-m4/evidence-round4/</code> · <code>27-round3-evidence.log</code></p>
+</div>
+</body>
+</html>

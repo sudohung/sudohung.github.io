@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r23" />
+<meta name="build" content="edm-2026-12-08-r24" />
 <title>M2 邮件变量 · 对象变量管理</title>
 <link rel="icon" href="data:," />
 <style>
@@ -306,10 +306,10 @@
     f.enabled=f.enabled?0:1; saveStore(); renderAll();
     toast(f.enabled?'已启用，绑定恢复可用':('已停用'+(f.refs>0?'；'+f.refs+' 条绑定标记 42046':'')));
   }
-  function deleteField(f){
+  async function deleteField(f){
     if(f.sys){toast('系统对象变量不可删除');return;}
     if(f.refs>0){toast('对象变量被绑定引用，不能删除（42043）');return;}
-    if(!confirm('删除对象变量 '+f.path+'？')) return;
+    if(!(await uiConfirm({title:'删除对象变量',message:'删除对象变量 '+f.path+'？',confirmText:'删除',danger:true}))) return;
     const o=obj(); o.fields=o.fields.filter(x=>x.path!==f.path); saveStore(); if(drawerPath===f.path) closeDrawer(); renderAll(); toast('已删除');
   }
   function renderAll(){renderObjects();renderRows(); if(drawerPath){ const o=obj(); const f=o.fields.find(x=>x.path===drawerPath); if(f) renderDrawer(); else closeDrawer(); }}
@@ -325,6 +325,7 @@
 })();
 </script>
 
+<script src="ui-confirm.js"></script>
 <script src="ui-shell.js"></script>
 </body>
 </html>

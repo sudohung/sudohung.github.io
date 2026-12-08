@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r23" />
+<meta name="build" content="edm-2026-12-08-r24" />
 <title>M4 · 事件触发事务邮件（PRD 原型）</title>
 <link rel="icon" href="data:," />
 <style>
@@ -670,10 +670,10 @@ CRM 侧建议：
     renderList(); openDetail(t.id); toast('已'+(t.status==='ENABLED'?'启用':'停用'),'ok');
   });
   $('#dEdit').addEventListener('click',()=>{ loadDraft(state.selected); $('#drawer').classList.remove('open'); switchTab('builder'); });
-  $('#dDelete').addEventListener('click',()=>{
+  $('#dDelete').addEventListener('click',async ()=>{
     const t=state.selected;
     if(t.actions.length && t.status==='ENABLED' && t.today>0){ toast('运行中的触发器请先停用','warn'); return; }
-    if(!confirm('删除触发器「'+t.name+'」？')) return;
+    if(!(await uiConfirm({title:'删除触发器',message:'删除触发器「'+t.name+'」？',confirmText:'删除',danger:true}))) return;
     state.triggers=state.triggers.filter(x=>x.id!==t.id); $('#drawer').classList.remove('open'); renderList(); toast('已删除','ok');
   });
 
@@ -1068,6 +1068,7 @@ CRM 侧建议：
   renderList(); renderLogs();
 })();
 </script>
+<script src="ui-confirm.js"></script>
 <script src="ui-shell.js"></script>
 </body>
 </html>
