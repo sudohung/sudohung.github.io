@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="build" content="edm-2026-12-08-r6" />
 <title>M4 · 事件触发事务邮件（PRD 原型）</title>
 <link rel="icon" href="data:," />
 <style>
@@ -789,6 +790,13 @@ CRM 侧建议：
     }
     const body=$('#bindBody'); body.innerHTML='';
     $('#bindTitle').textContent='对象变量绑定 · 动作#'+(idx+1)+' · '+title;
+    const snap={eventId:'evt:TEST_DRIVE:td_88:4:17',eventType:'STATUS_CHANGED',objectType:'TEST_DRIVE',objectId:'td_88',
+      status:{from:'2',to:'4',version:17},objectVariables:{'recipient.firstName':'Alex','recipient.lastName':'Chen',
+      'recipient.email':'alex@example.com','attributes.vehicleModel':'XPENG G6','attributes.storeName':'XPENG London',
+      'attributes.bookedTime':'2026-12-06 10:00','links.reportUrl':'https://xpeng.com/report/td_88'}};
+    const snapTitle=el('div','hint','事件快照（对象变量）'); snapTitle.style.marginBottom='4px'; body.appendChild(snapTitle);
+    const pre=el('pre','json',JSON.stringify(snap,null,2)); pre.style.maxHeight='150px'; pre.style.overflow='auto'; pre.style.fontSize='10px'; body.appendChild(pre);
+    const gap=el('div',''); gap.style.height='8px'; body.appendChild(gap);
     a.mapping=a.mapping||{};
     const defaults={'customer.firstName':'event.recipient.firstName','customer.lastName':'event.recipient.lastName','customer.email':'event.recipient.email',
       'testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','testDrive.bookedTime':'event.attributes.bookedTime',
