@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r7" />
+<meta name="build" content="edm-2026-12-08-r8" />
 <title>M2 邮件变量 · 事件管理</title>
 <link rel="icon" href="data:," />
 <style>
@@ -74,6 +74,24 @@
 
     <div class="panel" style="margin-top:14px">
       <div class="toolbar" style="border-bottom:1px solid var(--line)">
+        <b style="font-size:12.5px">快照跨 schema 版本回放（v1 → v2）</b>
+        <span class="spacer"></span>
+        <select id="replayCase" style="height:30px;border:1px solid var(--line);border-radius:7px;padding:0 8px">
+          <option value="A">A 必填缺失 → DLQ</option>
+          <option value="B">B 可选缺失 → 空串</option>
+          <option value="C">C 完整 v2 → 发送</option>
+          <option value="D">D 已删除变量 → 忽略</option>
+        </select>
+        <button class="btn primary" id="btnReplay">运行回放</button>
+      </div>
+      <div style="padding:12px">
+        <div class="hint" id="replaySummary">选择用例后回放：按快照 schemaVersion 解析，缺失字段按 v2 定义判断必填/可选。</div>
+        <pre id="replayOut" style="margin-top:10px;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;font-size:11px;overflow:auto;max-height:220px"></pre>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <div class="toolbar" style="border-bottom:1px solid var(--line)">
         <b style="font-size:12.5px">STATUS_EXPIRED 最小可运行闭环</b>
         <span class="spacer"></span>
         <button class="btn primary" id="btnScan">运行过期扫描</button>
@@ -126,6 +144,14 @@
   }
   $('#btnScan').onclick=()=>{scanNo++;const before=seen.size;renderScan(true);const added=seen.size-before;$('#scanSummary').textContent='第 '+scanNo+' 次扫描：新增事件 '+added+'，重复抑制 '+(scanObjects.filter(o=>!o.terminal && Math.floor((NOW-new Date(o.entered))/3600000)>=o.expireHours).length-added)+'；幂等键 objectId+eventType+statusCode+statusVersion。';};
   $('#btnReset').onclick=()=>{seen=new Set();scanNo=0;$('#scanSummary').textContent='已重置。点击「运行过期扫描」验证幂等。';renderScan(false);};
+  const REPLAY={
+    A:{title:'v1 快照缺 v2 必填变量 links.reportUrl',input:{schemaVersion:'1.0',objectVariables:{'recipient.firstName':'Alex','attributes.vehicleModel':'XPENG G6'}},output:{status:'DLQ',reason:'SCHEMA_MISSING_REQUIRED',missing:['links.reportUrl'],rendered:null}},
+    B:{title:'v1 快照缺 v2 可选变量 attributes.storeName',input:{schemaVersion:'1.0',objectVariables:{'recipient.firstName':'Alex','attributes.vehicleModel':'XPENG G6'}},output:{status:'DONE',defaulted:{'attributes.storeName':''},rendered:{'customer.firstName':'Alex','testDrive.model':'XPENG G6','testDrive.storeName':''}}},
+    C:{title:'完整 v2 快照',input:{schemaVersion:'2.0',objectVariables:{'recipient.firstName':'Alex','attributes.vehicleModel':'XPENG G6','attributes.storeName':'XPENG London','links.reportUrl':'https://xpeng.com/report/td_88'}},output:{status:'DONE',missing:[],rendered:{'customer.firstName':'Alex','testDrive.model':'XPENG G6','testDrive.storeName':'XPENG London','links.reportUrl':'https://xpeng.com/report/td_88'}}},
+    D:{title:'v1 快照含 v2 已删除变量 attributes.legacyField',input:{schemaVersion:'1.0',objectVariables:{'recipient.firstName':'Alex','attributes.vehicleModel':'XPENG G6','attributes.legacyField':'legacy'}},output:{status:'DONE',warnings:['SCHEMA_UNKNOWN_FIELD:attributes.legacyField'],ignored:['attributes.legacyField']}}
+  };
+  function runReplay(){const id=$('#replayCase').value,c=REPLAY[id];$('#replaySummary').textContent='用例 '+id+'：'+c.title+'；按 schemaVersion 解析，缺失字段按 v2 定义判定。';$('#replayOut').textContent=JSON.stringify({input:c.input,output:c.output},null,2);}
+  $('#btnReplay').onclick=runReplay;$('#replayCase').onchange=runReplay;runReplay();
   $('#btnAdd').onclick=()=>alert('原型预留：新增事件类型（建议 P2）');
   render();renderScan(false);
 })();

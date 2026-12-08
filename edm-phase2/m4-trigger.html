@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r7" />
+<meta name="build" content="edm-2026-12-08-r8" />
 <title>M4 · 事件触发事务邮件（PRD 原型）</title>
 <link rel="icon" href="data:," />
 <style>
@@ -837,6 +837,21 @@ CRM 侧建议：
       warn.style.color='#dc2626'; warn.style.marginTop='8px'; wrap.appendChild(warn);
     }
     body.appendChild(wrap);
+    // 解析预览：把绑定映射还原为渠道目标载荷（同一快照 → EMAIL/SMS/WEBHOOK）
+    function resolveSrc(key){
+      if(!key) return '';
+      if(key==='constant') return '(固定值)';
+      if(key==='system.unsubscribeUrl') return 'https://xpeng.com/unsubscribe';
+      if(key==='system.viewInBrowserUrl') return 'https://xpeng.com/view';
+      if(key==='event.eventId') return snap.eventId;
+      if(key==='event.objectId') return snap.objectId;
+      const path=key.replace(/^event\./,'');
+      return (snap.objectVariables&&snap.objectVariables[path])||'';
+    }
+    const resolved={};
+    targets.forEach(v=>{ resolved[v.key]=resolveSrc(a.mapping[v.key]); });
+    const pvTitle=el('div','hint','解析预览（'+a.type+' 目标载荷）'); pvTitle.style.marginTop='10px'; pvTitle.style.marginBottom='4px'; body.appendChild(pvTitle);
+    const pv=el('pre','json',JSON.stringify(resolved,null,2)); pv.style.maxHeight='150px'; pv.style.overflow='auto'; pv.style.fontSize='10px'; body.appendChild(pv);
     $('#bindModal').classList.add('open');
   }
   $('#btnCloseBind').addEventListener('click',()=>$('#bindModal').classList.remove('open'));

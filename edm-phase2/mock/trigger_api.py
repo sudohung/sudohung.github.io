@@ -48,6 +48,8 @@ WEBHOOK = {
 }
 
 ERRORS = {
+    "object-missing": (42040, "对象不存在或未注册"),
+    "path-duplicate": (42041, "对象变量路径重复"),
     "not-found": (42042, "对象变量不存在或已删除"),
     "delete-referenced": (42043, "对象变量被绑定引用，不能删除"),
     "type": (42044, "对象变量类型与目标变量不兼容"),
