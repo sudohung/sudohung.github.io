@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r6" />
+<meta name="build" content="edm-2026-12-08-r7" />
 <title>M2 邮件变量 · 对象变量管理</title>
 <link rel="icon" href="data:," />
 <style>
@@ -65,6 +65,8 @@
   label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
   .toast{position:fixed;right:22px;bottom:22px;background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
   .toast.on{opacity:1;transform:none}
+  .emptyhint{display:none;margin:8px 0 10px;padding:10px 12px;border:1px dashed #bfdbfe;background:#eff6ff;color:#1e40af;border-radius:8px;font-size:11.5px;line-height:1.6}
+  .emptyhint.on{display:block}
 </style>
 </head>
 <body>
@@ -98,6 +100,7 @@
       <div class="ph">对象变量定义 <span class="spacer"></span><span class="muted" id="objMeta"></span></div>
       <div class="pb">
         <div class="filters"><input id="q" placeholder="搜索对象变量路径/名称"/><select id="ftype"><option value="">全部类型</option><option>TEXT</option><option>URL</option><option>DATE</option><option>DATETIME</option><option>NUMBER</option><option>EMAIL</option><option>BOOLEAN</option></select></div>
+        <div class="emptyhint" id="emptyHint"></div>
         <table><thead><tr><th>对象变量路径</th><th>名称</th><th>类型</th><th>必填</th><th>示例</th><th>版本</th><th>状态</th><th>引用</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
         <div class="compat">
           <div style="font-weight:600;font-size:12px;margin-bottom:8px">绑定兼容性预览</div>
@@ -170,6 +173,10 @@
       ...SYSTEM.map(([p,t,r])=>({path:p,name:p,type:t,req:r,example:'',ver:'1.0',enabled:1,refs:0,sys:1})),
       {path:'attributes.quotationNo',name:'报价单号',type:'TEXT',req:1,example:'QT-2026-001',ver:'1.0',enabled:1,refs:0,sys:0},
       {path:'links.quotationUrl',name:'报价链接',type:'URL',req:0,example:'https://xpeng.com/qt/1',ver:'1.0',enabled:1,refs:0,sys:0}
+    ]},
+    {type:'CONTRACT',name:'合同',fields:[
+      ...SYSTEM.map(([p,t,r])=>({path:p,name:p,type:t,req:r,example:'',ver:'1.0',enabled:1,refs:0,sys:1}))
+      /* 原型空态：新对象尚未定义业务对象变量 */
     ]}
   ];
   let cur=0, edit=null;
@@ -183,6 +190,14 @@
     const o=obj(),q=($('#q').value||'').toLowerCase(),ft=$('#ftype').value;
     const list=o.fields.filter(f=>(!q||f.path.toLowerCase().includes(q)||f.name.includes(q))&&(!ft||f.type===ft)).sort((a,b)=>a.path.localeCompare(b.path));
     $('#objMeta').textContent=o.name+' · '+o.type;
+    const bizCount=o.fields.filter(f=>!f.sys).length;
+    const hint=$('#emptyHint');
+    if(bizCount===0){
+      hint.classList.add('on');
+      hint.innerHTML='该对象「'+o.name+'」暂无<b>业务对象变量</b>，触发器动作绑定时将无候选变量。<br/>请点击左上角 <b>+ 新增对象变量</b> 定义字段（如 <code>attributes.contractNo</code>）；绑定缺失必填目标将返回 <code>42047</code>，引用不存在路径返回 <code>42042</code>。';
+    }else{
+      hint.classList.remove('on'); hint.innerHTML='';
+    }
     $('#rows').innerHTML=list.map(f=>`<tr>
       <td><code>${f.path}</code>${f.sys?' <span class="muted">系统</span>':''}</td><td>${f.name}</td>
       <td><span class="pill ${f.type}">${f.type}</span></td><td>${f.req?'是':'否'}</td>
@@ -191,8 +206,8 @@
       <td><div style="display:flex;gap:4px"><button class="iconbtn" data-edit="${f.path}">✎</button><button class="iconbtn" data-toggle="${f.path}">${f.enabled?'⏸':'▶'}</button><button class="iconbtn" data-del="${f.path}">×</button></div></td>
     </tr>`).join('')||'<tr><td colspan="9" class="muted">无对象变量</td></tr>';
     $$('[data-edit]').forEach(b=>b.onclick=()=>openField(o.fields.find(f=>f.path===b.dataset.edit)));
-    $$('[data-toggle]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.toggle);f.enabled=f.enabled?0:1;renderAll();toast('已'+(f.enabled?'启用':'停用'));});
-    $$('[data-del]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.del);if(f.sys){toast('系统对象变量不能删除');return;}if(f.refs>0){toast('对象变量被绑定引用，不能删除');return;}o.fields=o.fields.filter(x=>x.path!==f.path);renderAll();toast('已删除');});
+    $$('[data-toggle]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.toggle);if(f.sys){toast('系统对象变量不可停用');return;}f.enabled=f.enabled?0:1;renderAll();toast(f.enabled?'已启用，绑定恢复可用':('已停用'+(f.refs>0?'；'+f.refs+' 条绑定标记 42046':'')));});
+    $$('[data-del]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.del);if(f.sys){toast('系统对象变量不可删除');return;}if(f.refs>0){toast('对象变量被绑定引用，不能删除（42043）');return;}o.fields=o.fields.filter(x=>x.path!==f.path);renderAll();toast('已删除');});
     renderCompat();
   }
   function renderCompat(){
