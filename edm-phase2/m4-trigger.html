@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r10" />
+<meta name="build" content="edm-2026-12-08-r11" />
 <title>M4 · 事件触发事务邮件（PRD 原型）</title>
 <link rel="icon" href="data:," />
 <style>
@@ -216,9 +216,10 @@
               <div class="formgrid">
                 <div class="full"><label>触发器名称</label><input type="text" id="bName" placeholder="如：试驾完成 → 感谢信" /></div>
                 <div><label>对象</label><select id="bObject"></select></div>
-                <div><label>事件类型（属于触发器定义）</label><select id="bEvent"><option value="STATUS_CHANGED">状态变更（STATUS_CHANGED）</option><option value="STATUS_EXPIRED">状态过期（STATUS_EXPIRED）</option></select></div>
-                <div class="full"><label>从状态（可多选）</label><div class="chips" id="bFrom"></div></div>
-                <div class="full"><label>到状态（单选）</label><div class="chips" id="bTo"></div></div>
+                <div><label>事件类型（属于触发器定义）</label><select id="bEvent"><option value="STATUS_CHANGED">状态变更（STATUS_CHANGED）</option><option value="STATUS_EXPIRED">状态过期（STATUS_EXPIRED）</option><option value="LINK_CLICKED">用户点击链接（LINK_CLICKED）</option></select></div>
+                <div class="full" id="fromWrap"><label>从状态（可多选）</label><div class="chips" id="bFrom"></div></div>
+                <div class="full" id="toWrap"><label>到状态（单选）</label><div class="chips" id="bTo"></div></div>
+                <div class="full" id="linkCondWrap" style="display:none"><label>点击链接条件（linkUrl 或 linkAlias）</label><input type="text" id="bLink" placeholder="https://xpeng.com/report/... 或 report" /></div>
               </div>
               <div class="hint" style="margin-top:8px">事件属于触发器定义，在此选择；事件类型在「事件管理」维护，不归属对象管理。状态值：<a href="object-status-admin.html">对象状态定义</a> · 对象变量：<a href="object-variable-admin.html">对象变量管理</a> · 事件：<a href="event-admin.html">事件管理</a></div>
             </div>
@@ -504,6 +505,24 @@ CRM 侧建议：
     ['system.viewInBrowserUrl','系统·浏览器打开','URL']
   ];
 
+  /* ---------- 对象变量共享数据源（与 object-variable-admin 联动） ---------- */
+  const OV_STORE_KEY='edm.objectVariables.v1';
+  function readObjectVariableStore(){
+    try{ const raw=localStorage.getItem(OV_STORE_KEY); if(!raw) return null; const d=JSON.parse(raw); return Array.isArray(d)?d:null; }catch(e){ return null; }
+  }
+  function storedObject(objType){ const d=readObjectVariableStore(); return d?(d.find(o=>o.type===objType)||null):null; }
+  function objectFields(objType){
+    const o=storedObject(objType);
+    if(o) return o.fields||[];
+    if(objType==='TEST_DRIVE') return Object.entries(window.OBJECT_VARIABLES||{}).map(([p,v])=>({path:p,name:p,type:v.type,enabled:1,example:v.sample||'',sys:0}));
+    return [];
+  }
+  function objectSources(objType){
+    const out=objectFields(objType).filter(f=>f.enabled).map(f=>['event.'+f.path, f.name+'（'+f.path+'）', f.type]);
+    out.push(['constant','固定值',''],['system.unsubscribeUrl','系统·退订链接','URL'],['system.viewInBrowserUrl','系统·浏览器打开','URL']);
+    return out;
+  }
+
   /* ---------- 数据 ---------- */
   const state={
     triggers:[
@@ -549,7 +568,7 @@ CRM 侧建议：
   function newDraft(){
     const nid='trg_'+Math.floor(3100+Math.random()*800);
     return {id:nid,name:'',code:nid,object:'TEST_DRIVE',from:[2],to:4,
-      status:'DISABLED',dedupe:'24h',freq:'1/24h',
+      status:'DISABLED',dedupe:'24h',freq:'1/24h',event:'STATUS_CHANGED',link:'',
       actions:[{type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','links.reportUrl':'event.links.reportUrl'}}],
       today:0,success:0};
   }
@@ -680,7 +699,9 @@ CRM 侧建议：
       const o=el('option',null,v.label+(v.p0?'':'（P1 待接）')); o.value=k; if(d.object===k)o.selected=true; ob.appendChild(o);
     });
     $('#bName').value=d.name;
+    $('#bEvent').value=d.event||'STATUS_CHANGED'; $('#bLink').value=d.link||'';
     $('#bDedupe').value=d.dedupe; $('#bFreq').value=d.freq;
+    toggleEventFields();
     renderStatusChips();
     renderActions();
     updatePreview();
@@ -709,7 +730,14 @@ CRM 侧建议：
     d.from=[def.statuses[0].v]; d.to=def.statuses[Math.min(1,def.statuses.length-1)].v;
     renderStatusChips(); updatePreview();
   });
-  $('#bEvent').addEventListener('change',updatePreview);
+  function toggleEventFields(){
+    const isClick=$('#bEvent').value==='LINK_CLICKED';
+    $('#fromWrap').style.display=isClick?'none':'';
+    $('#toWrap').style.display=isClick?'none':'';
+    $('#linkCondWrap').style.display=isClick?'':'none';
+  }
+  $('#bEvent').addEventListener('change',()=>{ state.draft.event=$('#bEvent').value; toggleEventFields(); updatePreview(); });
+  $('#bLink').addEventListener('input',()=>{ state.draft.link=$('#bLink').value; updatePreview(); });
   ['bDedupe','bFreq'].forEach(id=>{
     $('#'+id).addEventListener('input',()=>{ state.draft[id.replace('b','').replace(/^./,c=>c.toLowerCase())]=$('#'+id).value; updatePreview(); });
     $('#'+id).addEventListener('change',()=>{ state.draft[id.replace('b','').replace(/^./,c=>c.toLowerCase())]=$('#'+id).value; updatePreview(); });
@@ -791,9 +819,11 @@ CRM 侧建议：
     }
     const body=$('#bindBody'); body.innerHTML='';
     $('#bindTitle').textContent='对象变量绑定 · 动作#'+(idx+1)+' · '+title;
-    // 空态引导：新对象尚未定义业务对象变量时，动作无候选变量可绑定
-    const EMPTY_OBJECTS=['CONTRACT'];
-    if(EMPTY_OBJECTS.includes(state.draft.object)){
+    // 空态引导：共享 store 中该对象无启用业务变量时，动作无候选变量可绑定
+    const fields=objectFields(state.draft.object);
+    const stored=storedObject(state.draft.object);
+    const bizFields=fields.filter(f=>!f.sys && f.enabled);
+    if((stored && bizFields.length===0) || (!stored && state.draft.object==='CONTRACT')){
       const guide=el('div','bind-empty');
       guide.style.cssText='padding:14px 16px;border:1px dashed #f59e0b;background:#fffbeb;border-radius:10px;color:#92400e;line-height:1.8;font-size:12px';
       guide.innerHTML='<div style="font-weight:700;margin-bottom:6px">当前对象「'+OBJECTS[state.draft.object].label+'」尚未定义业务对象变量</div>'+
@@ -806,10 +836,13 @@ CRM 侧建议：
       $('#bindModal').classList.add('open');
       return;
     }
-    const snap={eventId:'evt:TEST_DRIVE:td_88:4:17',eventType:'STATUS_CHANGED',objectType:'TEST_DRIVE',objectId:'td_88',
+    const snap={eventId:'evt:TEST_DRIVE:td_88:4:17',eventType:state.draft.event||'STATUS_CHANGED',objectType:state.draft.object||'TEST_DRIVE',objectId:'td_88',
       status:{from:'2',to:'4',version:17},objectVariables:{'recipient.firstName':'Alex','recipient.lastName':'Chen',
       'recipient.email':'alex@example.com','attributes.vehicleModel':'XPENG G6','attributes.storeName':'XPENG London',
       'attributes.bookedTime':'2026-12-06 10:00','links.reportUrl':'https://xpeng.com/report/td_88'}};
+    fields.forEach(f=>{ if(f.example && snap.objectVariables[f.path]===undefined) snap.objectVariables[f.path]=f.example; });
+    const srcHint=el('div','hint', stored ? ('数据源：对象变量管理（共享 store，'+fields.length+' 个字段，启用业务变量 '+bizFields.length+' 个）') : '数据源：模板契约回退（未读取到共享 store）');
+    srcHint.style.marginBottom='6px'; body.appendChild(srcHint);
     const snapTitle=el('div','hint','事件快照（对象变量）'); snapTitle.style.marginBottom='4px'; body.appendChild(snapTitle);
     const pre=el('pre','json',JSON.stringify(snap,null,2)); pre.style.maxHeight='150px'; pre.style.overflow='auto'; pre.style.fontSize='10px'; body.appendChild(pre);
     const gap=el('div',''); gap.style.height='8px'; body.appendChild(gap);
@@ -819,24 +852,8 @@ CRM 侧建议：
       'links.reportUrl':'event.links.reportUrl','links.bookingUrl':'event.links.bookingUrl','links.confirmUrl':'event.links.confirmUrl',
       'eventId':'event.eventId','customerName':'event.recipient.firstName','vehicleModel':'event.attributes.vehicleModel','storeName':'event.attributes.storeName','reportUrl':'event.links.reportUrl'};
     const wrap=el('div','');
-    let incompatible=[];
-    targets.forEach(v=>{
-      const opts=SOURCES.filter(([k,l,st])=>typeCompatible(v.type,st));
-      if(!opts.some(([k])=>k===a.mapping[v.key])) a.mapping[v.key]=(defaults[v.key]&&opts.some(([k])=>k===defaults[v.key]))?defaults[v.key]:(opts[0]?opts[0][0]:'');
-      if(!a.mapping[v.key]) incompatible.push(v.key);
-      const row=el('div','maprow');
-      row.innerHTML='<code>'+v.key+'</code> <span class="hint">'+v.type+(v.required?' · 必填':' · 可选')+'</span><span class="arrow">←</span>';
-      const sel=el('select'); sel.style.flex='1';
-      if(!opts.length){const o=el('option',null,'无兼容对象变量');o.value='';sel.appendChild(o);}
-      opts.forEach(([k,l])=>{const o=el('option',null,l+'（'+k+'）');o.value=k;if(a.mapping[v.key]===k)o.selected=true;sel.appendChild(o);});
-      sel.addEventListener('change',()=>{a.mapping[v.key]=sel.value;updatePreview();});
-      row.appendChild(sel); wrap.appendChild(row);
-    });
-    if(incompatible.length){
-      const warn=el('div','hint','存在未绑定/无兼容对象变量的目标：'+incompatible.join(', '));
-      warn.style.color='#dc2626'; warn.style.marginTop='8px'; wrap.appendChild(warn);
-    }
-    body.appendChild(wrap);
+    const sources=objectSources(state.draft.object);
+    let incompatible=[], stale=[];
     // 解析预览：把绑定映射还原为渠道目标载荷（同一快照 → EMAIL/SMS/WEBHOOK）
     function resolveSrc(key){
       if(!key) return '';
@@ -845,13 +862,47 @@ CRM 侧建议：
       if(key==='system.viewInBrowserUrl') return 'https://xpeng.com/view';
       if(key==='event.eventId') return snap.eventId;
       if(key==='event.objectId') return snap.objectId;
+      if(key==='event.objectType') return snap.objectType;
+      if(key==='event.statusVersion') return snap.status.version;
+      if(key==='event.fromStatus') return snap.status.from;
+      if(key==='event.toStatus') return snap.status.to;
       const path=key.replace(/^event\./,'');
       return (snap.objectVariables&&snap.objectVariables[path])||'';
     }
     const resolved={};
-    targets.forEach(v=>{ resolved[v.key]=resolveSrc(a.mapping[v.key]); });
-    const pvTitle=el('div','hint','解析预览（'+a.type+' 目标载荷）'); pvTitle.style.marginTop='10px'; pvTitle.style.marginBottom='4px'; body.appendChild(pvTitle);
-    const pv=el('pre','json',JSON.stringify(resolved,null,2)); pv.style.maxHeight='150px'; pv.style.overflow='auto'; pv.style.fontSize='10px'; body.appendChild(pv);
+    const pvTitle=el('div','hint','解析预览（'+a.type+' 目标载荷）'); pvTitle.style.marginTop='10px'; pvTitle.style.marginBottom='4px';
+    const pv=el('pre','json','{}'); pv.style.maxHeight='150px'; pv.style.overflow='auto'; pv.style.fontSize='10px';
+    function renderResolved(){
+      Object.keys(resolved).forEach(k=>delete resolved[k]);
+      targets.forEach(v=>{ resolved[v.key]=resolveSrc(a.mapping[v.key]); });
+      pv.textContent=JSON.stringify(resolved,null,2);
+    }
+    targets.forEach(v=>{
+      const opts=sources.filter(([k,l,st])=>typeCompatible(v.type,st));
+      if(!opts.some(([k])=>k===a.mapping[v.key])){
+        if(a.mapping[v.key]) stale.push(v.key+' ← '+a.mapping[v.key]);
+        a.mapping[v.key]=(defaults[v.key]&&opts.some(([k])=>k===defaults[v.key]))?defaults[v.key]:(opts[0]?opts[0][0]:'');
+      }
+      if(!a.mapping[v.key]) incompatible.push(v.key);
+      const row=el('div','maprow');
+      row.innerHTML='<code>'+v.key+'</code> <span class="hint">'+v.type+(v.required?' · 必填':' · 可选')+'</span><span class="arrow">←</span>';
+      const sel=el('select'); sel.style.flex='1';
+      if(!opts.length){const o=el('option',null,'无兼容对象变量');o.value='';sel.appendChild(o);}
+      opts.forEach(([k,l])=>{const o=el('option',null,l+'（'+k+'）');o.value=k;if(a.mapping[v.key]===k)o.selected=true;sel.appendChild(o);});
+      sel.addEventListener('change',()=>{a.mapping[v.key]=sel.value;updatePreview();renderResolved();});
+      row.appendChild(sel); wrap.appendChild(row);
+    });
+    if(incompatible.length){
+      const warn=el('div','hint','存在未绑定/无兼容对象变量的目标：'+incompatible.join(', '));
+      warn.style.color='#dc2626'; warn.style.marginTop='8px'; wrap.appendChild(warn);
+    }
+    if(stale.length){
+      const warn=el('div','hint','原绑定对象变量已停用或删除（42046/42042），已重置为默认：'+stale.join(', '));
+      warn.style.color='#d97706'; warn.style.marginTop='8px'; wrap.appendChild(warn);
+    }
+    body.appendChild(wrap);
+    body.appendChild(pvTitle); body.appendChild(pv);
+    renderResolved();
     $('#bindModal').classList.add('open');
   }
   $('#btnCloseBind').addEventListener('click',()=>$('#bindModal').classList.remove('open'));

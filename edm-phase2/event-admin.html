@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r10" />
+<meta name="build" content="edm-2026-12-08-r11" />
 <title>M2 邮件变量 · 事件管理</title>
 <link rel="icon" href="data:," />
 <style>
@@ -123,7 +123,8 @@
   const $=s=>document.querySelector(s);
   const events=[
     {type:'STATUS_CHANGED',name:'状态变更',cond:'fromStatus → toStatus',config:'fromStatus、toStatus',scan:'事件即时；幂等 eventId + transition',enabled:1},
-    {type:'STATUS_EXPIRED',name:'状态过期',cond:'当前状态 + 停留时长 ≥ expireHours',config:'status、expireHours',scan:'每 10 分钟扫描；幂等 objectId + eventType + statusCode + statusVersion',enabled:1}
+    {type:'STATUS_EXPIRED',name:'状态过期',cond:'当前状态 + 停留时长 ≥ expireHours',config:'status、expireHours',scan:'每 10 分钟扫描；幂等 objectId + eventType + statusCode + statusVersion',enabled:1},
+    {type:'LINK_CLICKED',name:'用户点击链接',cond:'linkUrl 或 linkAlias 匹配',config:'linkUrl 或 linkAlias',scan:'点击回调即时；幂等 eventId；可选去重窗口 objectId + linkUrl',enabled:1}
   ];
   function render(){
     $('#rows').innerHTML=events.map((e,i)=>`<tr>
@@ -171,7 +172,9 @@
     {event:'STATUS_CHANGED',code:'trg_testdrive_complete',name:'试驾完成 → 感谢信',object:'TEST_DRIVE',cond:'2/6 → 4',enabled:1},
     {event:'STATUS_CHANGED',code:'trg_testdrive_reminder',name:'试驾预约 → 24h 提醒',object:'TEST_DRIVE',cond:'1 → 2',enabled:1},
     {event:'STATUS_CHANGED',code:'trg_lead_td_done_notify',name:'线索试驾完成 → 销售通知',object:'OPPORTUNITY',cond:'40 → 50',enabled:1},
-    {event:'STATUS_EXPIRED',code:'trg_status_expired',name:'状态过期 → 唤醒',object:'TEST_DRIVE',cond:'status=2, 24h',enabled:1}
+    {event:'STATUS_EXPIRED',code:'trg_status_expired',name:'状态过期 → 唤醒',object:'TEST_DRIVE',cond:'status=2, 24h',enabled:1},
+    {event:'LINK_CLICKED',code:'trg_link_click_report',name:'点击报告 → 销售跟进',object:'TEST_DRIVE',cond:'link=report',enabled:1},
+    {event:'LINK_CLICKED',code:'trg_link_click_nurture',name:'点击链接 → 培育邮件',object:'OPPORTUNITY',cond:'link=brochure',enabled:1}
   ];
   function renderRefs(){
     $('#refRows').innerHTML=REFS.map(r=>`<tr>

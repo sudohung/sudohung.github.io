@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <base href="/edm-phase2/" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="build" content="edm-2026-12-08-r10" />
+<meta name="build" content="edm-2026-12-08-r11" />
 <title>M2 邮件变量 · 对象变量管理</title>
 <link rel="icon" href="data:," />
 <style>
@@ -146,7 +146,7 @@
     ['eventId','TEXT',1],['objectType','TEXT',1],['objectId','TEXT',1],['fromStatus','TEXT',1],
     ['toStatus','TEXT',1],['statusVersion','NUMBER',1],['occurredAt','DATETIME',1],['locale','TEXT',0]
   ];
-  const objects=[
+  let objects=[
     {type:'TEST_DRIVE',name:'试驾',fields:[
       ...SYSTEM.map(([p,t,r])=>({path:p,name:p,type:t,req:r,example:'',ver:'1.0',enabled:1,refs:0,sys:1})),
       {path:'recipient.firstName',name:'客户名',type:'TEXT',req:1,example:'Alex',ver:'1.0',enabled:1,refs:5,sys:0},
@@ -185,6 +185,17 @@
       /* 原型空态：新对象尚未定义业务对象变量 */
     ]}
   ];
+  const STORE_KEY='edm.objectVariables.v1';
+  function saveStore(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(objects)); }catch(e){} }
+  function loadStore(){
+    try{
+      const raw=localStorage.getItem(STORE_KEY);
+      if(raw){ const data=JSON.parse(raw); if(Array.isArray(data)&&data.length){ objects=data; cur=Math.min(cur,objects.length-1); return true; } }
+    }catch(e){}
+    saveStore(); // 首次打开：用默认对象变量播种共享数据源
+    return false;
+  }
+  window.addEventListener('storage',e=>{ if(e.key===STORE_KEY){ loadStore(); renderAll(); } });
   let cur=0, edit=null;
   const obj=()=>objects[cur];
   function renderObjects(){
@@ -212,8 +223,8 @@
       <td><div style="display:flex;gap:4px"><button class="iconbtn" data-edit="${f.path}">✎</button><button class="iconbtn" data-toggle="${f.path}">${f.enabled?'⏸':'▶'}</button><button class="iconbtn" data-del="${f.path}">×</button></div></td>
     </tr>`).join('')||'<tr><td colspan="9" class="muted">无对象变量</td></tr>';
     $$('[data-edit]').forEach(b=>b.onclick=()=>openField(o.fields.find(f=>f.path===b.dataset.edit)));
-    $$('[data-toggle]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.toggle);if(f.sys){toast('系统对象变量不可停用');return;}f.enabled=f.enabled?0:1;renderAll();toast(f.enabled?'已启用，绑定恢复可用':('已停用'+(f.refs>0?'；'+f.refs+' 条绑定标记 42046':'')));});
-    $$('[data-del]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.del);if(f.sys){toast('系统对象变量不可删除');return;}if(f.refs>0){toast('对象变量被绑定引用，不能删除（42043）');return;}o.fields=o.fields.filter(x=>x.path!==f.path);renderAll();toast('已删除');});
+    $$('[data-toggle]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.toggle);if(f.sys){toast('系统对象变量不可停用');return;}f.enabled=f.enabled?0:1;saveStore();renderAll();toast(f.enabled?'已启用，绑定恢复可用':('已停用'+(f.refs>0?'；'+f.refs+' 条绑定标记 42046':'')));});
+    $$('[data-del]').forEach(b=>b.onclick=()=>{const f=o.fields.find(x=>x.path===b.dataset.del);if(f.sys){toast('系统对象变量不可删除');return;}if(f.refs>0){toast('对象变量被绑定引用，不能删除（42043）');return;}o.fields=o.fields.filter(x=>x.path!==f.path);saveStore();renderAll();toast('已删除');});
     renderCompat();
   }
   function renderCompat(){
@@ -252,12 +263,13 @@
     const o=obj();
     if(!edit&&o.fields.some(f=>f.path===path)){toast('对象变量路径已存在');return;}
     const row={path,name,type:$('#fType').value,req:+$('#fReq').value,example:$('#fExample').value.trim(),ver:$('#fVer').value.trim()||'1.0',enabled:edit?edit.enabled:1,refs:edit?edit.refs:0,desc:$('#fDesc').value.trim(),sys:0};
-    if(edit)Object.assign(edit,row);else o.fields.push(row);
+    if(edit)Object.assign(edit,row);else o.fields.push(row);saveStore();
     $('#modal').classList.remove('open');renderAll();toast('对象变量已保存');
   };
   function renderAll(){renderObjects();renderRows();}
   $('#q').oninput=renderRows;$('#ftype').onchange=renderRows;$('#varType').onchange=updateCompat;$('#fieldSel').onchange=updateCompat;
   const qp=new URLSearchParams(location.search).get("object");
+  loadStore();
   if(qp){const i=objects.findIndex(o=>o.type===qp);if(i>=0)cur=i;}
   renderAll();
 })();
