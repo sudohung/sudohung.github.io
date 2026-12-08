@@ -52,8 +52,66 @@
   .log{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.7;color:#94a3b8}
   .log .m{color:#93c5fd}.log .ok{color:#6ee7b7}.log .err{color:#fca5a5}
 </style>
+<style id="unified-theme">
+/* ===== 统一主题：对齐 m2-template-asset.html ===== */
+:root{--bg:#f1f5f9;--panel:#fff;--panel2:#f8fafc;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand2:#0284c7;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+.rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.rail .logo b{color:#fff;font-size:13px}
+.rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b;text-transform:uppercase}
+.rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+.rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+.rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+.rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:9px;align-items:center}
+.rail .avatar{width:26px;height:26px;border-radius:50%;background:#1e293b;display:grid;place-items:center;font-size:11px;color:#93c5fd}
+.rail .foot small{display:block;color:#64748b;font-size:10.5px}
+.wrap{flex:1;max-width:none;margin:0;padding:20px 22px;overflow:auto;min-width:0}
+.top .back,.top .links a{color:var(--muted)} .top .links a:hover{color:var(--brand)}
+.kicker{color:var(--brand)} h1{font-size:24px;color:var(--ink)} .sub{color:var(--muted)}
+h2{color:#334155;font-size:15px} h2:after{background:var(--line)}
+.badge{background:#fff;border-color:var(--line);color:var(--muted)}
+.badge.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.cards{grid-template-columns:repeat(4,1fr)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.kpi .k{color:var(--muted)} .kpi .v{color:var(--ink)}
+.panel,.box{background:#fff;border:1px solid var(--line);border-radius:10px}
+.toolbar{border-bottom:1px solid var(--line)}
+input,select{background:#fff;color:#334155;border-color:var(--line)}
+input:focus,select:focus{border-color:var(--brand)}
+.btn{background:#fff;color:#334155;border-color:var(--line)}
+.btn:hover{background:#f8fafc;border-color:#cbd5e1;color:#0f172a}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#1d4ed8}
+.btn.danger{color:var(--danger);border-color:#fecaca}
+.btn.ghost{background:transparent;color:#475569}
+table{min-width:920px} th,td{border-bottom:1px solid #f1f5f9;color:var(--ink)}
+th{background:#f8fafc;color:var(--muted)} tbody tr:hover{background:#f8fafc}
+code{background:#f1f5f9;color:#475569}
+.pill.on{background:#dcfce7;color:#166534} .pill.off{background:#e2e8f0;color:#475569} .pill.type{background:#eff6ff;color:#1d4ed8}
+.iconbtn{background:#fff;border-color:var(--line);color:#475569}
+.iconbtn:hover{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
+.box .bh,.mh,.mf{border-color:var(--line)} .box .bb{max-height:none}
+pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
+.log{color:#64748b} .log .m{color:#2563eb} .log .s{color:#16a34a} .log .e{color:#dc2626}
+.hint{color:var(--muted)} .modal{background:#fff;border-color:var(--line)}
+.modal-back{background:rgba(15,23,42,.35)} .toast{background:#0f172a;color:#fff}
+</style>
 </head>
 <body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">M4 触发器</a>
+  <a class="active" href="variable-admin.html">变量管理</a>
+  <a href="variable-api-demo.html">接口契约</a>
+  <div class="foot"><span class="avatar">EV</span><div><b style="color:#fff;font-size:12px">EDM 二期</b><small>style: m2-template-asset</small></div></div>
+</aside>
 <div class="wrap">
   <div class="top">
     <a class="back" href="index.html">← 返回原型总览</a>
@@ -85,9 +143,11 @@
           <tr><td><code>variable_code</code></td><td>变量编码，模板写作 <code>{{code}}</code></td><td>全局唯一；lowerCamel 点分；创建后不可改</td></tr>
           <tr><td><code>variable_name</code></td><td>变量名称</td><td>必填，≤128</td></tr>
           <tr><td><code>description</code></td><td>变量说明</td><td>≤500</td></tr>
-          <tr><td><code>value_type</code></td><td>TEXT / NUMBER / DATE / DATETIME / CURRENCY / BOOLEAN / URL / HTML</td><td>默认 TEXT</td></tr>
+          <tr><td><code>value_type</code></td><td>TEXT / URL / DATE / MONEY</td><td>默认 TEXT</td></tr>
+          <tr><td><code>is_required</code></td><td>0 可选 / 1 必填</td><td>默认 0</td></tr>
+          <tr><td><code>scope</code></td><td>本期固定 GLOBAL</td><td>默认 GLOBAL</td></tr>
           <tr><td><code>format_pattern</code></td><td>格式化模板，如 <code>yyyy-MM-dd</code>、<code>#,##0.00</code></td><td>≤64</td></tr>
-          <tr><td><code>currency_code</code></td><td>币种，如 EUR/GBP</td><td>CURRENCY 必填</td></tr>
+          <tr><td><code>currency_code</code></td><td>币种，如 EUR/GBP/USD/CNY</td><td>MONEY 必填</td></tr>
           <tr><td><code>sample_value</code></td><td>示例值（编辑/预览）</td><td>≤1000</td></tr>
           <tr><td><code>default_value</code></td><td>默认值（发送兜底）</td><td>≤1000</td></tr>
           <tr><td><code>enable_status</code></td><td>1 启用 / 0 停用</td><td>默认 1</td></tr>
@@ -164,7 +224,7 @@
 (function(){
   const $=(s)=>document.querySelector(s);
   const esc=(s)=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const TYPE=['TEXT','NUMBER','DATE','DATETIME','CURRENCY','BOOLEAN','URL','HTML'];
+  const TYPE=['TEXT','URL','DATE','MONEY'];
   const CODE_RE=/^[a-z][a-zA-Z0-9]*(\.[a-z][a-zA-Z0-9]*){0,3}$/;
   let seq=0, db=[], lastId=null;
 

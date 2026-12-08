@@ -77,8 +77,66 @@
   .toast>div.bad{border-color:#7f1d1d;background:#2a0a0a;color:#fecaca}
   .foot{margin-top:30px;color:#475569;font-size:11px}
 </style>
+<style id="unified-theme">
+/* ===== 统一主题：对齐 m2-template-asset.html ===== */
+:root{--bg:#f1f5f9;--panel:#fff;--panel2:#f8fafc;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand2:#0284c7;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+.rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.rail .logo b{color:#fff;font-size:13px}
+.rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b;text-transform:uppercase}
+.rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+.rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+.rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+.rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:9px;align-items:center}
+.rail .avatar{width:26px;height:26px;border-radius:50%;background:#1e293b;display:grid;place-items:center;font-size:11px;color:#93c5fd}
+.rail .foot small{display:block;color:#64748b;font-size:10.5px}
+.wrap{flex:1;max-width:none;margin:0;padding:20px 22px;overflow:auto;min-width:0}
+.top .back,.top .links a{color:var(--muted)} .top .links a:hover{color:var(--brand)}
+.kicker{color:var(--brand)} h1{font-size:24px;color:var(--ink)} .sub{color:var(--muted)}
+h2{color:#334155;font-size:15px} h2:after{background:var(--line)}
+.badge{background:#fff;border-color:var(--line);color:var(--muted)}
+.badge.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.cards{grid-template-columns:repeat(4,1fr)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.kpi .k{color:var(--muted)} .kpi .v{color:var(--ink)}
+.panel,.box{background:#fff;border:1px solid var(--line);border-radius:10px}
+.toolbar{border-bottom:1px solid var(--line)}
+input,select{background:#fff;color:#334155;border-color:var(--line)}
+input:focus,select:focus{border-color:var(--brand)}
+.btn{background:#fff;color:#334155;border-color:var(--line)}
+.btn:hover{background:#f8fafc;border-color:#cbd5e1;color:#0f172a}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#1d4ed8}
+.btn.danger{color:var(--danger);border-color:#fecaca}
+.btn.ghost{background:transparent;color:#475569}
+table{min-width:920px} th,td{border-bottom:1px solid #f1f5f9;color:var(--ink)}
+th{background:#f8fafc;color:var(--muted)} tbody tr:hover{background:#f8fafc}
+code{background:#f1f5f9;color:#475569}
+.pill.on{background:#dcfce7;color:#166534} .pill.off{background:#e2e8f0;color:#475569} .pill.type{background:#eff6ff;color:#1d4ed8}
+.iconbtn{background:#fff;border-color:var(--line);color:#475569}
+.iconbtn:hover{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
+.box .bh,.mh,.mf{border-color:var(--line)} .box .bb{max-height:none}
+pre{background:#f8fafc;border:1px solid var(--line);color:#334155}
+.log{color:#64748b} .log .m{color:#2563eb} .log .s{color:#16a34a} .log .e{color:#dc2626}
+.hint{color:var(--muted)} .modal{background:#fff;border-color:var(--line)}
+.modal-back{background:rgba(15,23,42,.35)} .toast{background:#0f172a;color:#fff}
+</style>
 </head>
 <body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">M4 触发器</a>
+  <a class="active" href="variable-admin.html">变量管理</a>
+  <a href="variable-api-demo.html">接口契约</a>
+  <div class="foot"><span class="avatar">EV</span><div><b style="color:#fff;font-size:12px">EDM 二期</b><small>style: m2-template-asset</small></div></div>
+</aside>
 <div class="wrap">
   <div class="top">
     <a class="back" href="index.html">← 返回原型总览</a>
@@ -119,8 +177,6 @@
       <div class="spacer"></div>
       <button class="btn" id="btnMergeTags">GET merge-tags</button>
       <button class="btn" id="btnReset">重置示例数据</button>
-      <a class="btn" href="editors/templatical-variable-demo/?v=20261207e" target="_blank" rel="noopener">在 Templatical 中试用 ↗</a>
-      <a class="btn" href="variable-api-demo.html" target="_blank" rel="noopener">接口契约原型 ↗</a>
       <button class="btn primary" id="btnAdd">+ 新增变量</button>
     </div>
     <div class="scroll">
@@ -133,7 +189,7 @@
       </table>
     </div>
     <div class="hint" style="padding:10px 14px 14px">
-      说明：这里模拟的是「变量字典」；编辑器只负责把启用变量加载成 Merge tag 并插入 <code>{{key}}</code>，不在这里编辑。新增变量后，点「在 Templatical 中试用」→「刷新变量」即可在编辑区选择。
+      说明：这里模拟的是「变量字典」；编辑器只负责把启用变量加载成 Merge tag 并插入 <code>{{key}}</code>，不在这里编辑。
     </div>
   </div>
 
@@ -161,11 +217,12 @@
         <div class="full"><label>key（点号命名，如 customer.firstName）</label><input id="fKey" placeholder="customer.firstName" /></div>
         <div><label>显示名 label</label><input id="fLabel" placeholder="客户名" /></div>
         <div><label>分组 group</label><input id="fGroup" placeholder="客户" /></div>
-        <div><label>类型 type</label><select id="fType"><option>text</option><option>number</option><option>currency</option><option>url</option><option>html</option><option>date</option></select></div>
+        <div><label>类型 type</label><select id="fType"><option>TEXT</option><option>URL</option><option>DATE</option><option>MONEY</option></select></div>
         <div><label>示例值 sample</label><input id="fSample" placeholder="Alex" /></div>
         <div class="full"><label>描述 description</label><input id="fDesc" placeholder="可选，给运营看的说明" /></div>
-        <div><label>业务线</label><input id="fBiz" placeholder="EU" value="EU" /></div>
-        <div><label>语言</label><select id="fLocale"><option>en-GB</option><option>de-DE</option><option>fr-FR</option><option>nl-NL</option><option>es-ES</option></select></div>
+        <div><label>默认值 default</label><input id="fDefault" placeholder="发送兜底值，可选" /></div>
+        <div><label>币种 currency（仅金额）</label><select id="fCurrency"><option value="">—</option><option>EUR</option><option>GBP</option><option>USD</option><option>CNY</option></select></div>
+        <div><label>作用域 scope</label><input value="GLOBAL（全局）" readonly /></div>
         <div class="check"><input type="checkbox" id="fRequired" checked /> 必填</div>
         <div class="check"><input type="checkbox" id="fActive" checked /> 启用</div>
       </div>
@@ -186,13 +243,14 @@
   let calls=0, editingKey=null;
 
   const SEED=[
-    {key:'customer.firstName',label:'客户名',group:'客户',type:'text',required:true,sample:'Alex',description:'收件人名字',bizLine:'EU',locale:'en-GB',status:'ACTIVE'},
-    {key:'customer.email',label:'客户邮箱',group:'客户',type:'text',required:true,sample:'alex@example.com',description:'收件人邮箱',bizLine:'EU',locale:'en-GB',status:'ACTIVE'},
-    {key:'testDrive.model',label:'车型',group:'试驾',type:'text',required:true,sample:'XPENG G6',description:'试驾车型',bizLine:'EU',locale:'en-GB',status:'ACTIVE'},
-    {key:'testDrive.storeName',label:'门店',group:'试驾',type:'text',required:false,sample:'XPENG London',description:'试驾门店',bizLine:'EU',locale:'en-GB',status:'ACTIVE'},
-    {key:'links.reportUrl',label:'报告链接',group:'链接',type:'url',required:true,sample:'https://xpeng.com/report/td_88',description:'试驾报告链接',bizLine:'EU',locale:'en-GB',status:'ACTIVE'},
-    {key:'promo.code',label:'活动码',group:'活动',type:'text',required:false,sample:'XPENG2026',description:'活动优惠码',bizLine:'EU',locale:'en-GB',status:'ACTIVE'},
-    {key:'promo.expire',label:'活动截止',group:'活动',type:'date',required:false,sample:'2026-12-31',description:'活动截止日期',bizLine:'EU',locale:'en-GB',status:'INACTIVE'}
+    {key:'customer.firstName',label:'客户名',group:'客户',type:'TEXT',required:true,sample:'Alex',description:'收件人名字',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
+    {key:'customer.email',label:'客户邮箱',group:'客户',type:'TEXT',required:true,sample:'alex@example.com',description:'收件人邮箱',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
+    {key:'testDrive.model',label:'车型',group:'试驾',type:'TEXT',required:true,sample:'XPENG G6',description:'试驾车型',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
+    {key:'testDrive.storeName',label:'门店',group:'试驾',type:'TEXT',required:false,sample:'XPENG London',description:'试驾门店',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
+    {key:'links.reportUrl',label:'报告链接',group:'链接',type:'URL',required:true,sample:'https://xpeng.com/report/td_88',description:'试驾报告链接',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
+    {key:'promo.code',label:'活动码',group:'活动',type:'TEXT',required:false,sample:'XPENG2026',description:'活动优惠码',scope:'GLOBAL',currency:'',defaultValue:'',status:'ACTIVE'},
+    {key:'promo.amount',label:'活动金额',group:'活动',type:'MONEY',required:false,sample:'1,299.00',description:'活动优惠金额',scope:'GLOBAL',currency:'EUR',defaultValue:'0.00',status:'ACTIVE'},
+    {key:'promo.expire',label:'活动截止',group:'活动',type:'DATE',required:false,sample:'2026-12-31',description:'活动截止日期',scope:'GLOBAL',currency:'',defaultValue:'',status:'INACTIVE'}
   ];
 
   function load(){
@@ -271,7 +329,7 @@
       tr.innerHTML='<td><code>'+esc(v.key)+'</code></td>'+
         '<td>'+esc(v.label)+'</td>'+
         '<td>'+esc(v.group||'—')+'</td>'+
-        '<td><span class="pill type">'+esc(v.type)+'</span></td>'+
+        '<td><span class="pill type">'+esc(v.type)+(v.type==='MONEY'&&v.currency?' · '+esc(v.currency):'')+'</span></td>'+
         '<td>'+(v.required?'✅':'—')+'</td>'+
         '<td style="color:#94a3b8">'+esc(v.sample||'—')+'</td>'+
         '<td><span class="pill '+(v.status==='ACTIVE'?'on':'off')+'">'+(v.status==='ACTIVE'?'启用':'停用')+'</span></td>'+
@@ -304,11 +362,11 @@
     $('#fKey').value=v?v.key:''; $('#fKey').disabled=!!v;
     $('#fLabel').value=v?v.label:'';
     $('#fGroup').value=v?v.group:'';
-    $('#fType').value=v?v.type:'text';
+    $('#fType').value=v?v.type:'TEXT';
     $('#fSample').value=v?v.sample:'';
     $('#fDesc').value=v?v.description:'';
-    $('#fBiz').value=v?v.bizLine:'EU';
-    $('#fLocale').value=v?v.locale:'en-GB';
+    $('#fDefault').value=v?(v.defaultValue||''):'';
+    $('#fCurrency').value=v?(v.currency||''):'';
     $('#fRequired').checked=v?!!v.required:true;
     $('#fActive').checked=v?v.status==='ACTIVE':true;
     $('#formError').textContent='';
@@ -319,8 +377,8 @@
   async function submit(){
     const payload={
       key:$('#fKey').value.trim(), label:$('#fLabel').value.trim(), group:$('#fGroup').value.trim(),
-      type:$('#fType').value, sample:$('#fSample').value.trim(), description:$('#fDesc').value.trim(),
-      bizLine:$('#fBiz').value.trim()||'EU', locale:$('#fLocale').value,
+      type:$('#fType').value, sample:$('#fSample').value.trim(), description:$('#fDesc').value.trim(), defaultValue:$('#fDefault').value.trim(), currency:$('#fCurrency').value,
+      scope:'GLOBAL',
       required:$('#fRequired').checked, status:$('#fActive').checked?'ACTIVE':'INACTIVE'
     };
     if(!payload.key||!payload.label){$('#formError').textContent='key 和 label 必填';return;}

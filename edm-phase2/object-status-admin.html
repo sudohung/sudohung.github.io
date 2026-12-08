@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 邮件变量 · 对象状态定义</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box} html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#64748b}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .toolbar{height:48px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.danger{color:var(--danger);border-color:#fecaca}
+  .btn.ghost{background:transparent}
+  .spacer{flex:1}
+  .muted{color:var(--muted);font-size:11px}
+  .body{flex:1;display:grid;grid-template-columns:240px 1fr;gap:12px;padding:12px;min-height:0}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  .ph{height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);font-weight:600;font-size:12.5px}
+  .pb{padding:12px;overflow:auto}
+  .obj{padding:9px 10px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .obj:hover{background:#f8fafc}.obj.on{background:#eff6ff;border:1px solid #bfdbfe}
+  .obj .nm{font-size:12.5px}.obj .cd{font-size:10px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+  .obj .cnt{margin-left:auto;font-size:10px;color:var(--brand);background:#eff6ff;border-radius:999px;padding:1px 6px}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:7px 9px;border-bottom:1px solid #f1f5f9;font-size:11.5px;text-align:left;vertical-align:middle}
+  th{background:#f8fafc;color:var(--muted);font-weight:600}
+  code{background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:11px}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700}
+  .pill.on{background:#dcfce7;color:#166534}.pill.off{background:#fef3c7;color:#92400e}.pill.term{background:#e2e8f0;color:#475569}
+  .chip{display:inline-block;padding:1px 6px;border-radius:5px;background:#eff6ff;color:#1d4ed8;font-size:10px;margin-right:4px}
+  .rowacts{display:flex;gap:4px}
+  .iconbtn{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:#475569}
+  .iconbtn:hover{background:#f1f5f9}
+  .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-back.open{display:flex}
+  .modal{width:min(680px,100%);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .mh,.mf{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .mf{border-bottom:0;border-top:1px solid var(--line);justify-content:flex-end}
+  .mb{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mb .full{grid-column:1/3}
+  .mb label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+  input,select{height:30px;width:100%;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:12px;background:#fff;outline:none}
+  input:focus,select:focus{border-color:var(--brand)}
+  .checks{display:flex;flex-wrap:wrap;gap:8px;border:1px solid var(--line);border-radius:6px;padding:8px;max-height:120px;overflow:auto}
+  .checks label{display:flex;align-items:center;gap:5px;margin:0;font-size:11.5px;color:#334155}
+  .checks input{width:auto;height:auto}
+  .preview{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+  .preview .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .preview select{width:200px}
+  .toast{position:fixed;right:22px;bottom:22px;background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+  .hint{font-size:11px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">M4 触发器</a>
+  <a href="trigger-admin.html">触发器模块</a>
+  <a href="event-field-admin.html">事件字段定义</a>
+  <a class="active" href="object-status-admin.html">对象状态定义</a>
+  <div class="foot">style: m2-template-asset</div>
+</aside>
+<div class="main">
+  <div class="crumb"><b>营销邮件</b><span>/</span><span>触发器</span><span>/</span><span>对象状态定义</span></div>
+  <div class="toolbar">
+    <button class="btn primary" id="btnAddObj">+ 新增对象</button>
+    <button class="btn" id="btnAddStatus">+ 新增状态</button>
+    <span class="spacer"></span>
+    <a class="btn ghost" href="trigger-admin.html">返回触发器模块</a> <a class="btn ghost" href="m4-trigger.html">去配置触发器</a>
+  </div>
+  <div class="body">
+    <aside class="panel">
+      <div class="ph">对象列表 <span class="spacer"></span><span class="muted" id="objCount"></span></div>
+      <div class="pb" id="objects"></div>
+    </aside>
+    <section class="panel">
+      <div class="ph">状态定义 <span class="spacer"></span><span class="muted" id="objMeta"></span></div>
+      <div class="pb">
+        <table><thead><tr><th>状态码</th><th>名称</th><th>终态</th><th>允许下一状态</th><th>状态</th><th>引用</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+        <div class="preview">
+          <div style="font-weight:600;font-size:12px;margin-bottom:8px">触发器配置预览</div>
+          <div class="row">
+            <span class="muted">status_from</span>
+            <div class="checks" id="fromChecks" style="flex:1;max-height:70px"></div>
+            <span class="muted">status_to</span>
+            <select id="toSelect"></select>
+          </div>
+          <div class="hint" id="previewHint">选择 from 后，to 只展示允许的下一状态。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-back" id="modal">
+  <div class="modal">
+    <div class="mh"><b id="modalTitle">新增状态</b><span class="spacer"></span><button class="btn ghost" id="btnClose">×</button></div>
+    <div class="mb">
+      <div id="statusFields" class="full" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><label>状态码 code</label><input id="fCode" placeholder="4"/></div>
+        <div><label>名称 name</label><input id="fName" placeholder="已完成"/></div>
+        <div><label>终态 terminal</label><select id="fTerminal"><option value="0">否</option><option value="1">是</option></select></div>
+        <div><label>排序 sort</label><input id="fSort" value="10"/></div>
+        <div class="full"><label>允许的下一状态（可多选）</label><div class="checks" id="fNext"></div></div>
+      </div>
+      <div id="objectFields" class="full" style="display:none;grid-template-columns:1fr 1fr;gap:10px">
+        <div><label>对象编码 objectType</label><input id="fObjType" placeholder="CONTRACT"/></div>
+        <div><label>对象名称</label><input id="fObjName" placeholder="合同"/></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn" id="btnCancel">取消</button><button class="btn primary" id="btnSave">保存</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1500);}
+  const objects=[
+    {type:'TEST_DRIVE',name:'试驾',statuses:[
+      {code:'1',name:'已预约',terminal:0,next:['2','5','7'],enabled:1,refs:0,sort:10},
+      {code:'2',name:'已确认',terminal:0,next:['4','5','7'],enabled:1,refs:3,sort:20},
+      {code:'6',name:'进行中',terminal:0,next:['4','5','7'],enabled:1,refs:1,sort:30},
+      {code:'4',name:'已完成',terminal:1,next:[],enabled:1,refs:5,sort:40},
+      {code:'5',name:'已取消',terminal:1,next:[],enabled:1,refs:0,sort:50},
+      {code:'7',name:'已逾期',terminal:1,next:[],enabled:1,refs:0,sort:60}
+    ]},
+    {type:'OPPORTUNITY',name:'商机',statuses:[
+      {code:'20',name:'阶段20',terminal:0,next:['30','40'],enabled:1,refs:0,sort:10},
+      {code:'30',name:'阶段30',terminal:0,next:['40','50'],enabled:1,refs:0,sort:20},
+      {code:'40',name:'阶段40',terminal:0,next:['50','60'],enabled:1,refs:0,sort:30},
+      {code:'50',name:'阶段50',terminal:0,next:['60','80','90'],enabled:1,refs:2,sort:40},
+      {code:'60',name:'阶段60',terminal:0,next:['80','90'],enabled:1,refs:0,sort:50},
+      {code:'80',name:'阶段80',terminal:1,next:[],enabled:1,refs:0,sort:60},
+      {code:'90',name:'阶段90',terminal:1,next:[],enabled:1,refs:0,sort:70}
+    ]},
+    {type:'CUSTOMER',name:'客户',statuses:[
+      {code:'0',name:'未订阅',terminal:0,next:['1'],enabled:1,refs:0,sort:10},
+      {code:'1',name:'已订阅',terminal:1,next:[],enabled:1,refs:1,sort:20}
+    ]},
+    {type:'ORDER',name:'订单',statuses:[
+      {code:'1',name:'待支付',terminal:0,next:['2','4'],enabled:1,refs:0,sort:10},
+      {code:'2',name:'已支付',terminal:0,next:['3','4'],enabled:1,refs:0,sort:20},
+      {code:'3',name:'已交付',terminal:1,next:[],enabled:1,refs:0,sort:30},
+      {code:'4',name:'已取消',terminal:1,next:[],enabled:1,refs:0,sort:40}
+    ]},
+    {type:'QUOTATION',name:'报价单',statuses:[
+      {code:'1',name:'草稿',terminal:0,next:['2'],enabled:1,refs:0,sort:10},
+      {code:'2',name:'已发送',terminal:0,next:['3','4'],enabled:1,refs:0,sort:20},
+      {code:'3',name:'已接受',terminal:1,next:[],enabled:1,refs:0,sort:30},
+      {code:'4',name:'已拒绝',terminal:1,next:[],enabled:1,refs:0,sort:40}
+    ]}
+  ];
+  let cur=0, edit=null, mode='status';
+  const obj=()=>objects[cur];
+
+  function renderObjects(){
+    $('#objects').innerHTML=objects.map((o,i)=>`<div class="obj ${i===cur?'on':''}" data-i="${i}"><div><div class="nm">${o.name}</div><div class="cd">${o.type}</div></div><span class="cnt">${o.statuses.length}</span></div>`).join('');
+    $('#objCount').textContent=objects.length+' 个';
+    $$('#objects .obj').forEach(el=>el.onclick=()=>{cur=+el.dataset.i;renderAll();});
+  }
+  function renderRows(){
+    const o=obj(); $('#objMeta').textContent=o.name+' · '+o.type;
+    $('#rows').innerHTML=o.statuses.sort((a,b)=>a.sort-b.sort).map(s=>`<tr>
+      <td><code>${s.code}</code></td><td>${s.name}</td>
+      <td>${s.terminal?'<span class="pill term">终态</span>':'否'}</td>
+      <td>${s.next.length?s.next.map(c=>`<span class="chip">${c}</span>`).join(''):'—'}</td>
+      <td><span class="pill ${s.enabled?'on':'off'}">${s.enabled?'启用':'停用'}</span></td>
+      <td>${s.refs||0}</td>
+      <td><div class="rowacts">
+        <button class="iconbtn" data-edit="${s.code}">✎</button>
+        <button class="iconbtn" data-toggle="${s.code}">${s.enabled?'⏸':'▶'}</button>
+        <button class="iconbtn" data-del="${s.code}">×</button>
+      </div></td></tr>`).join('');
+    $$('[data-edit]').forEach(b=>b.onclick=()=>openStatus(obj().statuses.find(s=>s.code===b.dataset.edit)));
+    $$('[data-toggle]').forEach(b=>b.onclick=()=>{const s=obj().statuses.find(x=>x.code===b.dataset.toggle);s.enabled=s.enabled?0:1;renderAll();toast('已'+(s.enabled?'启用':'停用')+' '+s.code);});
+    $$('[data-del]').forEach(b=>b.onclick=()=>{const s=obj().statuses.find(x=>x.code===b.dataset.del);if(s.refs>0){toast('状态被触发器引用，不能删除');return;}obj().statuses=obj().statuses.filter(x=>x.code!==s.code);renderAll();toast('已删除 '+s.code);});
+    renderPreview();
+  }
+  function renderPreview(){
+    const o=obj();
+    const enabled=o.statuses.filter(s=>s.enabled);
+    $('#fromChecks').innerHTML=enabled.map(s=>`<label><input type="checkbox" value="${s.code}"/> ${s.code} ${s.name}</label>`).join('')||'<span class="muted">无启用状态</span>';
+    function updateTo(){
+      const checked=$$('#fromChecks input:checked').map(i=>i.value);
+      let opts=[];
+      if(!checked.length) opts=enabled.filter(s=>!s.terminal);
+      else{const set=new Set();checked.forEach(c=>{const s=o.statuses.find(x=>x.code===c);if(s)s.next.forEach(n=>set.add(n));});opts=enabled.filter(s=>set.has(s.code));}
+      $('#toSelect').innerHTML=opts.map(s=>`<option value="${s.code}">${s.code} ${s.name}</option>`).join('')||'<option value="">无可用状态</option>';
+      $('#previewHint').textContent=checked.length?('from='+checked.join(',')+' → 可选 to='+(opts.map(s=>s.code).join(',')||'无')):'选择 from 后，to 只展示允许的下一状态。';
+    }
+    $$('#fromChecks input').forEach(i=>i.onchange=updateTo);
+    updateTo();
+  }
+  function renderAll(){renderObjects();renderRows();}
+
+  function openStatus(s){
+    mode='status';edit=s||null;
+    $('#modalTitle').textContent=s?'编辑状态':'新增状态';
+    $('#statusFields').style.display='grid';$('#objectFields').style.display='none';
+    $('#fCode').value=s?s.code:'';$('#fCode').disabled=!!s;
+    $('#fName').value=s?s.name:'';$('#fTerminal').value=s?(s.terminal?'1':'0'):'0';$('#fSort').value=s?s.sort:10;
+    const o=obj();
+    $('#fNext').innerHTML=o.statuses.filter(x=>x.code!==(s&&s.code)).map(x=>`<label><input type="checkbox" value="${x.code}" ${s&&s.next.includes(x.code)?'checked':''}/> ${x.code} ${x.name}</label>`).join('');
+    toggleTerminal();
+    $('#modal').classList.add('open');
+  }
+  function toggleTerminal(){
+    const term=$('#fTerminal').value==='1';
+    $$('#fNext input').forEach(i=>{i.disabled=term;if(term)i.checked=false;});
+    $('#fNext').style.opacity=term?.5:1;
+  }
+  $('#fTerminal').onchange=toggleTerminal;
+  $('#btnAddStatus').onclick=()=>openStatus(null);
+  $('#btnAddObj').onclick=()=>{
+    mode='object';edit=null;
+    $('#modalTitle').textContent='新增对象';
+    $('#statusFields').style.display='none';$('#objectFields').style.display='grid';
+    $('#fObjType').value='';$('#fObjName').value='';
+    $('#modal').classList.add('open');
+  };
+  $('#btnClose').onclick=$('#btnCancel').onclick=()=>$('#modal').classList.remove('open');
+  $('#btnSave').onclick=()=>{
+    if(mode==='object'){
+      const type=$('#fObjType').value.trim().toUpperCase(),name=$('#fObjName').value.trim();
+      if(!/^[A-Z][A-Z0-9_]{1,31}$/.test(type)){toast('对象编码不合法');return;}
+      if(objects.some(o=>o.type===type)){toast('对象已存在');return;}
+      if(!name){toast('对象名称不能为空');return;}
+      objects.push({type,name,statuses:[]});cur=objects.length-1;$('#modal').classList.remove('open');renderAll();toast('对象已新增');
+      return;
+    }
+    const code=$('#fCode').value.trim(),name=$('#fName').value.trim();
+    if(!code){toast('状态码不能为空');return;}
+    if(!name){toast('名称不能为空');return;}
+    const o=obj();
+    if(!edit&&o.statuses.some(s=>s.code===code)){toast('状态码已存在');return;}
+    const terminal=$('#fTerminal').value==='1';
+    const next=terminal?[]:$$('#fNext input:checked').map(i=>i.value);
+    if(terminal&&next.length){toast('终态不能配置下一状态');return;}
+    if(next.includes(code)){toast('不能指向自身');return;}
+    const row={code,name,terminal:terminal?1:0,next,enabled:edit?edit.enabled:1,refs:edit?edit.refs:0,sort:+$('#fSort').value||10};
+    if(edit){Object.assign(edit,row);}else{o.statuses.push(row);}
+    $('#modal').classList.remove('open');renderAll();toast('状态已保存');
+  };
+  renderAll();
+})();
+</script>
+</body>
+</html>

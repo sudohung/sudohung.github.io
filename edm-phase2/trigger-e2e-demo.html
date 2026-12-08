@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 邮件变量 · 触发器事务邮件端到端原型</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box} html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#64748b}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .toolbar{height:50px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.danger{color:var(--danger);border-color:#fecaca}
+  .spacer{flex:1}
+  .body{flex:1;display:grid;grid-template-columns:280px 1fr 360px;gap:12px;padding:12px;min-height:0}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  .ph{height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);font-weight:600;font-size:12.5px}
+  .pb{padding:12px;overflow:auto}
+  .sel{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:12px;background:#fff;width:100%}
+  .trg{border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:8px;cursor:pointer}
+  .trg.on{border-color:var(--brand);background:#eff6ff}
+  .trg b{font-size:12px}
+  .trg small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+  .tpl{margin-left:12px;margin-top:6px;padding:6px 8px;border-left:2px solid var(--line);font-size:11px;color:#475569;cursor:pointer}
+  .tpl.on{border-left-color:var(--brand);background:#f8fafc}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:6px 8px;border-bottom:1px solid #f1f5f9;font-size:11.5px;text-align:left;vertical-align:middle}
+  th{background:#f8fafc;color:var(--muted);font-weight:600}
+  select,input{height:26px;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:11px;background:#fff;outline:none;max-width:100%}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700}
+  .pill.ok{background:#dcfce7;color:#166534}.pill.bad{background:#fee2e2;color:#991b1b}.pill.warn{background:#fef3c7;color:#92400e}
+  .path{color:var(--muted);font-size:10.5px}
+  #out{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.65;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:150px}
+  .log{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.7;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:170px;overflow:auto;color:#475569}
+  .steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .step{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .step.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">M4 触发器</a>
+  <a href="variable-admin.html">变量管理</a>
+  <a href="variable-insert-demo.html">插入变量</a>
+  <a href="variable-render-demo.html">发送替换</a>
+  <a class="active" href="trigger-e2e-demo.html">事件→模板→发送</a>
+  <div class="foot">style: m2-template-asset</div>
+</aside>
+<div class="main">
+  <div class="crumb"><b>营销邮件</b><span>/</span><span>触发器</span><span>/</span><span>端到端配置</span></div>
+  <div class="toolbar">
+    <select class="sel" id="event" style="width:260px">
+      <option>TEST_DRIVE.COMPLETED（试驾完成）</option>
+      <option>OPPORTUNITY.STAGE_50（商机阶段 50）</option>
+    </select>
+    <button class="btn" id="btnValidate">校验配置</button>
+    <button class="btn primary" id="btnRun">模拟事件并发送</button>
+    <a class="btn ghost" href="object-status-admin.html" style="text-decoration:none">对象状态定义</a>
+    <span class="spacer"></span>
+    <button class="btn danger" data-case="missing">映射缺失</button>
+    <button class="btn" data-case="novars">模板无变量</button>
+    <button class="btn" data-case="extra">模板变量多余</button>
+  </div>
+  <div class="body">
+    <section class="panel">
+      <div class="ph">事件 → 触发器 → 模板</div>
+      <div class="pb" id="triggers"></div>
+    </section>
+    <section class="panel">
+      <div class="ph">EMAIL 动作 · 变量绑定 <span class="spacer"></span><span class="pill" id="mapState">待校验</span></div>
+      <div class="pb">
+        <div class="steps" id="steps">
+          <span class="step on">事件</span><span class="step on">触发器</span><span class="step on">模板</span><span class="step">映射</span><span class="step">替换</span><span class="step">发送</span><span class="step">回执</span>
+        </div>
+        <div style="font-size:11.5px;color:#475569;margin-bottom:4px" id="tplMeta"></div>
+        <div style="font-size:11px;color:#64748b;margin-bottom:8px">入口：左侧选中模板对应的 EMAIL 动作 →「变量绑定」</div>
+        <table><thead><tr><th>变量编码</th><th>来源类型</th><th>来源字段</th><th>必填</th><th>默认</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table>
+        <div id="err" style="margin-top:10px;font-size:12px"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph">执行结果 / 回执</div>
+      <div class="pb">
+        <div id="out"></div>
+        <div style="margin:12px 0 6px;color:#64748b;font-size:11px">执行日志</div>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const templates={
+    v4:{name:'试驾完成感谢信 v4',version:'ver_1001_4',locale:'en-GB',vars:[
+      {code:'customer.firstName',type:'TEXT',required:true},
+      {code:'testDrive.model',type:'TEXT',required:true},
+      {code:'links.reportUrl',type:'URL',required:true},
+      {code:'promo.amount',type:'MONEY',required:false,def:'0.00'}
+    ],html:'<p>Hi {{customer.firstName}}, your test drive of {{testDrive.model}} is confirmed.</p><p><a href="{{links.reportUrl}}">View report</a></p><p>Offer {{promo.amount}} EUR</p>'},
+    noVars:{name:'通用通知（无变量）',version:'ver_1002_1',locale:'en-GB',vars:[],html:'<p>Your request has been received. Thank you.</p>'},
+    extra:{name:'试驾完成感谢信 v5（含未映射变量）',version:'ver_1001_5',locale:'en-GB',vars:[
+      {code:'customer.firstName',type:'TEXT',required:true},
+      {code:'extra.unknown',type:'TEXT',required:true}
+    ],html:'<p>Hi {{customer.firstName}}, ref {{extra.unknown}}</p>'}
+  };
+  const triggers=[
+    {code:'trg_testdrive_complete_v1',name:'试驾完成 → 感谢信',priority:10,templates:['v4']},
+    {code:'trg_testdrive_complete_v2',name:'试驾完成 → 通用通知',priority:20,templates:['noVars']},
+    {code:'trg_testdrive_complete_v3',name:'试驾完成 → v5（异常样例）',priority:30,templates:['extra']}
+  ];
+  const defaultMap={
+    'customer.firstName':{src:'EVENT_FIELD',path:'recipient.firstName',required:true,def:''},
+    'testDrive.model':{src:'EVENT_FIELD',path:'attributes.vehicleModel',required:true,def:''},
+    'links.reportUrl':{src:'EVENT_FIELD',path:'links.reportUrl',required:true,def:''},
+    'promo.amount':{src:'EVENT_FIELD',path:'attributes.amount',required:false,def:'0.00'},
+    'extra.unknown':{src:'',path:'',required:true,def:''}
+  };
+  let curTrigger=0, curTpl='v4', mapping={}, scenario='ok';
+  function resetMapping(){mapping=JSON.parse(JSON.stringify(defaultMap));}
+  function eventPayload(){
+    return {recipient:{firstName:'Alex',email:'alex@example.com'},attributes:{vehicleModel:'XPENG G6',amount:'1299'},links:{reportUrl:'https://xpeng.com/report/td_88'},locale:'en-GB'};
+  }
+  function renderTriggers(){
+    $('#triggers').innerHTML=triggers.map((t,i)=>`
+      <div class="trg ${i===curTrigger?'on':''}" data-i="${i}"><b>${t.name}</b><small>${t.code} · priority ${t.priority} · 无条件下过滤</small>
+      ${t.templates.map(k=>`<div class="tpl ${k===curTpl&&i===curTrigger?'on':''}" data-t="${k}" data-i="${i}">${templates[k].name} · ${templates[k].version}</div>`).join('')}</div>`).join('');
+    document.querySelectorAll('.trg').forEach(el=>el.onclick=()=>{curTrigger=+el.dataset.i;curTpl=triggers[curTrigger].templates[0];resetMapping();draw();});
+    document.querySelectorAll('.tpl').forEach(el=>el.onclick=e=>{e.stopPropagation();curTrigger=+el.dataset.i;curTpl=el.dataset.t;resetMapping();draw();});
+  }
+  function draw(){
+    const t=triggers[curTrigger], tpl=templates[curTpl];
+    $('#tplMeta').innerHTML=`模板：<b>${tpl.name}</b> · ${tpl.version} · locale ${tpl.locale} · 变量 ${tpl.vars.length} 个`;
+    if(!tpl.vars.length){$('#rows').innerHTML='<tr><td colspan="6" class="path">模板无变量，无需映射</td></tr>';}
+    else{
+      $('#rows').innerHTML=tpl.vars.map(v=>{
+        const m=mapping[v.code]||{src:'',path:'',required:v.required,def:''};
+        return `<tr><td><code>${v.code}</code><div class="path">${v.type}</div></td>
+          <td><select data-k="${v.code}" data-f="src"><option value="">未配置</option><option ${m.src==='EVENT_FIELD'?'selected':''}>EVENT_FIELD</option><option ${m.src==='CONSTANT'?'selected':''}>CONSTANT</option><option ${m.src==='SYSTEM'?'selected':''}>SYSTEM</option></select></td>
+          <td><input data-k="${v.code}" data-f="path" value="${m.path||''}" placeholder="recipient.firstName"/></td>
+          <td>${v.required?'<span class="pill bad">必填</span>':'<span class="pill">可选</span>'}</td>
+          <td><input data-k="${v.code}" data-f="def" value="${m.def||''}" style="width:70px"/></td>
+          <td class="st" data-k="${v.code}">—</td></tr>`;
+      }).join('');
+      document.querySelectorAll('#rows select,#rows input').forEach(el=>el.onchange=el.oninput=()=>{
+        const k=el.dataset.k,f=el.dataset.f;mapping[k]=mapping[k]||{};mapping[k][f]=el.value;
+      });
+    }
+    $('#mapState').textContent='待校验';$('#mapState').className='pill';
+    $('#err').innerHTML='';$('#out').textContent='';$('#log').textContent='';
+  }
+  function validate(){
+    const tpl=templates[curTpl]; const errs=[]; const warns=[];
+    if(!tpl.vars.length) return {errs,warns:['模板无变量，跳过映射']};
+    tpl.vars.forEach(v=>{
+      const m=mapping[v.code]||{};
+      if(!m.src||!m.path){ if(v.required) errs.push('变量 '+v.code+' 未配置映射'); }
+      if(m.src==='EVENT_FIELD' && m.path && getPath(eventPayload(),m.path)===undefined && v.required) errs.push('来源字段不存在：'+m.path);
+    });
+    Object.keys(mapping).forEach(k=>{if(!tpl.vars.find(v=>v.code===k)) warns.push('映射多余：'+k+'（已忽略）');});
+    return {errs,warns};
+  }
+  function getPath(o,p){return p.split('.').reduce((a,k)=>(a==null?undefined:a[k]),o);}
+  function run(){
+    const tpl=templates[curTpl]; const {errs,warns}=validate(); const ev=eventPayload();
+    const st=$('#mapState');
+    if(errs.length){st.textContent='校验失败';st.className='pill bad';$('#err').innerHTML='<span style="color:#dc2626">'+errs.join('；')+'</span>';$('#out').textContent='已阻断发送（未进入渲染）';$('#log').textContent=JSON.stringify({event_id:'evt:TEST_DRIVE:td_88:4:17',trigger_code:triggers[curTrigger].code,template_version_id:tpl.version,error_code:42103,error_msg:errs[0],stage:'VALIDATE',blocked:true},null,2);return;}
+    let html=tpl.html, missing=[];
+    html=html.replace(/\{\{([^}]*)\}\}/g,(m,code)=>{
+      const v=tpl.vars.find(x=>x.code===code); const mm=mapping[code];
+      let val=mm&&mm.path?getPath(ev,mm.path):mm?mm.def:undefined;
+      if(val===undefined||val===''){ if(v&&v.required){missing.push(code);return m;} val=(v&&v.def)||''; }
+      if(v&&v.type==='MONEY'&&val!==''){val=Number(val).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+      return esc(val);
+    });
+    if(missing.length){st.textContent='校验失败';st.className='pill bad';$('#err').textContent='缺少必填值：'+missing.join(',');$('#out').textContent='已阻断发送';return;}
+    st.textContent='校验通过';st.className='pill ok';
+    $('#err').innerHTML=warns.length?'<span style="color:#d97706">'+warns.join('；')+'</span>':'';
+    $('#out').innerHTML=`<b>渲染后 HTML</b>\n${html}\n\n<b>回执</b>\nACCEPTED -> SENT -> DELIVERED\nlogNo: log_${Math.floor(Math.random()*900+100)}`;
+    $('#log').textContent=JSON.stringify({event_id:'evt:TEST_DRIVE:td_88:4:17',trigger_code:triggers[curTrigger].code,template_version_id:tpl.version,locale:tpl.locale,variable_codes:tpl.vars.map(v=>v.code),stage:'SEND',status:'DELIVERED',cost_ms:86,trace_id:'trace_abc'},null,2);
+  }
+  function applyCase(c){
+    scenario=c; curTrigger=0; resetMapping();
+    if(c==='novars'){curTpl='noVars';curTrigger=1;}
+    if(c==='extra'){curTpl='extra';curTrigger=2;}
+    if(c==='missing'){curTpl='v4';delete mapping['customer.firstName'];}
+    draw();
+    if(c==='missing'||c==='extra') run();
+    if(c==='novars') run();
+  }
+  $('#btnValidate').onclick=()=>{const {errs,warns}=validate();const st=$('#mapState');if(errs.length){st.textContent='校验失败';st.className='pill bad';$('#err').innerHTML='<span style="color:#dc2626">'+errs.join('；')+'</span>';}else{st.textContent='校验通过';st.className='pill ok';$('#err').innerHTML=warns.length?'<span style="color:#d97706">'+warns.join('；')+'</span>':'';}};
+  $('#btnRun').onclick=run;
+  document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>applyCase(b.dataset.case));
+  resetMapping(); renderTriggers(); draw();
+})();
+</script>
+</body>
+</html>

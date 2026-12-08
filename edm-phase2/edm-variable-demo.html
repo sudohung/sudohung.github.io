@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 邮件变量 · 可交互原型 Demo</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box} html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#64748b}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px}
+  .header .row{display:flex;align-items:center;gap:10px}
+  .header h1{font-size:17px;margin:0}
+  .lang{margin-left:auto;display:flex;gap:6px}
+  .stepper{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .stepbtn{border:1px solid var(--line);background:#fff;color:#475569;border-radius:7px;padding:5px 10px;font-size:11.5px;cursor:pointer}
+  .stepbtn.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;font-weight:600}
+  .stepbtn small{display:block;color:var(--muted);font-size:9.5px}
+  .content{flex:1;overflow:auto;padding:14px 16px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ph{height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);font-weight:600;font-size:12.5px}
+  .pb{padding:12px}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.danger{color:var(--danger);border-color:#fecaca}
+  .btn.ghost{background:transparent}
+  .spacer{flex:1}
+  .muted{color:var(--muted);font-size:11px}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:7px 9px;border-bottom:1px solid #f1f5f9;font-size:11.5px;text-align:left;vertical-align:middle}
+  th{background:#f8fafc;color:var(--muted);font-weight:600}
+  input,select{height:28px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:11.5px;background:#fff;outline:none;max-width:100%}
+  input:focus,select:focus{border-color:var(--brand)}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700}
+  .pill.on{background:#dcfce7;color:#166534}.pill.off{background:#fef3c7;color:#92400e}
+  .pill.TEXT{background:#eff6ff;color:#1d4ed8}.pill.URL{background:#ecfeff;color:#0e7490}.pill.DATE{background:#f5f3ff;color:#6d28d9}.pill.MONEY{background:#f0fdf4;color:#15803d}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:6px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;white-space:nowrap;vertical-align:1px}
+  .chip .del{border:0;background:transparent;color:#64748b;cursor:pointer;font-size:12px;line-height:1;padding:0 1px}
+  .chip.type-URL{background:#ecfeff;color:#0e7490;border-color:#a5f3fc}.chip.type-DATE{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}.chip.type-MONEY{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+  .chip.invalid{border-style:dashed;border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
+  .chip.disabled{border-style:dashed;border-color:#fdba74;background:#fff7ed;color:#c2410c}
+  .grid2{display:grid;grid-template-columns:260px 1fr;gap:12px;min-height:360px}
+  .vlist{max-height:420px;overflow:auto;margin-top:8px}
+  .vitem{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer}
+  .vitem:hover{background:#f8fafc}
+  .vitem .nm{font-size:12px}.vitem .cd{font-size:10px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+  #editor{min-height:220px;border:1px dashed var(--line);border-radius:8px;padding:12px;line-height:2;outline:none}
+  #editor:focus{border-color:#bfdbfe;background:#fcfdff}
+  #preview{line-height:2;font-size:14px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .fallback{display:inline-block;padding:1px 6px;border-radius:5px;font-size:12px}
+  .fallback.undef{background:#fef2f2;color:#b91c1c;border:1px dashed #fca5a5}
+  .fallback.off{background:#fff7ed;color:#c2410c;border:1px dashed #fdba74}
+  .warnbar{display:none;padding:8px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:7px;color:#9a3412;font-size:12px;margin-bottom:10px}
+  .warnbar.on{display:block}
+  .toast{position:fixed;right:22px;bottom:22px;background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+  .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-back.open{display:flex}
+  .modal{width:min(700px,100%);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .mh,.mf{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .mf{border-bottom:0;border-top:1px solid var(--line);justify-content:flex-end}
+  .mb{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mb .full{grid-column:1/3}
+  .trg{border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:8px;cursor:pointer}
+  .trg.on{border-color:var(--brand);background:#eff6ff}
+  .tpl{margin-left:12px;padding:6px 8px;border-left:2px solid var(--line);font-size:11px;color:#475569;cursor:pointer}
+  .tpl.on{border-left-color:var(--brand);background:#f8fafc}
+  .log{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.7;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:180px;overflow:auto;color:#475569;white-space:pre-wrap}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">M4 触发器</a>
+  <a class="active" href="edm-variable-demo.html">变量 Demo</a>
+  <div class="foot">style: m2-template-asset</div>
+</aside>
+<div class="main">
+  <div class="crumb"><b>营销邮件</b><span>/</span><span>变量管理</span><span>/</span><span>可交互 Demo</span></div>
+  <div class="header">
+    <div class="row">
+      <h1>M2 邮件变量 · 端到端 Demo</h1>
+      <div class="lang"><button class="btn" id="langBtn">EN</button></div>
+    </div>
+    <div class="stepper">
+      <button class="stepbtn on" data-step="1">1 定义变量<small>01 PRD §1/§3</small></button>
+      <button class="stepbtn" data-step="2">2 插入变量<small>02 PRD §3/§5</small></button>
+      <button class="stepbtn" data-step="3">3 预览替换<small>03 PRD §2/§4</small></button>
+      <button class="stepbtn" data-step="4">4 触发器选模板<small>04 PRD §2/§4</small></button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="warnbar" id="warnbar"></div>
+
+    <!-- Step 1 -->
+    <section id="step1">
+      <div class="panel">
+        <div class="ph"><span data-i18n="varsTitle">变量字典</span><span class="spacer"></span>
+          <button class="btn primary" id="btnAddVar" data-i18n="add">+ 新增变量</button>
+          <button class="btn danger" id="btnDisableRef" data-i18n="disableRef">停用被引用变量（异常）</button>
+        </div>
+        <div class="pb">
+          <table><thead><tr><th>Code</th><th data-i18n="name">名称</th><th data-i18n="type">类型</th><th data-i18n="required">必填</th><th data-i18n="sample">示例值</th><th data-i18n="status">状态</th><th data-i18n="actions">操作</th></tr></thead><tbody id="varRows"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="step2" class="hidden">
+      <div class="grid2">
+        <div class="panel"><div class="ph"><span data-i18n="palette">变量面板</span><span class="spacer"></span><span class="muted" id="vcount"></span></div>
+          <div class="pb"><input id="q" placeholder="搜索编码/名称" style="width:100%"/><div class="vlist" id="palette"></div></div>
+        </div>
+        <div class="panel"><div class="ph"><span data-i18n="editor">编辑器</span><span class="spacer"></span>
+          <button class="btn" id="btnInjectBad" data-i18n="injectBad">注入失效变量（异常）</button>
+          <button class="btn primary" data-step="3" data-i18n="preview">预览</button></div>
+          <div class="pb">
+            <div id="editor" contenteditable="true">
+              <p>Hi <span class="chip type-TEXT" contenteditable="false" data-code="customer.firstName"><span>🏷</span><span class="nm">客户名</span><button class="del">×</button></span>, your test drive of <span class="chip type-TEXT" contenteditable="false" data-code="testDrive.model"><span>🏷</span><span class="nm">车型</span><button class="del">×</button></span> is confirmed.</p>
+              <p>Offer <span class="chip type-MONEY" contenteditable="false" data-code="promo.amount"><span>🏷</span><span class="nm">活动金额</span><button class="del">×</button></span> EUR until <span class="chip type-DATE" contenteditable="false" data-code="promo.expire"><span>🏷</span><span class="nm">活动截止</span><button class="del">×</button></span>.</p>
+            </div>
+            <div class="muted" style="margin-top:8px">仅支持插入正文文本节点；重复插入允许；失效变量会以虚线 chip 提示。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="step3" class="hidden">
+      <div class="panel"><div class="ph"><span data-i18n="previewTitle">预览（示例值渲染）</span><span class="spacer"></span><button class="btn" data-step="2" data-i18n="backEdit">返回编辑</button></div>
+        <div class="pb"><div id="preview"></div><div class="muted" style="margin-top:10px">未定义/停用变量以红/橙兜底样式展示；示例值缺失显示 —。</div></div>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section id="step4" class="hidden">
+      <div class="grid2">
+        <div class="panel"><div class="ph"><span data-i18n="triggers">触发器 → 模板</span></div><div class="pb" id="triggers"></div></div>
+        <div class="panel"><div class="ph"><span data-i18n="mapping">变量映射</span><span class="spacer"></span><span class="pill" id="mapState">待校验</span></div>
+          <div class="pb">
+            <div class="muted" id="tplMeta" style="margin-bottom:8px"></div>
+            <table><thead><tr><th>变量</th><th>来源</th><th>字段</th><th>必填</th></tr></thead><tbody id="mapRows"></tbody></table>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="btnDropMap" data-i18n="missingMap">移除必填映射（异常）</button>
+              <button class="btn" id="btnValidateMap" data-i18n="validate">校验配置</button>
+              <button class="btn primary" id="btnSend" data-i18n="simulate">模拟发送</button>
+            </div>
+            <div class="muted" id="mapErr" style="margin-top:8px"></div>
+            <div class="log" id="sendLog" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- variable modal -->
+<div class="modal-back" id="varModal">
+  <div class="modal">
+    <div class="mh"><b id="modalTitle">新增变量</b><span class="spacer"></span><button class="btn ghost" id="btnCloseVar">×</button></div>
+    <div class="mb">
+      <div class="full"><label>Code</label><input id="fCode" placeholder="customer.firstName"/></div>
+      <div><label data-i18n="name">名称</label><input id="fName"/></div>
+      <div><label data-i18n="type">类型</label><select id="fType"><option>TEXT</option><option>URL</option><option>DATE</option><option>MONEY</option></select></div>
+      <div><label data-i18n="required">必填</label><select id="fReq"><option value="1">是</option><option value="0">否</option></select></div>
+      <div><label>默认值</label><input id="fDef"/></div>
+      <div><label>示例值</label><input id="fSample"/></div>
+      <div><label>币种（MONEY）</label><select id="fCur"><option value="">—</option><option>EUR</option><option>GBP</option><option>USD</option><option>CNY</option></select></div>
+      <div class="full"><label>描述</label><input id="fDesc"/></div>
+      <div class="full muted">作用域固定 GLOBAL</div>
+    </div>
+    <div class="mf"><button class="btn" id="btnCancelVar">取消</button><button class="btn primary" id="btnSaveVar">保存</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const I18N={zh:{varsTitle:'变量字典',add:'+ 新增变量',name:'名称',type:'类型',required:'必填',sample:'示例值',status:'状态',actions:'操作',palette:'变量面板',editor:'编辑器',preview:'预览',previewTitle:'预览（示例值渲染）',backEdit:'返回编辑',triggers:'触发器 → 模板',mapping:'变量映射',validate:'校验配置',simulate:'模拟发送',disableRef:'停用被引用变量（异常）',injectBad:'注入失效变量（异常）',missingMap:'移除必填映射（异常）'},
+    en:{varsTitle:'Variable dictionary',add:'+ Add',name:'Name',type:'Type',required:'Required',sample:'Sample',status:'Status',actions:'Actions',palette:'Variable panel',editor:'Editor',preview:'Preview',previewTitle:'Preview (sample values)',backEdit:'Back to edit',triggers:'Triggers → Templates',mapping:'Variable mapping',validate:'Validate',simulate:'Simulate send',disableRef:'Disable referenced (exception)',injectBad:'Inject invalid (exception)',missingMap:'Remove required mapping (exception)'}};
+  let lang='zh', step=1;
+  function t(k){return (I18N[lang]&&I18N[lang][k])||k;}
+  function applyI18n(){$$('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});$('#langBtn').textContent=lang==='zh'?'EN':'中文';}
+  function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1600);}
+
+  let vars=[
+    {code:'customer.firstName',name:'客户名',type:'TEXT',req:1,sample:'Alex',def:'',status:1,cur:'',referenced:true},
+    {code:'customer.email',name:'客户邮箱',type:'TEXT',req:1,sample:'alex@example.com',def:'',status:1,cur:'',referenced:false},
+    {code:'testDrive.model',name:'车型',type:'TEXT',req:1,sample:'XPENG G6',def:'',status:1,cur:'',referenced:true},
+    {code:'links.reportUrl',name:'报告链接',type:'URL',req:1,sample:'https://xpeng.com/report/td_88',def:'',status:1,cur:'',referenced:true},
+    {code:'promo.amount',name:'活动金额',type:'MONEY',req:0,sample:'1,299.00',def:'0.00',status:1,cur:'EUR',referenced:true},
+    {code:'promo.expire',name:'活动截止',type:'DATE',req:0,sample:'2026-12-31',def:'',status:1,cur:'',referenced:true},
+    {code:'promo.legacy',name:'旧活动码',type:'TEXT',req:0,sample:'OLD2025',def:'',status:0,cur:'',referenced:false}
+  ];
+  let selected=null;
+
+  function renderVars(){
+    $('#varRows').innerHTML=vars.map((v,i)=>`<tr>
+      <td><code>${v.code}</code></td><td>${v.name}</td>
+      <td><span class="pill ${v.type}">${v.type}</span></td>
+      <td>${v.req?'是':'否'}</td><td class="muted">${v.sample||'—'}</td>
+      <td><span class="pill ${v.status?'on':'off'}">${v.status?'启用':'停用'}</span></td>
+      <td><button class="btn ghost" data-edit="${i}">编辑</button> <button class="btn ghost" data-toggle="${i}">${v.status?'停用':'启用'}</button> <button class="btn ghost" data-del="${i}">删除</button></td></tr>`).join('');
+    $$('[data-edit]').forEach(b=>b.onclick=()=>openVar(vars[+b.dataset.edit]));
+    $$('[data-toggle]').forEach(b=>b.onclick=()=>{const v=vars[+b.dataset.toggle];v.status=v.status?0:1;renderVars();renderPalette();toast((v.status?'已启用 ':'已停用 ')+v.code);});
+    $$('[data-del]').forEach(b=>b.onclick=()=>{const v=vars[+b.dataset.del];if(v.referenced){toast('变量被模板引用，不能删除');return;}vars.splice(+b.dataset.del,1);renderVars();renderPalette();toast('已删除 '+v.code);});
+  }
+  function openVar(v){
+    selected=v||null;$('#modalTitle').textContent=v?'编辑变量':'新增变量';
+    $('#fCode').value=v?v.code:'';$('#fCode').disabled=!!v;
+    $('#fName').value=v?v.name:'';$('#fType').value=v?v.type:'TEXT';$('#fReq').value=v?v.req:1;
+    $('#fDef').value=v?v.def:'';$('#fSample').value=v?v.sample:'';$('#fCur').value=v?v.cur:'';$('#fDesc').value=v?v.desc||'':'';
+    $('#varModal').classList.add('open');
+  }
+  $('#btnAddVar').onclick=()=>openVar(null);
+  $('#btnCloseVar').onclick=$('#btnCancelVar').onclick=()=>$('#varModal').classList.remove('open');
+  $('#btnSaveVar').onclick=()=>{
+    const code=$('#fCode').value.trim();
+    if(!code){toast('Code 不能为空');return;}
+    if(!/^[a-z][a-zA-Z0-9]*(\.[a-z][a-zA-Z0-9]*){0,3}$/.test(code)){toast('编码格式不合法');return;}
+    if(!selected&&vars.some(v=>v.code===code)){toast('变量编码已存在');return;}
+    const obj={code,name:$('#fName').value.trim()||code,type:$('#fType').value,req:+$('#fReq').value,sample:$('#fSample').value.trim(),def:$('#fDef').value.trim(),status:1,cur:$('#fCur').value,referenced:selected?selected.referenced:false};
+    if(selected){Object.assign(selected,obj);}else{vars.push(obj);}
+    $('#varModal').classList.remove('open');renderVars();renderPalette();toast('变量已保存');
+  };
+  $('#btnDisableRef').onclick=()=>{const v=vars.find(x=>x.code==='customer.firstName');v.status=0;renderVars();renderPalette();toast('已停用被引用变量（异常演示）');};
+
+  function renderPalette(){
+    const q=($('#q').value||'').toLowerCase();
+    const list=vars.filter(v=>v.status===1).filter(v=>!q||v.code.toLowerCase().includes(q)||v.name.includes(q));
+    $('#palette').innerHTML=list.map(v=>`<div class="vitem" data-code="${v.code}"><span class="pill ${v.type}">${v.type}</span><div><div class="nm">${v.name}${v.req?' <span style="color:#dc2626">•</span>':''}</div><div class="cd">{{${v.code}}}</div></div></div>`).join('')||'<div class="muted" style="padding:14px">未找到变量</div>';
+    $('#vcount').textContent=list.length+' 个';
+    $$('#palette .vitem').forEach(el=>el.onclick=()=>insertChip(el.dataset.code));
+  }
+  let lastRange=null;
+  document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&$('#editor').contains(s.getRangeAt(0).commonAncestorContainer))lastRange=s.getRangeAt(0).cloneRange();});
+  function chip(v){
+    const cls=v?('type-'+v.type):'invalid';
+    const name=v?v.name:'未定义变量';
+    const code=v?v.code:'unknown.code';
+    return `<span class="chip ${cls}" contenteditable="false" data-code="${code}">🏷 <span class="nm">${name}</span><button class="del">×</button></span>`;
+  }
+  function insertChip(code){
+    const v=vars.find(x=>x.code===code);if(!v)return;
+    $('#editor').focus();const s=getSelection();let r=s.rangeCount?s.getRangeAt(0):null;
+    if(!r||!$('#editor').contains(r.commonAncestorContainer))r=lastRange;
+    if(!r){toast('请先把光标放到正文');return;}
+    const n=r.startContainer; if(!(n.nodeType===3&&$('#editor').contains(n))&&!(n.nodeType===1&&$('#editor').contains(n))){toast('仅支持正文文本节点');return;}
+    const wrap=document.createElement('span');wrap.innerHTML=chip(v);const c=wrap.firstChild;
+    if(!r.collapsed)r.deleteContents();r.insertNode(c);const sp=document.createTextNode('\u00a0');c.after(sp);
+    r.setStartAfter(sp);r.collapse(true);s.removeAllRanges();s.addRange(r);toast('已插入 {{'+code+'}}');
+  }
+  $('#editor').addEventListener('click',e=>{if(e.target.classList.contains('del')){e.preventDefault();e.target.closest('.chip').remove();toast('已删除该处变量');}});
+  $('#btnInjectBad').onclick=()=>{
+    const p=$('#editor').querySelector('p');const sp=document.createElement('span');sp.innerHTML=chip(null);p.appendChild(document.createTextNode(' '));p.appendChild(sp.firstChild);toast('已注入失效变量（异常演示）');
+  };
+  $('#q').oninput=renderPalette;
+
+  function renderPreview(){
+    const clone=$('#editor').cloneNode(true);
+    let warn=0;
+    clone.querySelectorAll('.chip').forEach(c=>{
+      const v=vars.find(x=>x.code===c.dataset.code);
+      let html;
+      if(!v){html='<span class="fallback undef">[未定义变量: '+c.dataset.code+']</span>';warn++;}
+      else if(!v.status){html='<span class="fallback off">[已停用变量: '+c.dataset.code+']</span>';warn++;}
+      else if(!v.sample){html='<span class="muted">— 示例值缺失</span>';}
+      else{html='<span>'+esc(v.sample)+'</span>';}
+      c.replaceWith(document.createRange().createContextualFragment(html));
+    });
+    $('#preview').innerHTML=clone.innerHTML;
+    const bar=$('#warnbar');
+    if(warn){bar.classList.add('on');bar.textContent='发现 '+warn+' 个失效变量，已用兜底样式展示。';}
+    else bar.classList.remove('on');
+  }
+
+  // Step 4
+  const templates={
+    v4:{name:'试驾完成感谢信 v4',version:'ver_1001_4',vars:['customer.firstName','testDrive.model','links.reportUrl','promo.amount']},
+    noVars:{name:'通用通知（无变量）',version:'ver_1002_1',vars:[]},
+    extra:{name:'试驾完成感谢信 v5',version:'ver_1001_5',vars:['customer.firstName','extra.unknown']}
+  };
+  const triggers=[
+    {name:'试驾完成 → 感谢信',prio:10,tpls:['v4']},
+    {name:'试驾完成 → 通用通知',prio:20,tpls:['noVars']},
+    {name:'试驾完成 → v5（异常）',prio:30,tpls:['extra']}
+  ];
+  let ti=0, tk='v4', mapping={};
+  function resetMap(){mapping={};templates[tk].vars.forEach(c=>{const v=vars.find(x=>x.code===c);mapping[c]={src:'EVENT_FIELD',path:({ 'customer.firstName':'recipient.firstName','testDrive.model':'attributes.vehicleModel','links.reportUrl':'links.reportUrl','promo.amount':'attributes.amount'}[c]||''),req:v?v.req:1};});}
+  function renderTriggers(){
+    $('#triggers').innerHTML=triggers.map((t,i)=>`<div class="trg ${i===ti?'on':''}" data-i="${i}"><b>${t.name}</b><div class="muted">priority ${t.prio}</div>${t.tpls.map(k=>`<div class="tpl ${k===tk&&i===ti?'on':''}" data-t="${k}" data-i="${i}">${templates[k].name} · ${templates[k].version}</div>`).join('')}</div>`).join('');
+    $$('.trg').forEach(el=>el.onclick=()=>{ti=+el.dataset.i;tk=triggers[ti].tpls[0];resetMap();drawMap();});
+    $$('.tpl').forEach(el=>el.onclick=e=>{e.stopPropagation();ti=+el.dataset.i;tk=el.dataset.t;resetMap();drawMap();});
+  }
+  function drawMap(){
+    const tpl=templates[tk];
+    $('#tplMeta').textContent=tpl.name+' · '+tpl.version+' · 变量 '+tpl.vars.length+' 个';
+    if(!tpl.vars.length){$('#mapRows').innerHTML='<tr><td colspan="4" class="muted">模板无变量，无需映射</td></tr>';}
+    else $('#mapRows').innerHTML=tpl.vars.map(c=>{const m=mapping[c]||{src:'',path:'',req:1};return `<tr><td><code>${c}</code></td><td><span class="pill">${m.src||'未配置'}</span></td><td>${m.path||'—'}</td><td>${m.req?'是':'否'}</td></tr>`;}).join('');
+    $('#mapState').textContent='待校验';$('#mapState').className='pill';$('#mapErr').textContent='';$('#sendLog').textContent='';
+  }
+  $('#btnDropMap').onclick=()=>{const c=templates[tk].vars.find(c=>mapping[c]&&mapping[c].req);if(c){delete mapping[c];drawMap();toast('已移除映射：'+c);}};
+  function validateMap(){
+    const tpl=templates[tk];const errs=[];
+    if(!tpl.vars.length)return errs;
+    tpl.vars.forEach(c=>{const m=mapping[c];if(!m||!m.src||!m.path)errs.push('变量 '+c+' 未配置映射');});
+    return errs;
+  }
+  $('#btnValidateMap').onclick=()=>{const e=validateMap();const st=$('#mapState');if(e.length){st.textContent='校验失败';st.className='pill off';$('#mapErr').textContent=e.join('；');}else{st.textContent='校验通过';st.className='pill on';$('#mapErr').textContent='';}};
+  $('#btnSend').onclick=()=>{
+    const tpl=templates[tk];const e=validateMap();
+    if(e.length){$('#mapState').textContent='校验失败';$('#mapState').className='pill off';$('#mapErr').textContent=e.join('；');$('#sendLog').textContent=JSON.stringify({event_id:'evt:TEST_DRIVE:td_88:4:17',trigger_code:triggers[ti].name,template_version_id:tpl.version,error_code:42103,error_msg:e[0],stage:'VALIDATE',blocked:true},null,2);return;}
+    $('#mapState').textContent='校验通过';$('#mapState').className='pill on';
+    $('#sendLog').textContent=JSON.stringify({event_id:'evt:TEST_DRIVE:td_88:4:17',trigger_code:triggers[ti].name,template_version_id:tpl.version,status:'ACCEPTED -> SENT -> DELIVERED',cost_ms:86,trace_id:'trace_abc'},null,2);
+  };
+
+  function go(n){
+    step=n;$$('.stepbtn').forEach(b=>b.classList.toggle('on',+b.dataset.step===n));
+    $$('section[id^=step]').forEach(s=>s.classList.add('hidden'));$('#step'+n).classList.remove('hidden');
+    if(n===2)renderPalette();
+    if(n===3)renderPreview();
+    if(n===4){renderTriggers();resetMap();drawMap();}
+  }
+  $$('[data-step]').forEach(b=>b.onclick=()=>go(+b.dataset.step));
+  $('#langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';applyI18n();};
+  applyI18n();renderVars();renderPalette();renderTriggers();resetMap();drawMap();
+})();
+</script>
+</body>
+</html>

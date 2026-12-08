@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 邮件变量 · 编辑器插入交互原型</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#64748b}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .toolbar{height:50px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.ghost{background:transparent}
+  .spacer{flex:1}
+  .muted{color:var(--muted);font-size:11.5px}
+  .body{flex:1;display:grid;grid-template-columns:260px 1fr;gap:12px;padding:12px;min-height:0}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  .ph{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);font-weight:600;font-size:12.5px}
+  .vars{padding:10px}
+  .vars input,.vars select{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 9px;font-size:12px;outline:none;background:#fff}
+  .vars input{width:100%}
+  .vars select{width:110px;margin-top:8px}
+  .vlist{margin-top:10px;overflow:auto;flex:1}
+  .vgroup{font-size:10.5px;color:var(--muted);margin:10px 2px 6px;letter-spacing:.04em}
+  .vitem{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer}
+  .vitem:hover{background:#f8fafc}
+  .vitem .ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;background:#eff6ff;color:#1d4ed8}
+  .vitem .meta{min-width:0;flex:1}
+  .vitem .nm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vitem .cd{font-size:10px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+  .vitem .cnt{font-size:10px;color:var(--brand);background:#eff6ff;border-radius:999px;padding:1px 6px}
+  .editor{position:relative}
+  .tabs{height:40px;display:flex;align-items:flex-end;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}
+  .tab{height:32px;padding:0 12px;border:0;background:transparent;color:#475569;font-size:12.5px;cursor:pointer;border-bottom:2px solid transparent}
+  .tab.on{color:var(--brand);font-weight:600;border-bottom-color:var(--brand)}
+  .canvas{flex:1;overflow:auto;padding:22px;background:#fff}
+  #visual{min-height:260px;outline:none;line-height:1.9;font-size:14px;border:1px dashed transparent;border-radius:6px;padding:10px}
+  #visual:focus{border-color:#bfdbfe;background:#fcfdff}
+  #source{width:100%;height:100%;border:0;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.7;outline:none;resize:none;display:none}
+  #preview{display:none;padding:20px;line-height:1.9;font-size:14px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:6px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;white-space:nowrap;vertical-align:1px}
+  .chip .tag{font-size:10px}
+  .chip .del{border:0;background:transparent;color:#64748b;cursor:pointer;font-size:12px;line-height:1;padding:0 1px}
+  .chip .del:hover{color:var(--danger)}
+  .chip.type-URL{background:#ecfeff;color:#0e7490;border-color:#a5f3fc}
+  .chip.type-DATE{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
+  .chip.type-MONEY{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+  .chip.invalid{border-style:dashed;border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
+  .chip.disabled{border-style:dashed;border-color:#fdba74;background:#fff7ed;color:#c2410c}
+  .chip.deleted{border-style:dashed;border-color:#cbd5e1;background:#f8fafc;color:#64748b}
+  .fallback{display:inline-block;padding:1px 6px;border-radius:5px;font-size:12px}
+  .fallback.undef{background:#fef2f2;color:#b91c1c;border:1px dashed #fca5a5}
+  .fallback.off{background:#fff7ed;color:#c2410c;border:1px dashed #fdba74}
+  .fallback.del{background:#f8fafc;color:#64748b;border:1px dashed #cbd5e1}
+  .warnbar{display:none;padding:7px 12px;background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;font-size:12px}
+  .warnbar.on{display:block}
+  .toast{position:fixed;right:22px;bottom:22px;background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+  .preview-note{color:var(--muted);font-size:11px;border-top:1px dashed var(--line);margin-top:16px;padding-top:10px}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">M4 触发器</a>
+  <a href="variable-admin.html">变量管理</a>
+  <a href="variable-api-demo.html">接口契约</a>
+  <a class="active" href="variable-insert-demo.html">插入变量</a>
+  <div class="foot">style: m2-template-asset</div>
+</aside>
+<div class="main">
+  <div class="crumb"><b>营销邮件</b><span>/</span><span>模板编辑器</span><span>/</span><span>插入变量</span></div>
+  <div class="toolbar">
+    <button class="btn" id="btnVisual">可视化</button>
+    <button class="btn" id="btnSource">源码</button>
+    <button class="btn primary" id="btnPreview">预览</button>
+    <span class="spacer"></span>
+    <span class="muted" id="stat">已插入 0 个变量</span>
+  </div>
+  <div class="warnbar" id="warnbar"></div>
+  <div class="body">
+    <aside class="panel vars">
+      <div class="ph">变量 <span class="spacer"></span><span class="muted" id="vcount"></span></div>
+      <div style="padding:10px 10px 0">
+        <input id="q" placeholder="搜索编码 / 名称" />
+        <select id="ftype"><option value="">全部类型</option><option>TEXT</option><option>URL</option><option>DATE</option><option>MONEY</option></select>
+      </div>
+      <div class="vlist" id="vlist"></div>
+    </aside>
+    <section class="panel editor">
+      <div class="tabs">
+        <button class="tab on" data-mode="visual">可视化模式</button>
+        <button class="tab" data-mode="source">源码模式</button>
+      </div>
+      <div class="canvas" id="canvas">
+        <div id="visual" contenteditable="true">
+          <p>Hi <span class="chip type-TEXT" contenteditable="false" data-code="customer.firstName"><span class="tag">🏷</span><span class="nm">客户名</span><button class="del" title="删除">×</button></span>, your test drive of <span class="chip type-TEXT" contenteditable="false" data-code="testDrive.model"><span class="tag">🏷</span><span class="nm">车型</span><button class="del" title="删除">×</button></span> is confirmed.</p>
+          <p>Offer: <span class="chip type-MONEY" contenteditable="false" data-code="promo.amount"><span class="tag">🏷</span><span class="nm">活动金额</span><button class="del" title="删除">×</button></span> EUR, valid until <span class="chip type-DATE" contenteditable="false" data-code="promo.expire"><span class="tag">🏷</span><span class="nm">活动截止</span><button class="del" title="删除">×</button></span>.</p>
+        </div>
+        <textarea id="source" spellcheck="false"></textarea>
+        <div id="preview"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const VARS=[
+    {code:'customer.firstName',name:'客户名',type:'TEXT',required:true,sample:'Alex',group:'客户',status:1},
+    {code:'customer.email',name:'客户邮箱',type:'TEXT',required:true,sample:'alex@example.com',group:'客户',status:1},
+    {code:'testDrive.model',name:'车型',type:'TEXT',required:true,sample:'XPENG G6',group:'试驾',status:1},
+    {code:'testDrive.storeName',name:'门店',type:'TEXT',required:false,sample:'XPENG London',group:'试驾',status:1},
+    {code:'links.reportUrl',name:'报告链接',type:'URL',required:true,sample:'https://xpeng.com/report/td_88',group:'链接',status:1},
+    {code:'promo.code',name:'活动码',type:'TEXT',required:false,sample:'XPENG2026',group:'活动',status:1},
+    {code:'promo.amount',name:'活动金额',type:'MONEY',required:false,sample:'1,299.00',group:'活动',status:1},
+    {code:'promo.expire',name:'活动截止',type:'DATE',required:false,sample:'2026-12-31',group:'活动',status:1},
+    {code:'promo.legacy',name:'旧活动码',type:'TEXT',required:false,sample:'OLD2025',group:'活动',status:2},
+    {code:'promo.removed',name:'已删除变量',type:'TEXT',required:false,sample:'',group:'活动',status:3}
+  ];
+  const map=Object.fromEntries(VARS.map(v=>[v.code,v]));
+  const $=s=>document.querySelector(s);
+  const visual=$('#visual'), source=$('#source'), preview=$('#preview');
+  let mode='visual';
+  let lastRange=null;
+
+  function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1600);}
+  function typeClass(t){return 'type-'+t;}
+  function chipHtml(v,invalid,code){
+    const cls=invalid==='undef'?'invalid':invalid==='off'?'disabled':invalid==='del'?'deleted':typeClass(v?v.type:'TEXT');
+    const name=v?v.name:'未定义变量';
+    return '<span class="chip '+cls+'" contenteditable="false" data-code="'+(v?v.code:(code||''))+'" title="'+ (v?('{{'+v.code+'}}'):'变量未定义') +'"><span class="tag">🏷</span><span class="nm">'+name+'</span><button class="del" title="删除">×</button></span>';
+  }
+  function insertAtCaret(v){
+    if(mode!=='visual'){toast('源码模式请直接输入 {{'+v.code+'}}');return;}
+    visual.focus();
+    const sel=window.getSelection();
+    let range=sel.rangeCount?sel.getRangeAt(0):null;
+    if(!range || !visual.contains(range.commonAncestorContainer) || !range.collapsed && range.startContainer!==range.endContainer){
+      if(lastRange){range=lastRange;} else {toast('请先把光标放到正文文本中');return;}
+    }
+    const node=range.startContainer;
+    const okText=node.nodeType===3 && visual.contains(node);
+    const okElement=node.nodeType===1 && (node===visual || visual.contains(node));
+    if(!okText && !okElement){toast('变量只能插入到正文文本中');return;}
+    const wrap=document.createElement('span');
+    wrap.innerHTML=chipHtml(v,null);
+    const chip=wrap.firstChild;
+    if(!range.collapsed) range.deleteContents();
+    range.insertNode(chip);
+    const space=document.createTextNode('\u00a0');
+    chip.after(space);
+    range.setStartAfter(space);range.collapse(true);
+    sel.removeAllRanges();sel.addRange(range);
+    refreshStats();toast('已插入 {{'+v.code+'}}');
+  }
+  function walkChips(){return [...visual.querySelectorAll('.chip')];}
+  function countByCode(){const m={};walkChips().forEach(c=>{const code=c.dataset.code;if(code)m[code]=(m[code]||0)+1;});return m;}
+  function refreshStats(){
+    const chips=walkChips();
+    $('#stat').textContent='已插入 '+chips.length+' 个变量';
+    const cnt=countByCode();
+    document.querySelectorAll('.vitem').forEach(el=>{
+      const c=el.dataset.code; const n=cnt[c]||0;
+      const badge=el.querySelector('.cnt');
+      if(badge) badge.textContent=n?('×'+n):'';
+    });
+    // invalid scan
+    let invalid=0;
+    chips.forEach(c=>{
+      const v=map[c.dataset.code];
+      c.classList.remove('invalid','disabled','deleted');
+      if(!v){c.classList.add('invalid');invalid++;}
+      else if(v.status===2){c.classList.add('disabled');invalid++;}
+      else if(v.status===3){c.classList.add('deleted');invalid++;}
+    });
+    const bar=$('#warnbar');
+    if(invalid){bar.classList.add('on');bar.textContent='发现 '+invalid+' 个失效变量，请检查红色/橙色标记。';}
+    else{bar.classList.remove('on');}
+  }
+  function renderList(){
+    const q=$('#q').value.trim().toLowerCase(); const t=$('#ftype').value;
+    const list=VARS.filter(v=>v.status===1).filter(v=>!t||v.type===t).filter(v=>!q||v.code.toLowerCase().includes(q)||v.name.includes(q));
+    const groups={};list.forEach(v=>(groups[v.group]=groups[v.group]||[]).push(v));
+    const cnt=countByCode();
+    let html='';
+    Object.keys(groups).forEach(g=>{
+      html+='<div class="vgroup">'+g+'</div>';
+      groups[g].forEach(v=>{
+        html+='<div class="vitem" data-code="'+v.code+'"><div class="ico">'+(v.type==='MONEY'?'€':v.type==='URL'?'🔗':v.type==='DATE'?'📅':'T')+'</div>'+
+          '<div class="meta"><div class="nm">'+v.name+(v.required?' <span style="color:#dc2626">•</span>':'')+'</div><div class="cd">{{'+v.code+'}}</div></div>'+
+          '<span class="cnt">'+(cnt[v.code]?'×'+cnt[v.code]:'')+'</span></div>';
+      });
+    });
+    $('#vlist').innerHTML=html||'<div class="muted" style="padding:16px">未找到匹配变量</div>';
+    $('#vcount').textContent=list.length+' 个';
+    document.querySelectorAll('.vitem').forEach(el=>el.onclick=()=>insertAtCaret(map[el.dataset.code]));
+  }
+  function visualToSource(){
+    const clone=visual.cloneNode(true);
+    clone.querySelectorAll('.chip').forEach(c=>{c.replaceWith(document.createTextNode('{{'+c.dataset.code+'}}'));});
+    return clone.innerHTML;
+  }
+  function sourceToVisual(html){
+    const tmp=document.createElement('div');tmp.innerHTML=html;
+    const walk=document.createTreeWalker(tmp,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
+    nodes.forEach(n=>{
+      const re=/\{\{\s*([^}]*?)\s*\}\}/g; let m,last=0, frag=document.createDocumentFragment();
+      while((m=re.exec(n.nodeValue))){
+        if(m.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,m.index)));
+        const code=m[1].trim();const v=map[code];
+        const wrap=document.createElement('span');wrap.innerHTML=chipHtml(v||null,v?null:'undef',code);
+        frag.appendChild(wrap.firstChild);
+        last=re.lastIndex;
+      }
+      if(last===0)return;
+      if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+      n.parentNode.replaceChild(frag,n);
+    });
+    visual.innerHTML=tmp.innerHTML;
+  }
+  function setMode(m){
+    if(m===mode)return;
+    if(m==='source'){source.value=visualToSource();visual.style.display='none';source.style.display='block';source.focus();}
+    else{sourceToVisual(source.value);source.style.display='none';visual.style.display='block';}
+    mode=m;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.mode===m));
+    refreshStats();
+  }
+  function buildPreview(){
+    const clone=visual.cloneNode(true);
+    clone.querySelectorAll('.chip').forEach(c=>{
+      const v=map[c.dataset.code];
+      let html;
+      if(!v)html='<span class="fallback undef">[未定义变量: '+c.dataset.code+']</span>';
+      else if(v.status===2)html='<span class="fallback off">[已停用变量: '+c.dataset.code+']</span>';
+      else if(v.status===3)html='<span class="fallback del">[已删除变量: '+c.dataset.code+']</span>';
+      else if(!v.sample)html='<span class="fallback del">— <small>示例值缺失</small></span>';
+      else html='<span>'+v.sample+'</span>';
+      c.replaceWith(document.createRange().createContextualFragment(html));
+    });
+    preview.innerHTML=clone.innerHTML+'<div class="preview-note">预览使用示例值渲染；未定义/停用/删除变量以红/橙/灰兜底样式展示。</div>';
+  }
+  function showPreview(){
+    buildPreview();
+    visual.style.display='none';source.style.display='none';preview.style.display='block';
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+    $('#stat').textContent='预览态（示例值）';
+  }
+  // events
+  document.addEventListener('selectionchange',()=>{
+    const sel=window.getSelection();
+    if(sel.rangeCount&&visual.contains(sel.getRangeAt(0).commonAncestorContainer)) lastRange=sel.getRangeAt(0).cloneRange();
+  });
+  visual.addEventListener('input',refreshStats);
+  visual.addEventListener('click',e=>{if(e.target.classList.contains('del')){e.preventDefault();e.target.closest('.chip').remove();refreshStats();toast('已删除该处变量');}});
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{if(t.dataset.mode==='source'||t.dataset.mode==='visual')setMode(t.dataset.mode);});
+  $('#btnVisual').onclick=()=>{setMode('visual');visual.style.display='block';source.style.display='none';preview.style.display='none';};
+  $('#btnSource').onclick=()=>setMode('source');
+  $('#btnPreview').onclick=showPreview;
+  $('#q').oninput=renderList; $('#ftype').onchange=renderList;
+  renderList();refreshStats();
+})();
+</script>
+</body>
+</html>

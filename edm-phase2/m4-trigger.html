@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<base href="/edm-phase2/">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>M4 · 事件触发事务邮件（PRD 原型）</title>
@@ -176,6 +175,7 @@
         <select id="trgObject"><option value="">全部对象</option><option value="TEST_DRIVE">试驾</option><option value="OPPORTUNITY">线索/商机</option><option value="CUSTOMER">客户</option><option value="ORDER">订单</option><option value="QUOTATION">报价单</option></select>
         <select id="trgStatus"><option value="">全部状态</option><option value="ENABLED">已启用</option><option value="DISABLED">已停用</option></select>
         <div class="spacer"></div>
+        <a class="btn" href="trigger-admin.html" style="text-decoration:none">模块首页</a>
         <button class="btn" id="btnSimulate">⚡ 模拟状态事件</button>
         <button class="btn primary" id="btnNewTrg">+ 新建触发器</button>
       </div>
@@ -189,7 +189,7 @@
         <div class="panel">
           <table>
             <thead><tr>
-              <th style="width:24%">触发器</th><th>事件</th><th>过滤条件</th><th>动作</th>
+              <th style="width:24%">触发器</th><th>事件</th><th>动作</th>
               <th>去重 / 频控</th><th>状态</th><th>今日 / 成功率</th><th style="width:96px;text-align:right">操作</th>
             </tr></thead>
             <tbody id="trgBody"></tbody>
@@ -218,23 +218,16 @@
                 <div class="full"><label>从状态（可多选）</label><div class="chips" id="bFrom"></div></div>
                 <div class="full"><label>到状态（单选）</label><div class="chips" id="bTo"></div></div>
               </div>
+              <div class="hint" style="margin-top:8px">状态值：<a href="object-status-admin.html">对象状态定义</a> · 字段路径：<a href="event-field-admin.html">事件字段定义</a></div>
             </div>
 
             <div class="sec">
-              <h4>② 过滤条件</h4>
+              <h4>② 去重与频控</h4>
               <div class="formgrid">
-                <div><label>国家（逗号分隔，空=不限）</label><input type="text" id="bCountries" placeholder="GB,DE,FR" /></div>
-                <div><label>业务线</label><input type="text" id="bBizLine" placeholder="EU" /></div>
-                <div><label>门店（逗号分隔，空=不限）</label><input type="text" id="bStores" placeholder="store_1001,store_1002" /></div>
-                <div><label>客户类型</label><select id="bCustomerType"><option value="ALL">全部</option><option value="INDIVIDUAL">个人</option><option value="COMPANY">企业</option></select></div>
                 <div><label>去重窗口（同一对象）</label><input type="text" id="bDedupe" placeholder="24h" /></div>
                 <div><label>频控（同一收件人/模板）</label><input type="text" id="bFreq" placeholder="1 次 / 24h" /></div>
               </div>
-              <div style="margin-top:10px">
-                <div class="hint" style="margin-bottom:4px">附加条件（事件属性）</div>
-                <div id="bExtra"></div>
-                <button class="btn" id="btnAddExtra" style="margin-top:4px">+ 附加条件</button>
-              </div>
+              <div class="hint" style="margin-top:6px">不再配置国家/业务线/门店/客户类型/附加条件过滤。</div>
             </div>
 
             <div class="sec">
@@ -246,10 +239,6 @@
                 <button class="btn" data-add-action="WEBHOOK">+ Webhook（预留）</button>
               </div>
             </div>
-
-            <div class="sec">
-              <h4>④ 邮件模板变量绑定</h4>
-              <div id="bMapping"></div>
               <div class="hint" style="margin-top:4px">模板占位符为 <code>${key}</code>；绑定源来自事件快照，发送时由 M4 填充。</div>
             </div>
 
@@ -427,7 +416,7 @@ CRM 侧建议：
       <button class="iconbtn" id="btnCloseDrawer">×</button>
     </div>
     <div class="dbody">
-      <div class="sec"><h4>触发条件</h4><div class="kv" id="dCond"></div></div>
+      <div class="sec"><h4>状态迁移</h4><div class="kv" id="dCond"></div></div>
       <div class="sec"><h4>动作编排</h4><div id="dActions"></div></div>
       <div class="sec"><h4>最近执行</h4><div id="dRuns"></div></div>
       <div class="sec"><h4>运行指标</h4><div class="kv" id="dKv"></div></div>
@@ -460,6 +449,15 @@ CRM 侧建议：
         <pre class="json" id="lmJson" style="margin-top:10px"></pre>
       </div>
       <div class="mf"><button class="btn" data-close="logModal">关闭</button><button class="btn primary" id="lmReplay">重放</button></div>
+    </div>
+  </div>
+
+  <!-- 变量绑定弹窗（从邮件动作进入） -->
+  <div class="modal-back" id="bindModal">
+    <div class="modal" style="width:min(720px,100%)">
+      <div class="mh"><h3 id="bindTitle">变量绑定</h3><div class="spacer"></div><button class="iconbtn" id="btnCloseBind">×</button></div>
+      <div class="mb" style="display:block;max-height:60vh;overflow:auto" id="bindBody"></div>
+      <div class="mf"><button class="btn" id="btnCancelBind">关闭</button></div>
     </div>
   </div>
 
@@ -504,28 +502,28 @@ CRM 侧建议：
   const state={
     triggers:[
       {id:'trg_3001',name:'试驾完成 → 感谢信',code:'trg_testdrive_complete',object:'TEST_DRIVE',from:[2,6],to:4,status:'ENABLED',
-       countries:'GB,DE,FR',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'24h',freq:'1/24h',extra:[],
+       dedupe:'24h',freq:'1/24h',
        actions:[{type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','links.reportUrl':'event.links.reportUrl'}},
                 {type:'SMS',template:'SMS_TD_THANKS',locale:'en-GB',delay:3600}],
        today:1284,success:99.2},
       {id:'trg_3002',name:'试驾预约 → 24h 提醒',code:'trg_testdrive_reminder',object:'TEST_DRIVE',from:[1],to:2,status:'ENABLED',
-       countries:'GB,DE,FR,NL',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'48h',freq:'1/48h',extra:[],
+       dedupe:'48h',freq:'1/48h',
        actions:[{type:'EMAIL',template:'tpl_1006',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.bookedTime':'event.attributes.bookedTime','testDrive.storeName':'event.attributes.storeName'}}],
        today:642,success:99.6},
       {id:'trg_3003',name:'试驾取消 → 挽回邮件',code:'trg_testdrive_cancel',object:'TEST_DRIVE',from:[1,2],to:5,status:'DISABLED',
-       countries:'GB,DE',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'72h',freq:'1/72h',extra:[],
+       dedupe:'72h',freq:'1/72h',
        actions:[{type:'EMAIL',template:'tpl_1002',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','links.bookingUrl':'event.links.bookingUrl'}}],
        today:0,success:0},
       {id:'trg_3004',name:'线索试驾完成 → 销售通知',code:'trg_lead_td_done_notify',object:'OPPORTUNITY',from:[40],to:50,status:'ENABLED',
-       countries:'GB,DE,FR',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'12h',freq:'2/24h',extra:[],
+       dedupe:'12h',freq:'2/24h',
        actions:[{type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel'}}],
        today:318,success:98.7},
       {id:'trg_3005',name:'订阅确认（Double Opt-in）',code:'trg_double_optin',object:'CUSTOMER',from:[0],to:1,status:'ENABLED',
-       countries:'',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'1h',freq:'1/24h',extra:[],
+       dedupe:'1h',freq:'1/24h',
        actions:[{type:'EMAIL',template:'tpl_1004',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','links.confirmUrl':'event.links.confirmUrl'}}],
        today:96,success:99.9},
       {id:'trg_3006',name:'订单已交付 → 交付感谢（P1）',code:'trg_order_delivered',object:'ORDER',from:[2],to:3,status:'DISABLED',
-       countries:'GB,DE',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'24h',freq:'1/24h',extra:[],
+       dedupe:'24h',freq:'1/24h',
        actions:[{type:'SMS',template:'SMS_ORDER_DELIVERED',locale:'en-GB',delay:0}],
        today:0,success:0}
     ],
@@ -545,7 +543,7 @@ CRM 侧建议：
   function newDraft(){
     const nid='trg_'+Math.floor(3100+Math.random()*800);
     return {id:nid,name:'',code:nid,object:'TEST_DRIVE',from:[2],to:4,
-      status:'DISABLED',countries:'GB,DE,FR',bizLine:'EU',stores:'',customerType:'ALL',dedupe:'24h',freq:'1/24h',extra:[],
+      status:'DISABLED',dedupe:'24h',freq:'1/24h',
       actions:[{type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','links.reportUrl':'event.links.reportUrl'}}],
       today:0,success:0};
   }
@@ -583,15 +581,14 @@ CRM 侧建议：
       return true;
     });
     const body=$('#trgBody'); body.innerHTML='';
-    if(!list.length) body.innerHTML='<tr><td colspan="8"><div class="empty">没有匹配的触发器</div></td></tr>';
+    if(!list.length) body.innerHTML='<tr><td colspan="7"><div class="empty">没有匹配的触发器</div></td></tr>';
     list.forEach(t=>{
       const tr=el('tr');
       const from=t.from.map(v=>statusLabel(t.object,v)).join(' / ');
       const to=statusLabel(t.object,t.to);
       tr.innerHTML='<td><div class="tname"><b>'+esc(t.name)+'</b><small>'+esc(t.code)+'</small></div></td>'+
         '<td><span class="chip">'+esc(objectLabel(t.object))+'</span><div style="font-size:10.5px;color:#64748b;margin-top:3px">'+esc(from)+' <span class="arrow">→</span> <b>'+esc(to)+'</b></div></td>'+
-        '<td style="font-size:10.5px;color:#64748b">'+esc(t.countries||'不限')+(t.bizLine?' · '+esc(t.bizLine):'')+'</td>'+
-        '<td>'+actionChips(t)+'</td>'+
+                '<td>'+actionChips(t)+'</td>'+
         '<td style="font-size:10.5px;color:#64748b">去重 '+esc(t.dedupe)+'<br>频控 '+esc(t.freq)+'</td>'+
         '<td>'+statusPill(t.status)+'</td>'+
         '<td>'+t.today+'<div style="font-size:10px;color:#64748b">'+t.success+'%</div></td>'+
@@ -616,7 +613,6 @@ CRM 侧建议：
     $('#dMeta').textContent=t.id+' · '+objectLabel(t.object)+' · '+t.code;
     $('#dCond').innerHTML='<span>事件</span><span>STATUS_CHANGED</span>'+
       '<span>从 → 到</span><span>'+t.from.map(v=>statusLabel(t.object,v)).join(' / ')+' → <b>'+statusLabel(t.object,t.to)+'</b></span>'+
-      '<span>国家 / 业务线</span><span>'+esc(t.countries||'不限')+' / '+esc(t.bizLine||'不限')+'</span>'+
       '<span>去重 / 频控</span><span>'+esc(t.dedupe)+' / '+esc(t.freq)+'</span>'+
       '<span>状态</span><span>'+statusPill(t.status)+'</span>';
     const ab=$('#dActions'); ab.innerHTML='';
@@ -678,12 +674,9 @@ CRM 侧建议：
       const o=el('option',null,v.label+(v.p0?'':'（P1 待接）')); o.value=k; if(d.object===k)o.selected=true; ob.appendChild(o);
     });
     $('#bName').value=d.name;
-    $('#bCountries').value=d.countries; $('#bBizLine').value=d.bizLine; $('#bStores').value=d.stores;
-    $('#bCustomerType').value=d.customerType; $('#bDedupe').value=d.dedupe; $('#bFreq').value=d.freq;
+    $('#bDedupe').value=d.dedupe; $('#bFreq').value=d.freq;
     renderStatusChips();
-    renderExtras();
     renderActions();
-    renderMapping();
     updatePreview();
   }
   function renderStatusChips(){
@@ -711,31 +704,9 @@ CRM 侧建议：
     renderStatusChips(); updatePreview();
   });
   $('#bEvent').addEventListener('change',updatePreview);
-  ['bCountries','bBizLine','bStores','bCustomerType','bDedupe','bFreq'].forEach(id=>{
+  ['bDedupe','bFreq'].forEach(id=>{
     $('#'+id).addEventListener('input',()=>{ state.draft[id.replace('b','').replace(/^./,c=>c.toLowerCase())]=$('#'+id).value; updatePreview(); });
     $('#'+id).addEventListener('change',()=>{ state.draft[id.replace('b','').replace(/^./,c=>c.toLowerCase())]=$('#'+id).value; updatePreview(); });
-  });
-
-  function renderExtras(){
-    const box=$('#bExtra'); box.innerHTML='';
-    (state.draft.extra||[]).forEach((e,i)=>{
-      const row=el('div','maprow');
-      const f=el('select'); [['amount','订单金额'],['customerType','客户类型'],['storeName','门店'],['vehicleModel','车型']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;if(e.field===v)o.selected=true;f.appendChild(o);});
-      const op=el('select'); [['=','等于'],['>=','≥'],['<=','≤'],['in','属于']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;if(e.op===v)o.selected=true;op.appendChild(o);});
-      const val=el('input'); val.type='text'; val.value=e.value||''; val.style.flex='1'; val.style.height='26px'; val.style.fontSize='11px';
-      const del=el('button','del','×');
-      f.addEventListener('change',()=>{e.field=f.value;updatePreview();});
-      op.addEventListener('change',()=>{e.op=op.value;updatePreview();});
-      val.addEventListener('input',()=>{e.value=val.value;updatePreview();});
-      del.addEventListener('click',()=>{state.draft.extra.splice(i,1);renderExtras();});
-      row.appendChild(f);row.appendChild(op);row.appendChild(val);row.appendChild(del);
-      box.appendChild(row);
-    });
-  }
-  $('#btnAddExtra').addEventListener('click',()=>{
-    state.draft.extra=state.draft.extra||[];
-    state.draft.extra.push({field:'amount',op:'>=',value:''});
-    renderExtras();
   });
 
   function renderActions(){
@@ -745,17 +716,19 @@ CRM 侧建议：
       const head=el('div','ah');
       head.innerHTML='<span>#'+(i+1)+'</span><span class="type '+a.type.toLowerCase()+'">'+a.type+'</span><span class="hint">按顺序执行</span>';
       const del=el('button','del','×');
-      del.addEventListener('click',()=>{state.draft.actions.splice(i,1);renderActions();renderMapping();updatePreview();});
+      del.addEventListener('click',()=>{state.draft.actions.splice(i,1);renderActions();updatePreview();});
       head.appendChild(del); card.appendChild(head);
       const grid=el('div','grid');
       if(a.type==='EMAIL'){
         const tpl=el('select'); TEMPLATES.forEach(t=>{const o=el('option',null,t.name+' v'+t.version);o.value=t.id;if(a.template===t.id)o.selected=true;tpl.appendChild(o);});
-        tpl.addEventListener('change',()=>{a.template=tpl.value;renderMapping();updatePreview();});
+        tpl.addEventListener('change',()=>{a.template=tpl.value;a.mapping={};renderActions();updatePreview();});
         const loc=el('select'); ['en-GB','de-DE','fr-FR','nl-NL','es-ES'].forEach(v=>{const o=el('option',null,v);o.value=v;if(a.locale===v)o.selected=true;loc.appendChild(o);});
         loc.addEventListener('change',()=>{a.locale=loc.value;updatePreview();});
         const delay=el('input'); delay.type='number'; delay.value=a.delay; delay.title='延迟秒数'; delay.addEventListener('input',()=>{a.delay=Number(delay.value)||0;updatePreview();});
         const add=el('div','hint','模板 v'+(TEMPLATES.find(x=>x.id===a.template)||{}).version);
-        grid.appendChild(tpl);grid.appendChild(loc);grid.appendChild(delay);grid.appendChild(add);
+        const bind=el('button','btn','变量绑定 '+Object.keys(a.mapping||{}).length+' 项');
+        bind.addEventListener('click',()=>openBind(i));
+        grid.appendChild(tpl);grid.appendChild(loc);grid.appendChild(delay);grid.appendChild(add);grid.appendChild(bind);
       } else if(a.type==='SMS'){
         const tpl=el('input'); tpl.type='text'; tpl.value=a.template||''; tpl.placeholder='短信模板编码'; tpl.addEventListener('input',()=>{a.template=tpl.value;});
         const loc=el('select'); ['en-GB','de-DE','fr-FR','nl-NL','es-ES'].forEach(v=>{const o=el('option',null,v);o.value=v;if(a.locale===v)o.selected=true;loc.appendChild(o);});
@@ -775,30 +748,34 @@ CRM 侧建议：
     if(type==='EMAIL') state.draft.actions.push({type:'EMAIL',template:'tpl_1001',locale:'en-GB',delay:0,mapping:{'customer.firstName':'event.recipient.firstName','testDrive.model':'event.attributes.vehicleModel'}});
     if(type==='SMS') state.draft.actions.push({type:'SMS',template:'SMS_TD_THANKS',locale:'en-GB',delay:3600});
     if(type==='WEBHOOK') state.draft.actions.push({type:'WEBHOOK',url:'',delay:0});
-    renderActions(); renderMapping(); updatePreview();
+    renderActions(); updatePreview();
   }));
 
-  function renderMapping(){
-    const box=$('#bMapping'); box.innerHTML='';
-    const email=state.draft.actions.find(a=>a.type==='EMAIL');
-    if(!email){ box.innerHTML='<div class="hint">添加邮件动作后可配置变量</div>'; return; }
-    const tpl=TEMPLATES.find(x=>x.id===email.template);
-    if(!tpl){ box.innerHTML='<div class="hint">请选择模板</div>'; return; }
-    email.mapping=email.mapping||{};
+  function openBind(idx){
+    const a=state.draft.actions[idx]; if(!a||a.type!=='EMAIL') return;
+    const tpl=TEMPLATES.find(x=>x.id===a.template);
+    const body=$('#bindBody'); body.innerHTML='';
+    $('#bindTitle').textContent='变量绑定 · 动作#'+(idx+1)+(tpl?' · '+tpl.name:'');
+    if(!tpl){ body.innerHTML='<div class="hint">请先选择邮件模板</div>'; $('#bindModal').classList.add('open'); return; }
+    a.mapping=a.mapping||{};
     const defaults={'customer.firstName':'event.recipient.firstName','customer.lastName':'event.recipient.lastName','customer.email':'event.recipient.email',
       'testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','testDrive.bookedTime':'event.attributes.bookedTime',
       'links.reportUrl':'event.links.reportUrl','links.bookingUrl':'event.links.bookingUrl','links.confirmUrl':'event.links.confirmUrl'};
+    const wrap=el('div','');
     tpl.vars.forEach(v=>{
-      if(!email.mapping[v]) email.mapping[v]=defaults[v]||'event.recipient.firstName';
+      if(!a.mapping[v]) a.mapping[v]=defaults[v]||'event.recipient.firstName';
       const row=el('div','maprow');
       row.innerHTML='<code>${'+v+'}</code><span class="arrow">←</span>';
       const sel=el('select'); sel.style.flex='1';
-      SOURCES.forEach(([k,l])=>{const o=el('option',null,l);o.value=k;if(email.mapping[v]===k)o.selected=true;sel.appendChild(o);});
-      sel.addEventListener('change',()=>{email.mapping[v]=sel.value;updatePreview();});
-      row.appendChild(sel);
-      box.appendChild(row);
+      SOURCES.forEach(([k,l])=>{const o=el('option',null,l);o.value=k;if(a.mapping[v]===k)o.selected=true;sel.appendChild(o);});
+      sel.addEventListener('change',()=>{a.mapping[v]=sel.value;updatePreview();});
+      row.appendChild(sel); wrap.appendChild(row);
     });
+    body.appendChild(wrap);
+    $('#bindModal').classList.add('open');
   }
+  $('#btnCloseBind').addEventListener('click',()=>$('#bindModal').classList.remove('open'));
+  $('#btnCancelBind').addEventListener('click',()=>$('#bindModal').classList.remove('open'));
 
   let simSeq=0;
   function renderSample(){

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 邮件变量 · 发送端替换规则原型</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box} html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#64748b}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .toolbar{height:50px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .spacer{flex:1}
+  .body{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:12px;padding:12px;min-height:0}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  .ph{height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);font-weight:600;font-size:12.5px}
+  .pb{padding:12px;overflow:auto}
+  textarea{width:100%;height:180px;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.6;outline:none;resize:vertical}
+  textarea:focus{border-color:var(--brand)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:6px 8px;border-bottom:1px solid #f1f5f9;font-size:11.5px;text-align:left}
+  th{background:#f8fafc;color:var(--muted);font-weight:600}
+  input{height:28px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:11.5px;width:100%;outline:none}
+  input:focus{border-color:var(--brand)}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700}
+  .pill.TEXT{background:#eff6ff;color:#1d4ed8}.pill.URL{background:#ecfeff;color:#0e7490}
+  .pill.DATE{background:#f5f3ff;color:#6d28d9}.pill.MONEY{background:#f0fdf4;color:#15803d}
+  .ok{color:var(--ok)} .bad{color:var(--danger)} .muted{color:var(--muted)}
+  #result{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.7;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:120px}
+  #status{margin:8px 0;font-size:12px}
+  .log{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.7;color:#475569;white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:160px;overflow:auto}
+  .badge{font-size:10px;padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#475569}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">M4 触发器</a>
+  <a href="variable-admin.html">变量管理</a>
+  <a href="variable-insert-demo.html">插入变量</a>
+  <a class="active" href="variable-render-demo.html">发送替换</a>
+  <div class="foot">style: m2-template-asset</div>
+</aside>
+<div class="main">
+  <div class="crumb"><b>营销邮件</b><span>/</span><span>发送端</span><span>/</span><span>变量替换</span></div>
+  <div class="toolbar">
+    <button class="btn" data-case="ok">有值</button>
+    <button class="btn" data-case="empty">必填空值</button>
+    <button class="btn" data-case="missing">变量不存在</button>
+    <button class="btn" data-case="type">类型非法</button>
+    <button class="btn" data-case="url">URL 非法</button>
+    <button class="btn" data-case="xss">XSS 转义</button>
+    <button class="btn" data-case="recursive">一次性替换</button>
+    <span class="spacer"></span>
+    <button class="btn primary" id="btnRender">渲染</button>
+  </div>
+  <div class="body">
+    <section class="panel">
+      <div class="ph">raw 模板 + 变量值</div>
+      <div class="pb">
+        <div class="muted" style="margin-bottom:6px">原始 HTML（含 {{code}}）</div>
+        <textarea id="tpl"></textarea>
+        <div class="muted" style="margin:12px 0 6px">上游变量值（按 code）</div>
+        <table><thead><tr><th>code</th><th>类型</th><th>必填</th><th>值</th></tr></thead><tbody id="vrows"></tbody></table>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph">渲染结果 <span class="spacer"></span><span class="badge" id="mode">一次性替换</span></div>
+      <div class="pb">
+        <div id="status"></div>
+        <div id="result"></div>
+        <div class="muted" style="margin:12px 0 6px">发送日志字段</div>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  const VARS={
+    'customer.firstName':{name:'客户名',type:'TEXT',required:true,def:''},
+    'customer.email':{name:'客户邮箱',type:'TEXT',required:true,def:''},
+    'testDrive.model':{name:'车型',type:'TEXT',required:true,def:''},
+    'links.reportUrl':{name:'报告链接',type:'URL',required:true,def:''},
+    'promo.amount':{name:'活动金额',type:'MONEY',required:false,def:'0.00'},
+    'promo.expire':{name:'活动截止',type:'DATE',required:false,def:''}
+  };
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const defTpl='<p>Hi {{customer.firstName}}, your test drive of {{testDrive.model}} is confirmed.</p>\n<p>Offer {{promo.amount}} EUR until {{promo.expire}}.</p>\n<p><a href="{{links.reportUrl}}">View report</a></p>';
+  let values={
+    'customer.firstName':'Alex',
+    'customer.email':'alex@example.com',
+    'testDrive.model':'XPENG G6',
+    'links.reportUrl':'https://xpeng.com/report/td_88',
+    'promo.amount':'1299',
+    'promo.expire':'2026-12-31'
+  };
+  function renderRows(){
+    $('#vrows').innerHTML=Object.keys(VARS).map(k=>{
+      const v=VARS[k];
+      return `<tr><td><code>${k}</code></td><td><span class="pill ${v.type}">${v.type}</span></td><td>${v.required?'是':'否'}</td><td><input data-k="${k}" value="${values[k]??''}" placeholder="${v.def?'默认 '+v.def:''}"/></td></tr>`;
+    }).join('');
+    document.querySelectorAll('#vrows input').forEach(i=>i.oninput=()=>{values[i.dataset.k]=i.value;});
+  }
+  function fmt(type,val){
+    if(type==='DATE'){ if(!/^\d{4}-\d{2}-\d{2}$/.test(val)||isNaN(Date.parse(val))) throw {code:42107,msg:'变量格式非法：日期'}; return val; }
+    if(type==='MONEY'){ if(!/^-?\d+(\.\d{1,2})?$/.test(val)) throw {code:42107,msg:'变量格式非法：金额'}; return Number(val).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    if(type==='URL'){ if(!/^https?:\/\/[^\s]+$/i.test(val)) throw {code:42106,msg:'链接变量格式非法'}; return val; }
+    if(val.length>1000) throw {code:42107,msg:'变量值超长'};
+    return val;
+  }
+  function run(){
+    const tpl=$('#tpl').value;
+    const errs=[]; const used=[]; const log={event_id:'evt:TEST_DRIVE:td_88:4:17',trigger_code:'trg_testdrive_complete',template_version_id:'ver_1001_4',stage:'VALIDATE'};
+    const out=tpl.replace(/\{\{([^}]*)\}\}/g,(m,raw)=>{
+      const code=raw.trim(); used.push(code);
+      if(raw!==code || !/^[a-z][a-zA-Z0-9]*(\.[a-z][a-zA-Z0-9]*){0,3}$/.test(code)){errs.push({code:42109,msg:'模板变量占位符不合法：'+m});return m;}
+      const v=VARS[code];
+      if(!v){errs.push({code:42102,msg:'变量未定义或已失效：'+code});return m;}
+      let val=values[code];
+      if(val===undefined||val===null||val===''){
+        if(v.required){errs.push({code:val===''?42104:42103,msg:(val===''?'必填变量值为空：':'缺少必填变量：')+code});return m;}
+        val=v.def||'';
+      }
+      try{ val=fmt(v.type,val); }catch(e){errs.push({code:e.code,msg:e.msg+'：'+code});return m;}
+      return esc(val);
+    });
+    const status=$('#status'), res=$('#result');
+    if(errs.length){
+      status.innerHTML='<span class="bad">已阻断发送</span> · '+errs.map(e=>e.code+' '+e.msg).join('；');
+      res.textContent=tpl; res.style.borderColor='#fecaca'; res.style.background='#fef2f2';
+      log.error_code=errs[0].code; log.error_msg=errs[0].msg;
+    }else{
+      status.innerHTML='<span class="ok">渲染成功，可发送</span> · '+used.length+' 个 token';
+      res.textContent=out; res.style.borderColor='#bbf7d0'; res.style.background='#f0fdf4';
+      log.stage='RENDER'; log.variable_codes=used.join(',');
+    }
+    log.cost_ms=12; log.trace_id='trace_abc'; log.retry_count=0;
+    $('#log').textContent=JSON.stringify(log,null,2);
+  }
+  const cases={
+    ok:{v:{}},
+    empty:{v:{'customer.firstName':''}},
+    missing:{v:{'customer.firstName':null}},
+    type:{v:{'promo.expire':'not-a-date'}},
+    url:{v:{'links.reportUrl':'javascript:alert(1)'}},
+    xss:{v:{'customer.firstName':'<script>alert(1)<\/script>'}},
+    recursive:{v:{'customer.firstName':'{{customer.email}}'}}
+  };
+  document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{
+    values={'customer.firstName':'Alex','customer.email':'alex@example.com','testDrive.model':'XPENG G6','links.reportUrl':'https://xpeng.com/report/td_88','promo.amount':'1299','promo.expire':'2026-12-31'};
+    Object.assign(values,cases[b.dataset.case].v);
+    renderRows(); run();
+  });
+  $('#btnRender').onclick=run;
+  $('#tpl').value=defTpl; renderRows(); run();
+})();
+</script>
+</body>
+</html>
