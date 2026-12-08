@@ -10,6 +10,7 @@
   POST /trigger/event/expired/scan {"now":"2026-12-08T12:00:00"}
 """
 import json
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -55,7 +56,18 @@ ERRORS = {
     "conflict": (42048, "绑定目标变量命名冲突"),
 }
 
-SEEN = set()
+STATE_FILE = Path(__file__).with_name("scan-state.json")
+def load_seen():
+    if STATE_FILE.exists():
+        try:
+            return set(json.loads(STATE_FILE.read_text(encoding="utf-8")))
+        except Exception:
+            return set()
+    return set()
+def save_seen():
+    STATE_FILE.write_text(json.dumps(sorted(SEEN), ensure_ascii=False, indent=2), encoding="utf-8")
+
+SEEN = load_seen()
 OBJECTS = [
     {"id": "td_88", "status": "2", "entered": "2026-12-06T10:00:00", "expireHours": 24, "terminal": False, "version": 17},
     {"id": "td_89", "status": "4", "entered": "2026-12-05T10:00:00", "expireHours": 24, "terminal": True, "version": 18},
@@ -82,6 +94,7 @@ def scan(now="2026-12-08T12:00:00"):
         else:
             SEEN.add(key)
             events.append(row)
+    save_seen()
     return {"now": now, "generated": events, "suppressed": suppressed,
             "summary": {"generated": len(events), "suppressed": len(suppressed)}}
 
