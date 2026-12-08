@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 邮件变量 · 对象管理</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box} html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#64748b}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .toolbar{height:48px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .btn:hover{background:#f8fafc}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.danger{color:var(--danger);border-color:#fecaca}
+  .spacer{flex:1}
+  .body{flex:1;display:grid;grid-template-columns:260px 1fr;gap:12px;padding:12px;min-height:0}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  .ph{height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);font-weight:600;font-size:12.5px}
+  .pb{padding:14px;overflow:auto}
+  .obj{padding:9px 10px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .obj:hover{background:#f8fafc}.obj.on{background:#eff6ff;border:1px solid #bfdbfe}
+  .obj .nm{font-size:12.5px}.obj .cd{font-size:10px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+  .obj .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
+  .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stat{border:1px solid var(--line);border-radius:8px;padding:12px}
+  .stat .k{color:var(--muted);font-size:11px}.stat .v{font-size:22px;font-weight:700;margin-top:2px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .subcard{border:1px solid var(--line);border-radius:9px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .subcard b{font-size:12.5px}.subcard p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.6}
+  .subcard .go{margin-top:auto;font-size:11.5px;color:var(--brand);text-decoration:none}
+  .meta{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:12px;margin-bottom:14px}
+  .meta .k{color:var(--muted)}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700}
+  .pill.on{background:#dcfce7;color:#166534}.pill.off{background:#fef3c7;color:#92400e}
+  .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-back.open{display:flex}
+  .modal{width:min(640px,100%);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .mh,.mf{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .mf{border-bottom:0;border-top:1px solid var(--line);justify-content:flex-end}
+  .mb{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mb .full{grid-column:1/3}
+  label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+  input,select{height:30px;width:100%;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:12px;outline:none}
+  input:focus,select:focus{border-color:var(--brand)}
+  .toast{position:fixed;right:22px;bottom:22px;background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">触发器配置</a>
+  <a class="active" href="object-admin.html">对象管理</a>
+  <a href="event-admin.html">事件管理</a>
+  <div class="foot">style: m2-template-asset</div>
+</aside>
+<div class="main">
+  <div class="crumb"><b>营销邮件</b><span>/</span><span>触发器</span><span>/</span><span>对象管理</span></div>
+  <div class="toolbar">
+    <button class="btn primary" id="btnAdd">+ 新增对象</button>
+    <span class="spacer"></span>
+    <a class="btn" href="m4-trigger.html">返回触发器配置</a>
+  </div>
+  <div class="body">
+    <aside class="panel">
+      <div class="ph">对象列表 <span class="spacer"></span><span class="muted" id="count"></span></div>
+      <div class="pb" id="objects"></div>
+    </aside>
+    <section class="panel">
+      <div class="ph">对象详情 <span class="spacer"></span><span class="muted" id="meta"></span></div>
+      <div class="pb">
+        <div class="meta">
+          <span class="k">对象编码</span><span><code id="dType"></code></span>
+          <span class="k">对象名称</span><span id="dName"></span>
+          <span class="k">描述</span><span id="dDesc"></span>
+          <span class="k">状态</span><span id="dStatus"></span>
+        </div>
+        <div class="statgrid">
+          <div class="stat"><div class="k">对象变量</div><div class="v" id="cVars">0</div></div>
+          <div class="stat"><div class="k">状态值</div><div class="v" id="cStatus">0</div></div>
+          <div class="stat"><div class="k">事件类型</div><div class="v" id="cEvents">0</div></div>
+        </div>
+        <div class="cards">
+          <div class="subcard"><b>对象变量</b><p>对象的业务字段，用于动作变量绑定（邮件/短信/Webhook）。</p><a class="go" id="goVars" href="#">进入对象变量 →</a></div>
+          <div class="subcard"><b>状态集合</b><p>对象状态值、终态、合法迁移；事件引用状态。</p><a class="go" id="goStatus" href="#">进入状态定义 →</a></div>
+          <div class="subcard"><b>事件类型</b><p>状态变更 / 状态过期等触发动作。</p><a class="go" id="goEvents" href="#">进入事件管理 →</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-back" id="modal">
+  <div class="modal">
+    <div class="mh"><b id="modalTitle">新增对象</b><span class="spacer"></span><button class="btn" id="btnClose">×</button></div>
+    <div class="mb">
+      <div><label>对象编码 objectType</label><input id="fType" placeholder="CONTRACT"/></div>
+      <div><label>对象名称</label><input id="fName" placeholder="合同"/></div>
+      <div class="full"><label>描述</label><input id="fDesc" placeholder="可选"/></div>
+      <div><label>状态</label><select id="fEnabled"><option value="1">启用</option><option value="0">停用</option></select></div>
+    </div>
+    <div class="mf"><button class="btn" id="btnCancel">取消</button><button class="btn primary" id="btnSave">保存</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1500);}
+  const objects=[
+    {type:'TEST_DRIVE',name:'试驾',desc:'试驾预约与完成',enabled:1,vars:15,statuses:6,events:2},
+    {type:'OPPORTUNITY',name:'线索/商机',desc:'销售机会与阶段',enabled:1,vars:12,statuses:7,events:2},
+    {type:'CUSTOMER',name:'客户',desc:'客户与订阅状态',enabled:1,vars:10,statuses:2,events:2},
+    {type:'ORDER',name:'订单',desc:'订单状态',enabled:1,vars:11,statuses:4,events:1},
+    {type:'QUOTATION',name:'报价单',desc:'报价单状态',enabled:1,vars:10,statuses:4,events:1}
+  ];
+  let cur=0, edit=null;
+  const obj=()=>objects[cur];
+  function renderObjects(){
+    $('#objects').innerHTML=objects.map((o,i)=>`<div class="obj ${i===cur?'on':''}" data-i="${i}"><span class="dot" style="background:${o.enabled?'#16a34a':'#d97706'}"></span><div><div class="nm">${o.name}</div><div class="cd">${o.type}</div></div></div>`).join('');
+    $('#count').textContent=objects.length+' 个';
+    $$('#objects .obj').forEach(el=>el.onclick=()=>{cur=+el.dataset.i;renderDetail();});
+  }
+  function renderDetail(){
+    const o=obj();
+    $('#meta').textContent=o.name+' · '+o.type;
+    $('#dType').textContent=o.type;$('#dName').textContent=o.name;$('#dDesc').textContent=o.desc||'—';
+    $('#dStatus').innerHTML='<span class="pill '+(o.enabled?'on':'off')+'">'+(o.enabled?'启用':'停用')+'</span>';
+    $('#cVars').textContent=o.vars;$('#cStatus').textContent=o.statuses;$('#cEvents').textContent=o.events;
+    $('#goVars').href='object-variable-admin.html?object='+encodeURIComponent(o.type);
+    $('#goStatus').href='object-status-admin.html?object='+encodeURIComponent(o.type);
+    $('#goEvents').href='event-admin.html?object='+encodeURIComponent(o.type);
+  }
+  function openObj(o){
+    edit=o||null;$('#modalTitle').textContent=o?'编辑对象':'新增对象';
+    $('#fType').value=o?o.type:'';$('#fType').disabled=!!o;
+    $('#fName').value=o?o.name:'';$('#fDesc').value=o?o.desc:'';$('#fEnabled').value=o?o.enabled:1;
+    $('#modal').classList.add('open');
+  }
+  $('#btnAdd').onclick=()=>openObj(null);
+  $('#btnClose').onclick=$('#btnCancel').onclick=()=>$('#modal').classList.remove('open');
+  $('#btnSave').onclick=()=>{
+    const type=$('#fType').value.trim().toUpperCase(),name=$('#fName').value.trim();
+    if(!/^[A-Z][A-Z0-9_]{1,31}$/.test(type)){toast('对象编码不合法');return;}
+    if(!name){toast('对象名称不能为空');return;}
+    if(!edit&&objects.some(o=>o.type===type)){toast('对象已存在');return;}
+    if(edit){Object.assign(edit,{name,desc:$('#fDesc').value.trim(),enabled:+$('#fEnabled').value});}
+    else{objects.push({type,name,desc:$('#fDesc').value.trim(),enabled:+$('#fEnabled').value,vars:0,statuses:0,events:0});cur=objects.length-1;}
+    $('#modal').classList.remove('open');renderObjects();renderDetail();toast('对象已保存');
+  };
+  renderObjects();renderDetail();
+})();
+</script>
+</body>
+</html>

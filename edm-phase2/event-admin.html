@@ -47,6 +47,7 @@
   <a href="m2-template-asset.html">M2 模板 / 素材</a>
   <a href="m3-segment.html">M3 人群</a>
   <a href="m4-trigger.html">触发器配置</a>
+  <a href="object-admin.html">对象管理</a>
   <a href="object-status-admin.html">对象状态定义</a>
   <a href="object-variable-admin.html">对象变量管理</a>
   <a class="active" href="event-admin.html">事件管理</a>
@@ -62,7 +63,7 @@
   <div class="content">
     <div class="panel">
       <table>
-        <thead><tr><th>事件类型</th><th>含义</th><th>触发条件</th><th>必填配置</th><th>状态</th><th>操作</th></tr></thead>
+        <thead><tr><th>事件类型</th><th>含义</th><th>触发条件</th><th>必填配置</th><th>扫描/幂等</th><th>状态</th><th>操作</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -75,12 +76,12 @@
 (function(){
   const $=s=>document.querySelector(s);
   const events=[
-    {type:'STATUS_CHANGED',name:'状态变更',cond:'fromStatus → toStatus',config:'fromStatus、toStatus',enabled:1},
-    {type:'STATUS_EXPIRED',name:'状态过期',cond:'当前状态 + 停留时长 ≥ 阈值',config:'status、duration',enabled:1}
+    {type:'STATUS_CHANGED',name:'状态变更',cond:'fromStatus → toStatus',config:'fromStatus、toStatus',scan:'事件即时；幂等 eventId + transition',enabled:1},
+    {type:'STATUS_EXPIRED',name:'状态过期',cond:'当前状态 + 停留时长 ≥ expireHours',config:'status、expireHours',scan:'每 10 分钟扫描；幂等 objectId + eventType + statusCode + statusVersion',enabled:1}
   ];
   function render(){
     $('#rows').innerHTML=events.map((e,i)=>`<tr>
-      <td><code>${e.type}</code></td><td>${e.name}</td><td>${e.cond}</td><td>${e.config}</td>
+      <td><code>${e.type}</code></td><td>${e.name}</td><td>${e.cond}</td><td>${e.config}</td><td>${e.scan}</td>
       <td><span class="pill ${e.enabled?'on':'off'}">${e.enabled?'启用':'停用'}</span></td>
       <td><button class="btn" data-toggle="${i}">${e.enabled?'停用':'启用'}</button></td>
     </tr>`).join('');

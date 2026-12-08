@@ -176,8 +176,7 @@
         <select id="trgStatus"><option value="">全部状态</option><option value="ENABLED">已启用</option><option value="DISABLED">已停用</option></select>
         <div class="spacer"></div>
         <button class="btn" id="btnSimulate">⚡ 模拟状态事件</button>
-        <a class="btn" href="object-status-admin.html" style="text-decoration:none">对象管理</a>
-        <a class="btn" href="object-variable-admin.html" style="text-decoration:none">对象变量</a>
+        <a class="btn" href="object-admin.html" style="text-decoration:none">对象管理</a>
         <a class="btn" href="event-admin.html" style="text-decoration:none">事件管理</a>
         <button class="btn primary" id="btnNewTrg">+ 新建触发器</button>
       </div>
@@ -487,6 +486,11 @@ CRM 侧建议：
     {id:'tpl_1002',name:'G9L 上市发布邀请',version:2,vars:['customer.firstName','links.bookingUrl']},
     {id:'tpl_1004',name:'订阅确认 Double Opt-in',version:4,vars:['customer.firstName','links.confirmUrl']}
   ];
+  const SMS_TEMPLATES={
+    SMS_TD_THANKS:{name:'试驾完成短信',vars:['customer.firstName','testDrive.model']},
+    SMS_BOOKING:{name:'试驾预约提醒',vars:['customer.firstName','testDrive.bookedTime']}
+  };
+  const WEBHOOK_VARS=['eventId','customerName','vehicleModel','storeName','reportUrl'];
   const SOURCES=[
     ['event.recipient.firstName','收件人名'],
     ['event.recipient.lastName','收件人姓'],
@@ -738,10 +742,14 @@ CRM 侧建议：
         const loc=el('select'); ['en-GB','de-DE','fr-FR','nl-NL','es-ES'].forEach(v=>{const o=el('option',null,v);o.value=v;if(a.locale===v)o.selected=true;loc.appendChild(o);});
         loc.addEventListener('change',()=>{a.locale=loc.value;});
         const delay=el('input'); delay.type='number'; delay.value=a.delay; delay.title='延迟秒数'; delay.addEventListener('input',()=>{a.delay=Number(delay.value)||0;});
-        grid.appendChild(tpl);grid.appendChild(loc);grid.appendChild(delay);grid.appendChild(el('div','hint','渠道 SMS'));
+        const bind=el('button','btn','对象变量绑定 '+Object.keys(a.mapping||{}).length+' 项');
+        bind.addEventListener('click',()=>openBind(i));
+        grid.appendChild(tpl);grid.appendChild(loc);grid.appendChild(delay);grid.appendChild(el('div','hint','渠道 SMS'));grid.appendChild(bind);
       } else {
         const url=el('input'); url.type='text'; url.placeholder='https://...'; url.value=a.url||''; url.addEventListener('input',()=>{a.url=url.value;});
-        grid.appendChild(url);grid.appendChild(el('div','hint','预留'));grid.appendChild(el('div','hint',''));grid.appendChild(el('div','hint',''));
+        const bind=el('button','btn','对象变量绑定 '+Object.keys(a.mapping||{}).length+' 项');
+        bind.addEventListener('click',()=>openBind(i));
+        grid.appendChild(url);grid.appendChild(el('div','hint','Webhook 参数'));grid.appendChild(bind);grid.appendChild(el('div','hint',''));
       }
       card.appendChild(grid);
       box.appendChild(card);
@@ -756,20 +764,30 @@ CRM 侧建议：
   }));
 
   function openBind(idx){
-    const a=state.draft.actions[idx]; if(!a||a.type!=='EMAIL') return;
-    const tpl=TEMPLATES.find(x=>x.id===a.template);
+    const a=state.draft.actions[idx]; if(!a) return;
+    let vars=[], title='';
+    if(a.type==='EMAIL'){
+      const tpl=TEMPLATES.find(x=>x.id===a.template);
+      if(!tpl){ toast('请先选择邮件模板'); return; }
+      vars=tpl.vars; title='邮件模板 · '+tpl.name;
+    } else if(a.type==='SMS'){
+      const tpl=SMS_TEMPLATES[a.template]||SMS_TEMPLATES.SMS_TD_THANKS;
+      vars=tpl.vars; title='短信模板 · '+tpl.name;
+    } else {
+      vars=WEBHOOK_VARS; title='Webhook 参数';
+    }
     const body=$('#bindBody'); body.innerHTML='';
-    $('#bindTitle').textContent='对象变量绑定 · 动作#'+(idx+1)+(tpl?' · '+tpl.name:'');
-    if(!tpl){ body.innerHTML='<div class="hint">请先选择邮件模板</div>'; $('#bindModal').classList.add('open'); return; }
+    $('#bindTitle').textContent='对象变量绑定 · 动作#'+(idx+1)+' · '+title;
     a.mapping=a.mapping||{};
     const defaults={'customer.firstName':'event.recipient.firstName','customer.lastName':'event.recipient.lastName','customer.email':'event.recipient.email',
       'testDrive.model':'event.attributes.vehicleModel','testDrive.storeName':'event.attributes.storeName','testDrive.bookedTime':'event.attributes.bookedTime',
-      'links.reportUrl':'event.links.reportUrl','links.bookingUrl':'event.links.bookingUrl','links.confirmUrl':'event.links.confirmUrl'};
+      'links.reportUrl':'event.links.reportUrl','links.bookingUrl':'event.links.bookingUrl','links.confirmUrl':'event.links.confirmUrl',
+      'eventId':'event.eventId','customerName':'event.recipient.firstName','vehicleModel':'event.attributes.vehicleModel','storeName':'event.attributes.storeName','reportUrl':'event.links.reportUrl'};
     const wrap=el('div','');
-    tpl.vars.forEach(v=>{
+    vars.forEach(v=>{
       if(!a.mapping[v]) a.mapping[v]=defaults[v]||'event.recipient.firstName';
       const row=el('div','maprow');
-      row.innerHTML='<code>${'+v+'}</code><span class="arrow">←</span>';
+      row.innerHTML='<code>'+v+'</code><span class="arrow">←</span>';
       const sel=el('select'); sel.style.flex='1';
       SOURCES.forEach(([k,l])=>{const o=el('option',null,l);o.value=k;if(a.mapping[v]===k)o.selected=true;sel.appendChild(o);});
       sel.addEventListener('change',()=>{a.mapping[v]=sel.value;updatePreview();});

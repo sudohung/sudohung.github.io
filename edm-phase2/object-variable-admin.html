@@ -74,6 +74,7 @@
   <a href="m2-template-asset.html">M2 模板 / 素材</a>
   <a href="m3-segment.html">M3 人群</a>
   <a href="m4-trigger.html">触发器配置</a>
+  <a href="object-admin.html">对象管理</a>
   <a href="object-status-admin.html">对象状态定义</a>
   <a href="event-admin.html">事件管理</a>
   <a class="active" href="object-variable-admin.html">对象变量管理</a>
@@ -234,6 +235,8 @@
   };
   function renderAll(){renderObjects();renderRows();}
   $('#q').oninput=renderRows;$('#ftype').onchange=renderRows;$('#varType').onchange=updateCompat;$('#fieldSel').onchange=updateCompat;
+  const qp=new URLSearchParams(location.search).get("object");
+  if(qp){const i=objects.findIndex(o=>o.type===qp);if(i>=0)cur=i;}
   renderAll();
 })();
 </script>
