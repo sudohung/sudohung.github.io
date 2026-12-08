@@ -1,4 +1,4 @@
-/* 对象变量 + 三类渠道模板变量契约（原型 mock，字段结构对齐后端契约） */
+/* 对象变量 + 三类渠道模板变量契约（与 demo/mock/trigger_api.py 响应一致；生产替换为真实模板服务） */
 window.OBJECT_VARIABLES = {
   'recipient.firstName': { type: 'TEXT', required: true, sample: 'Alex' },
   'recipient.lastName': { type: 'TEXT', required: true, sample: 'Chen' },
