@@ -177,7 +177,8 @@
         <div class="spacer"></div>
         <button class="btn" id="btnSimulate">⚡ 模拟状态事件</button>
         <a class="btn" href="object-status-admin.html" style="text-decoration:none">对象管理</a>
-        <a class="btn" href="event-field-admin.html" style="text-decoration:none">事件管理</a>
+        <a class="btn" href="object-variable-admin.html" style="text-decoration:none">对象变量</a>
+        <a class="btn" href="event-admin.html" style="text-decoration:none">事件管理</a>
         <button class="btn primary" id="btnNewTrg">+ 新建触发器</button>
       </div>
       <div class="content">
@@ -219,7 +220,7 @@
                 <div class="full"><label>从状态（可多选）</label><div class="chips" id="bFrom"></div></div>
                 <div class="full"><label>到状态（单选）</label><div class="chips" id="bTo"></div></div>
               </div>
-              <div class="hint" style="margin-top:8px">状态值：<a href="object-status-admin.html">对象状态定义</a> · 字段路径：<a href="event-field-admin.html">事件字段定义</a></div>
+              <div class="hint" style="margin-top:8px">状态值：<a href="object-status-admin.html">对象状态定义</a> · 对象变量：<a href="object-variable-admin.html">对象变量管理</a> · 事件：<a href="event-admin.html">事件管理</a></div>
             </div>
 
             <div class="sec">
@@ -496,7 +497,9 @@ CRM 侧建议：
     ['event.links.reportUrl','事件.报告链接'],
     ['event.links.bookingUrl','事件.预约链接'],
     ['event.links.confirmUrl','事件.确认链接'],
-    ['constant','固定值']
+    ['constant','固定值'],
+    ['system.unsubscribeUrl','系统·退订链接'],
+    ['system.viewInBrowserUrl','系统·浏览器打开']
   ];
 
   /* ---------- 数据 ---------- */
@@ -727,7 +730,7 @@ CRM 侧建议：
         loc.addEventListener('change',()=>{a.locale=loc.value;updatePreview();});
         const delay=el('input'); delay.type='number'; delay.value=a.delay; delay.title='延迟秒数'; delay.addEventListener('input',()=>{a.delay=Number(delay.value)||0;updatePreview();});
         const add=el('div','hint','模板 v'+(TEMPLATES.find(x=>x.id===a.template)||{}).version);
-        const bind=el('button','btn','变量绑定 '+Object.keys(a.mapping||{}).length+' 项');
+        const bind=el('button','btn','对象变量绑定 '+Object.keys(a.mapping||{}).length+' 项');
         bind.addEventListener('click',()=>openBind(i));
         grid.appendChild(tpl);grid.appendChild(loc);grid.appendChild(delay);grid.appendChild(add);grid.appendChild(bind);
       } else if(a.type==='SMS'){
@@ -756,7 +759,7 @@ CRM 侧建议：
     const a=state.draft.actions[idx]; if(!a||a.type!=='EMAIL') return;
     const tpl=TEMPLATES.find(x=>x.id===a.template);
     const body=$('#bindBody'); body.innerHTML='';
-    $('#bindTitle').textContent='变量绑定 · 动作#'+(idx+1)+(tpl?' · '+tpl.name:'');
+    $('#bindTitle').textContent='对象变量绑定 · 动作#'+(idx+1)+(tpl?' · '+tpl.name:'');
     if(!tpl){ body.innerHTML='<div class="hint">请先选择邮件模板</div>'; $('#bindModal').classList.add('open'); return; }
     a.mapping=a.mapping||{};
     const defaults={'customer.firstName':'event.recipient.firstName','customer.lastName':'event.recipient.lastName','customer.email':'event.recipient.email',
@@ -790,6 +793,7 @@ CRM 侧建议：
       traceId:'trace_abc'};
   }
   function resolveSource(path){
+    if(path.startsWith('system.')) return '系统注入';
     const ev=renderSample();
     if(path==='constant') return '固定值';
     const parts=path.split('.').slice(1);

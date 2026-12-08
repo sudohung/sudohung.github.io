@@ -132,10 +132,10 @@
     {code:'trg_testdrive_complete_v3',name:'试驾完成 → v5（异常样例）',priority:30,templates:['extra']}
   ];
   const defaultMap={
-    'customer.firstName':{src:'EVENT_FIELD',path:'recipient.firstName',required:true,def:''},
-    'testDrive.model':{src:'EVENT_FIELD',path:'attributes.vehicleModel',required:true,def:''},
-    'links.reportUrl':{src:'EVENT_FIELD',path:'links.reportUrl',required:true,def:''},
-    'promo.amount':{src:'EVENT_FIELD',path:'attributes.amount',required:false,def:'0.00'},
+    'customer.firstName':{src:'OBJECT_VARIABLE',path:'recipient.firstName',required:true,def:''},
+    'testDrive.model':{src:'OBJECT_VARIABLE',path:'attributes.vehicleModel',required:true,def:''},
+    'links.reportUrl':{src:'OBJECT_VARIABLE',path:'links.reportUrl',required:true,def:''},
+    'promo.amount':{src:'OBJECT_VARIABLE',path:'attributes.amount',required:false,def:'0.00'},
     'extra.unknown':{src:'',path:'',required:true,def:''}
   };
   let curTrigger=0, curTpl='v4', mapping={}, scenario='ok';
@@ -158,7 +158,7 @@
       $('#rows').innerHTML=tpl.vars.map(v=>{
         const m=mapping[v.code]||{src:'',path:'',required:v.required,def:''};
         return `<tr><td><code>${v.code}</code><div class="path">${v.type}</div></td>
-          <td><select data-k="${v.code}" data-f="src"><option value="">未配置</option><option ${m.src==='EVENT_FIELD'?'selected':''}>EVENT_FIELD</option><option ${m.src==='CONSTANT'?'selected':''}>CONSTANT</option><option ${m.src==='SYSTEM'?'selected':''}>SYSTEM</option></select></td>
+          <td><select data-k="${v.code}" data-f="src"><option value="">未配置</option><option ${m.src==='OBJECT_VARIABLE'?'selected':''}>OBJECT_VARIABLE</option><option ${m.src==='CONSTANT'?'selected':''}>CONSTANT</option><option ${m.src==='SYSTEM'?'selected':''}>SYSTEM</option></select></td>
           <td><input data-k="${v.code}" data-f="path" value="${m.path||''}" placeholder="recipient.firstName"/></td>
           <td>${v.required?'<span class="pill bad">必填</span>':'<span class="pill">可选</span>'}</td>
           <td><input data-k="${v.code}" data-f="def" value="${m.def||''}" style="width:70px"/></td>
@@ -177,7 +177,7 @@
     tpl.vars.forEach(v=>{
       const m=mapping[v.code]||{};
       if(!m.src||!m.path){ if(v.required) errs.push('变量 '+v.code+' 未配置映射'); }
-      if(m.src==='EVENT_FIELD' && m.path && getPath(eventPayload(),m.path)===undefined && v.required) errs.push('来源字段不存在：'+m.path);
+      if(m.src==='OBJECT_VARIABLE' && m.path && getPath(eventPayload(),m.path)===undefined && v.required) errs.push('来源字段不存在：'+m.path);
     });
     Object.keys(mapping).forEach(k=>{if(!tpl.vars.find(v=>v.code===k)) warns.push('映射多余：'+k+'（已忽略）');});
     return {errs,warns};

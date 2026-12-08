@@ -307,7 +307,7 @@
     {name:'试驾完成 → v5（异常）',prio:30,tpls:['extra']}
   ];
   let ti=0, tk='v4', mapping={};
-  function resetMap(){mapping={};templates[tk].vars.forEach(c=>{const v=vars.find(x=>x.code===c);mapping[c]={src:'EVENT_FIELD',path:({ 'customer.firstName':'recipient.firstName','testDrive.model':'attributes.vehicleModel','links.reportUrl':'links.reportUrl','promo.amount':'attributes.amount'}[c]||''),req:v?v.req:1};});}
+  function resetMap(){mapping={};templates[tk].vars.forEach(c=>{const v=vars.find(x=>x.code===c);mapping[c]={src:'OBJECT_VARIABLE',path:({ 'customer.firstName':'recipient.firstName','testDrive.model':'attributes.vehicleModel','links.reportUrl':'links.reportUrl','promo.amount':'attributes.amount'}[c]||''),req:v?v.req:1};});}
   function renderTriggers(){
     $('#triggers').innerHTML=triggers.map((t,i)=>`<div class="trg ${i===ti?'on':''}" data-i="${i}"><b>${t.name}</b><div class="muted">priority ${t.prio}</div>${t.tpls.map(k=>`<div class="tpl ${k===tk&&i===ti?'on':''}" data-t="${k}" data-i="${i}">${templates[k].name} · ${templates[k].version}</div>`).join('')}</div>`).join('');
     $$('.trg').forEach(el=>el.onclick=()=>{ti=+el.dataset.i;tk=triggers[ti].tpls[0];resetMap();drawMap();});

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<base href="/edm-phase2/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M2 邮件变量 · 事件管理</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box} html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:#64748b}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .toolbar{height:48px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .btn:hover{background:#f8fafc}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .spacer{flex:1}
+  .content{flex:1;overflow:auto;padding:16px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px 12px;border-bottom:1px solid #f1f5f9;font-size:12px;text-align:left;vertical-align:top}
+  th{background:#f8fafc;color:var(--muted);font-weight:600}
+  code{background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:11px}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700}
+  .pill.on{background:#dcfce7;color:#166534}.pill.off{background:#fef3c7;color:#92400e}
+  .hint{color:#64748b;font-size:11.5px;line-height:1.7}
+  .note{margin-top:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:10px 12px;font-size:11.5px}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="logo"><span class="mark">XP</span><b>营销邮件 · 二期</b></div>
+  <div class="group">EDM PROTOTYPE</div>
+  <a href="m1-editor.html">M1 编辑器</a>
+  <a href="m2-template-asset.html">M2 模板 / 素材</a>
+  <a href="m3-segment.html">M3 人群</a>
+  <a href="m4-trigger.html">触发器配置</a>
+  <a href="object-status-admin.html">对象状态定义</a>
+  <a href="object-variable-admin.html">对象变量管理</a>
+  <a class="active" href="event-admin.html">事件管理</a>
+  <div class="foot">style: m2-template-asset</div>
+</aside>
+<div class="main">
+  <div class="crumb"><b>营销邮件</b><span>/</span><span>触发器</span><span>/</span><span>事件管理</span></div>
+  <div class="toolbar">
+    <button class="btn primary" id="btnAdd">+ 新增事件</button>
+    <span class="spacer"></span>
+    <a class="btn" href="m4-trigger.html">返回触发器配置</a>
+  </div>
+  <div class="content">
+    <div class="panel">
+      <table>
+        <thead><tr><th>事件类型</th><th>含义</th><th>触发条件</th><th>必填配置</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="note">
+      事件是“调用触发器的动作”，不是字段来源。事件运行时携带对象变量快照；绑定来源是对象变量，不是事件。
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const events=[
+    {type:'STATUS_CHANGED',name:'状态变更',cond:'fromStatus → toStatus',config:'fromStatus、toStatus',enabled:1},
+    {type:'STATUS_EXPIRED',name:'状态过期',cond:'当前状态 + 停留时长 ≥ 阈值',config:'status、duration',enabled:1}
+  ];
+  function render(){
+    $('#rows').innerHTML=events.map((e,i)=>`<tr>
+      <td><code>${e.type}</code></td><td>${e.name}</td><td>${e.cond}</td><td>${e.config}</td>
+      <td><span class="pill ${e.enabled?'on':'off'}">${e.enabled?'启用':'停用'}</span></td>
+      <td><button class="btn" data-toggle="${i}">${e.enabled?'停用':'启用'}</button></td>
+    </tr>`).join('');
+    document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const e=events[+b.dataset.toggle];e.enabled=e.enabled?0:1;render();});
+  }
+  $('#btnAdd').onclick=()=>alert('原型预留：新增事件类型（建议 P2）');
+  render();
+})();
+</script>
+</body>
+</html>
