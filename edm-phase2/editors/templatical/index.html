@@ -60,6 +60,8 @@
           <select id="account"></select>
           <label>模板名称</label>
           <input id="name" style="width:280px" />
+          <button id="edm-save-draft" style="height:30px;border:0;border-radius:6px;padding:0 12px;background:#7c5cff;color:#fff;font-weight:700;cursor:pointer">保存草稿</button>
+          <span id="edm-save-status" style="color:#a5b4fc;font-size:11px"></span>
           <span id="status">初始化中...</span>
           <span class="hint">正文输入 <code>{{</code> 打开原生变量选择器</span>
         </div>
@@ -84,6 +86,32 @@
   if(el) el.textContent=s==='TRANSACTIONAL'?'事务变量':'营销变量';
   var a=document.getElementById('edm-var-link');
   if(a) a.href='/edm-phase2/variable-admin.html?set='+s;
+})();
+</script>
+<script>
+(function(){
+  var KEY='edm.templatical.drafts.v1';
+  function read(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function fmt(d){ var p=function(n){return String(n).padStart(2,'0');}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()); }
+  function toast(text){
+    var t=document.createElement('div');
+    t.textContent=text;
+    t.style.cssText='position:fixed;right:20px;bottom:64px;z-index:99999;background:#15803d;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;box-shadow:0 10px 30px #0004';
+    document.body.appendChild(t); setTimeout(function(){t.remove();},2400);
+  }
+  function saveDraft(source){
+    var name=(document.getElementById('name').value||'').trim()||'未命名模板';
+    var type=localStorage.getItem('edm.templateType')||'MARKETING';
+    var rec={name:name,templateType:type,source:source||'draft',savedAt:new Date().toISOString(),editorHtml:(document.getElementById('editor').innerHTML||'').slice(0,20000)};
+    var list=read(); list.unshift(rec); localStorage.setItem(KEY,JSON.stringify(list.slice(0,20)));
+    localStorage.setItem('edm.templatical.lastSaved',JSON.stringify(rec));
+    var st=document.getElementById('edm-save-status'); if(st) st.textContent='已保存 '+fmt(new Date());
+    toast('已保存草稿：'+name);
+  }
+  var btn=document.getElementById('edm-save-draft'); if(btn) btn.addEventListener('click',function(){saveDraft('draft');});
+  var orig=document.getElementById('save'); if(orig) orig.addEventListener('click',function(){saveDraft('mailchimp');});
+  document.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveDraft('shortcut');} });
+  try{ var last=JSON.parse(localStorage.getItem('edm.templatical.lastSaved')||'null'); if(last&&last.savedAt){var st=document.getElementById('edm-save-status'); if(st) st.textContent='上次保存 '+last.savedAt.replace('T',' ').slice(0,16);} }catch(e){}
 })();
 </script>
 </body>

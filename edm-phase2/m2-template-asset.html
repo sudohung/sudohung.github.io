@@ -499,6 +499,26 @@ event(recipient, vars)
     uploadFiles: []
   };
 
+  function mergeTemplaticalDrafts(){
+    try{
+      const list=JSON.parse(localStorage.getItem('edm.templatical.drafts.v1')||'[]');
+      if(!Array.isArray(list)) return;
+      list.slice().reverse().forEach(function(r,i){
+        if(!r||!r.name) return;
+        const exists=state.templates.some(t=>t.name===r.name && t.templateType===(r.templateType||'MARKETING'));
+        if(exists) return;
+        state.templates.unshift({
+          id:'tpl_draft_'+Date.now()+'_'+i, name:r.name, category:'草稿', templateType:r.templateType||'MARKETING',
+          car:'通用', locale:'en-GB', status:'DRAFT', currentVersion:1, updatedBy:'Templatical',
+          updatedAt:r.savedAt?new Date(r.savedAt).toLocaleString('sv-SE').slice(0,16):'',
+          description:'来自 Templatical「保存草稿」',
+          versions:[{no:1,status:'DRAFT',publishedAt:'',providerOutId:''}], usage:[]
+        });
+      });
+    }catch(e){}
+  }
+  mergeTemplaticalDrafts();
+
   const assetSrc = (a) => a.localUrl || (IMG + a.file);
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, html) => { const n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n; };
