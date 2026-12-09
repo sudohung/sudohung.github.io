@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<base href="/edm-phase2/">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M5 · 分人分时区发送（PRD 原型）</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{--bg:#f1f5f9;--panel:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand-weak:#eff6ff;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden;font-size:13px}
+  .rail{width:200px;flex:0 0 200px;background:var(--nav);color:#cbd5e1;display:flex;flex-direction:column}
+  .rail .logo{height:56px;display:flex;align-items:center;gap:9px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rail .logo .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .rail .logo b{color:#fff;font-size:13px}
+  .rail .group{padding:15px 12px 6px;font-size:10px;letter-spacing:.08em;color:#64748b;text-transform:uppercase}
+  .rail a{display:flex;align-items:center;gap:9px;margin:2px 8px;padding:8px 10px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+  .rail a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .rail a.active{background:#1d4ed8;color:#fff;font-weight:600}
+  .rail .foot{margin-top:auto;padding:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:9px;align-items:center}
+  .rail .avatar{width:26px;height:26px;border-radius:50%;background:#1e293b;display:grid;place-items:center;font-size:11px;color:#93c5fd}
+  .rail .foot small{display:block;color:#64748b;font-size:10.5px}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .crumb{height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;color:var(--muted);font-size:11.5px;background:#fff;border-bottom:1px solid var(--line)}
+  .crumb b{color:var(--ink)}
+  .tabs{height:48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;gap:4px;padding:0 16px}
+  .tab{height:36px;padding:0 14px;border:0;background:transparent;color:#475569;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
+  .tab.on{color:var(--brand);font-weight:600;border-bottom-color:var(--brand)}
+  .tab .badge{background:#e2e8f0;color:#475569;border-radius:999px;padding:0 6px;font-size:10px}
+  .tab.on .badge{background:#dbeafe;color:#1d4ed8}
+  .content{flex:1;overflow:auto;padding:16px}
+  .btn{height:30px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:7px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:#1d4ed8}
+  .btn.danger{color:var(--danger);border-color:#fecaca}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  select,input[type=text],input[type=date],input[type=time],input[type=number]{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:12px;background:#fff;color:#334155;outline:none}
+  select:focus,input:focus{border-color:var(--brand)}
+  .grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card .hd{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .card .hd b{font-size:12.5px}
+  .card .bd{padding:14px}
+  .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .formgrid .full{grid-column:1/3}
+  .formgrid label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .formgrid select,.formgrid input{width:100%;height:32px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;height:30px}
+  .seg button{border:0;background:#fff;padding:0 11px;font-size:11.5px;color:#475569;cursor:pointer}
+  .seg button + button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--brand-weak);color:var(--brand);font-weight:600}
+  .summary{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:9px 11px;font-size:11.5px;line-height:1.7;color:#334155}
+  .summary b{color:#1d4ed8}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+  .stat{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff}
+  .stat .k{font-size:10.5px;color:var(--muted)}
+  .stat .v{font-size:19px;font-weight:700;margin-top:3px}
+  .stat .s{font-size:10px;color:var(--muted);margin-top:2px}
+  .stat.ok .v{color:var(--ok)} .stat.warn .v{color:var(--warn)} .stat.err .v{color:var(--danger)}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:10.5px;color:var(--muted);text-align:left;font-weight:600;padding:9px 10px;background:#f8fafc;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid #f1f5f9;font-size:11.5px;vertical-align:middle}
+  tbody tr:hover{background:#f8fafc}
+  tbody tr:last-child td{border-bottom:0}
+  .pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:600;white-space:nowrap}
+  .pill.sent{background:#dcfce7;color:#166534}
+  .pill.sched{background:#dbeafe;color:#1d4ed8}
+  .pill.fail{background:#fee2e2;color:#991b1b}
+  .pill.partial{background:#fef3c7;color:#92400e}
+  .pill.skip{background:#e2e8f0;color:#475569}
+  .chip{display:inline-block;padding:1px 6px;border-radius:5px;background:#f1f5f9;color:#475569;font-size:10px;margin-right:4px}
+  .chip.blue{background:#eff6ff;color:#1d4ed8}
+  .chip.warn{background:#fffbeb;color:#92400e}
+  .bucket{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:6px;background:#fff}
+  .bucket .tz{width:150px}
+  .bucket .tz b{font-size:11.5px;display:block}
+  .bucket .tz small{color:var(--muted);font-size:10px}
+  .bucket .cnt{width:78px;text-align:right}
+  .bucket .cnt b{font-size:13px}
+  .bucket .times{flex:1;font-size:10.5px;color:var(--muted);line-height:1.5}
+  .bucket .times code{background:#f8fafc;padding:1px 5px;border-radius:4px;font-size:10px}
+  .bucket .bar{width:120px;height:6px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+  .bucket .bar > i{display:block;height:100%;background:var(--brand)}
+  .warnbox{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:9px 11px;font-size:11px;line-height:1.65}
+  .okbox{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:9px 11px;font-size:11px;line-height:1.65}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px}
+  .waterfall{display:flex;flex-direction:column;gap:7px}
+  .wf{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;font-size:10.5px}
+  .wf .track{height:14px;background:#f1f5f9;border-radius:4px;overflow:hidden;display:flex}
+  .wf .track i{display:block;height:100%}
+  .wf .track .s{background:var(--ok)} .wf .track .f{background:var(--danger)} .wf .track .p{background:#bfdbfe}
+  .wf .num{text-align:right;color:var(--muted)}
+  .log{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  .log .row{display:grid;grid-template-columns:82px 1fr;gap:8px;padding:7px 9px;border-bottom:1px solid #f1f5f9;font-size:10.5px}
+  .log .row:last-child{border-bottom:0}
+  .log .t{color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .fbox{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:10.5px;line-height:1.6}
+  .fbox b{display:block;font-size:11.5px;margin-bottom:3px}
+  .fbox .tag{display:inline-block;font-size:9.5px;background:#eff6ff;color:#1d4ed8;border-radius:4px;padding:1px 5px;margin-bottom:5px}
+  pre{background:#0b1220;color:#cbd5e1;border-radius:8px;padding:10px;font-size:10px;line-height:1.55;overflow:auto;max-height:300px;white-space:pre-wrap;word-break:break-all;margin:0}
+  .toast{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:50}
+  .toast > div{background:#0f172a;color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+  .toast > div.ok{background:#15803d}
+  .toast > div.warn{background:#b45309}
+  .pager{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:11px;color:var(--muted)}
+  .pager button{height:26px;padding:0 8px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:11px}
+  .pager button:disabled{opacity:.4;cursor:not-allowed}
+  .hint{font-size:10.5px;color:var(--muted);line-height:1.6}
+  .empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="logo"><span class="mark">XP</span><b>XPENG CRM</b></div>
+    <div class="group">Main</div>
+    <a href="#">▦ 工作台</a>
+    <a href="#">◎ 线索 / 商机</a>
+    <a href="#">☺ 客户</a>
+    <a href="#">◈ 试驾</a>
+    <div class="group">Marketing</div>
+    <a href="#" class="active">✉ 邮件营销</a>
+    <a href="#">◍ 人群 Segment</a>
+    <a href="#">◔ 自动化触发器</a>
+    <div class="group">Insights</div>
+    <a href="#">▤ 报表</a>
+    <div class="foot"><span class="avatar">YH</span><div>伍耀鸿<small>Marketing Ops</small></div></div>
+  </aside>
+
+  <div class="main">
+    <div class="crumb">营销中心 <span>/</span> 邮件营销 <span>/</span> 活动 <span>/</span> <b>EU Q4 试驾感谢信</b>
+      <span style="margin-left:auto;color:#94a3b8">Demo · 分人计算，合批执行；供应商仅做投递</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="config">排期配置</button>
+      <button class="tab" data-tab="dispatch">发送计划 <span class="badge" id="tabDispatch">24,000</span></button>
+      <button class="tab" data-tab="monitor">执行监控</button>
+      <button class="tab" data-tab="contract">规则与契约</button>
+    </div>
+
+    <!-- 1. 排期配置 -->
+    <div id="view-config" class="content" style="display:block">
+      <div class="grid2">
+        <div class="card">
+          <div class="hd"><b>发送时间设置</b><span class="chip blue" id="statusChip">草稿</span></div>
+          <div class="bd">
+            <div class="summary" style="margin-bottom:12px">
+              人群 <b>24,000</b> 人（Segment v6）· 模板 <b>试驾完成感谢信 v3</b> · 账号 <b>xp-eu</b>
+            </div>
+            <div class="formgrid">
+              <div class="full">
+                <label>发送时间模式</label>
+                <div class="seg" id="modeSeg">
+                  <button data-mode="FIXED">固定时刻（操作员时区）</button>
+                  <button data-mode="LOCAL" class="on">按收件人当地时间</button>
+                </div>
+              </div>
+              <div><label>发送日期</label><input type="date" id="sendDate" value="2026-12-20" /></div>
+              <div><label>本地发送时间</label><input type="time" id="localTime" value="12:00" /></div>
+              <div><label>发送窗口</label><select id="windowMin"><option value="0">精确时刻</option><option value="30" selected>30 分钟</option><option value="60">60 分钟</option></select></div>
+              <div><label>时区解析策略</label><select id="tzPolicy"><option value="CUSTOMER_STORE_COUNTRY">客户 &gt; 门店 &gt; 国家默认</option><option value="STORE_COUNTRY">门店 &gt; 国家默认</option><option value="COUNTRY">仅国家默认</option></select></div>
+              <div><label>未知时区处理</label><select id="unknownPolicy"><option value="FALLBACK" selected>回退默认时区并告警</option><option value="EXCLUDE">排除并告警</option></select></div>
+              <div><label>错过窗口处理</label><select id="missedPolicy"><option value="SEND_NOW" selected>立即补发</option><option value="NEXT_WINDOW">次日窗口</option><option value="SKIP">跳过</option></select></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:14px">
+              <button class="btn" id="btnPreview">预览发送计划</button>
+              <button class="btn primary" id="btnSchedule">确认排期</button>
+              <span class="hint" id="scheduleHint" style="align-self:center"></span>
+            </div>
+            <div class="hint" style="margin-top:10px">
+              逻辑上每个收件人独立计算本地 12:00；执行时按相同 UTC 时刻合批调用供应商，避免百万级逐条 RPC。
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><b>计划预览</b><span class="hint" id="previewMeta">等待预览</span></div>
+          <div class="bd">
+            <div class="stats">
+              <div class="stat"><div class="k">已解析时区</div><div class="v" id="covResolved">—</div><div class="s" id="covRate">—</div></div>
+              <div class="stat warn"><div class="k">未知时区</div><div class="v" id="covUnknown">—</div><div class="s">按策略处理</div></div>
+              <div class="stat"><div class="k">时区桶</div><div class="v" id="covBuckets">—</div><div class="s">合批执行单元</div></div>
+              <div class="stat"><div class="k">计划发送</div><div class="v" id="covTotal">—</div><div class="s">去重后收件人</div></div>
+            </div>
+            <div id="bucketList"><div class="empty">点击「预览发送计划」生成时区桶</div></div>
+            <div id="warnings" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 发送计划 -->
+    <div id="view-dispatch" class="content" style="display:none">
+      <div class="stats">
+        <div class="stat"><div class="k">计划收件人</div><div class="v" id="planTotal">24,000</div><div class="s">去重后</div></div>
+        <div class="stat ok"><div class="k">已发送</div><div class="v" id="planSent">0</div><div class="s">供应商已受理</div></div>
+        <div class="stat warn"><div class="k">待发送</div><div class="v" id="planPending">0</div><div class="s">等待本地时刻</div></div>
+        <div class="stat err"><div class="k">失败</div><div class="v" id="planFailed">0</div><div class="s">可重试</div></div>
+      </div>
+      <div class="card">
+        <div class="hd">
+          <b>发送计划</b>
+          <div class="seg" id="viewSeg" style="margin-left:8px">
+            <button data-view="recipient" class="on">按收件人</button>
+            <button data-view="batch">按时区批次</button>
+          </div>
+          <span style="flex:1"></span>
+          <select id="fTz"><option value="">全部时区</option></select>
+          <select id="fStatus"><option value="">全部状态</option><option value="SENT">已发送</option><option value="SCHEDULED">待发送</option><option value="FAILED">失败</option></select>
+          <select id="fSource"><option value="">全部来源</option><option value="CUSTOMER">客户资料</option><option value="STORE">门店</option><option value="COUNTRY">国家默认</option><option value="FALLBACK">回退</option></select>
+          <button class="btn" id="btnRetry">重试失败</button>
+        </div>
+        <div id="recipientView">
+          <table>
+            <thead><tr><th>收件人</th><th>时区</th><th>来源</th><th>本地时间</th><th>计划 UTC</th><th>批次</th><th>状态</th><th style="width:70px">操作</th></tr></thead>
+            <tbody id="recBody"></tbody>
+          </table>
+          <div class="pager" id="recPager"></div>
+        </div>
+        <div id="batchView" style="display:none">
+          <table>
+            <thead><tr><th>批次</th><th>时区</th><th>计划 UTC</th><th>人数</th><th>供应商</th><th>状态</th><th>进度</th><th style="width:70px">操作</th></tr></thead>
+            <tbody id="batchBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 执行监控 -->
+    <div id="view-monitor" class="content" style="display:none">
+      <div class="stats">
+        <div class="stat"><div class="k">模拟时钟（UTC）</div><div class="v" id="clockNow" style="font-size:16px">12:30</div><div class="s">2026-12-20</div></div>
+        <div class="stat ok"><div class="k">已发送</div><div class="v" id="monSent">0</div><div class="s" id="monSentRate">0%</div></div>
+        <div class="stat err"><div class="k">失败</div><div class="v" id="monFail">0</div><div class="s">含供应商拒绝</div></div>
+        <div class="stat warn"><div class="k">待发送 / 延迟</div><div class="v" id="monLeft">0</div><div class="s">等待窗口</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="hd"><b>按时区执行水位</b><span style="flex:1"></span><button class="btn" id="btnClock">模拟时钟 +60 分钟</button></div>
+          <div class="bd">
+            <div class="waterfall" id="waterfall"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>执行事件</b><span class="hint" id="eventMeta"></span></div>
+          <div class="bd">
+            <div class="log" id="eventLog"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="hd"><b>告警与建议</b></div>
+        <div class="bd" id="alerts"></div>
+      </div>
+    </div>
+
+    <!-- 4. 规则与契约 -->
+    <div id="view-contract" class="content" style="display:none">
+      <div class="flow" style="margin-bottom:12px">
+        <div class="fbox"><span class="tag">1</span><b>人群快照</b>冻结成员、时区、locale、同意状态；重放不重算</div>
+        <div class="fbox"><span class="tag">2</span><b>时区计划</b>IANA + DST，本地时刻 → UTC，分人去重</div>
+        <div class="fbox"><span class="tag">3</span><b>计划落库</b>每人一行 dispatch；幂等键防重复</div>
+        <div class="fbox"><span class="tag">4</span><b>调度执行</b>按 UTC 时刻合批；CAS 领取；限流重试</div>
+        <div class="fbox"><span class="tag">5</span><b>结果回写</b>供应商回执/报表；父活动聚合；DLQ 重放</div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="hd"><b>时区解析优先级</b></div>
+          <div class="bd">
+            <div class="summary">
+              <b>customer.timezone</b>（客户资料）<br/>
+              &gt; <b>store_customer_relation.timezone</b>（门店联系人）<br/>
+              &gt; <b>门店时区</b><br/>
+              &gt; <b>国家默认时区</b>（多时区国家需二级地区）<br/>
+              &gt; <b>账号/操作员默认时区</b>
+            </div>
+            <div class="hint" style="margin-top:8px">每次解析记录 <code>timezone_source</code> 与置信度；unknown 不静默发送。</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>供应商能力矩阵</b></div>
+          <div class="bd" style="padding:0">
+            <table>
+              <thead><tr><th>供应商</th><th>原生时区</th><th>逐条 send_at</th><th>批量</th><th>限流</th></tr></thead>
+              <tbody>
+                <tr><td>Mailchimp</td><td>Timewarp（套餐）</td><td>活动级</td><td>活动/分桶</td><td>10 rps</td></tr>
+                <tr><td>SendGrid</td><td>否</td><td>UTC send_at</td><td>1000/批</td><td>按套餐</td></tr>
+                <tr><td>Amazon SES</td><td>否</td><td>否</td><td>50/批</td><td>按配额</td></tr>
+                <tr><td>Braze</td><td>是</td><td>是（in_local_time）</td><td>批量</td><td>按合约</td></tr>
+              </tbody>
+            </table>
+            <div class="hint" style="padding:9px 11px">具体能力以官方文档与当前合约为准；计划层不依赖供应商差异。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="hd"><b>核心接口</b></div>
+        <div class="bd">
+<pre>POST /campaign/timezone/preview
+{ "campaignCode":"camp_8821", "sendDate":"2026-12-20",
+  "localTime":"12:00", "windowMinutes":30,
+  "tzPolicy":"CUSTOMER_STORE_COUNTRY", "unknownPolicy":"FALLBACK" }
+→ { "total":24000, "resolved":23280, "unknown":720,
+    "buckets":[{"timezone":"Europe/London","count":8700,
+                "localTime":"12:00","scheduledUtc":"2026-12-20T12:00:00Z"},
+               {"timezone":"America/New_York","count":1700,
+                "localTime":"12:00","scheduledUtc":"2026-12-20T17:00:00Z"}] }
+
+POST /campaign/timezone/schedule
+{ "campaignCode":"camp_8821", "previewToken":"pv_123" }
+→ { "planId":"plan_1", "dispatchRecipients":24000, "batches":11 }
+
+POST /campaign/dispatch/recipient/page
+{ "campaignCode":"camp_8821", "timezone":"", "status":"", "page":1, "pageSize":20 }
+→ { "total":24000, "items":[{"recipientMasked":"a***@x.com",
+     "timezone":"Europe/Berlin","scheduledUtc":"2026-12-20T11:00:00Z",
+     "batchId":"B-EUR-01","status":"SCHEDULED"}] }
+
+POST /campaign/dispatch/retry
+{ "campaignCode":"camp_8821", "scope":"FAILED" }
+
+POST /campaign/pause | /resume</pre>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="hd"><b>可靠性机制</b></div>
+        <div class="bd">
+          <div class="okbox">
+            快照不可变 · Outbox 计划事件 · 幂等键（campaign+recipient+templateVersion）· CAS 领取 ·
+            指数退避 + DLQ + 重放 · 供应商回执对账 · 按 provider 限流 · 失败桶隔离 · 错过窗口策略可配
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)];
+  const el=(t,c,h)=>{const n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n;};
+  function toast(t,k){const b=$('#toast');const d=el('div',k||'',t);b.appendChild(d);setTimeout(()=>d.remove(),2600);}
+  function fmt(n){return Number(n).toLocaleString('en-US');}
+
+  /* ---------- 模拟数据 ---------- */
+  const BUCKETS=[
+    {tz:'Europe/London',country:'GB',count:8700,offset:0,source:'CUSTOMER',status:'SENT',provider:'mailchimp'},
+    {tz:'Europe/Berlin',country:'DE',count:5400,offset:1,source:'CUSTOMER',status:'SENT',provider:'mailchimp'},
+    {tz:'Europe/Paris',country:'FR',count:3200,offset:1,source:'STORE',status:'SENT',provider:'mailchimp'},
+    {tz:'Europe/Madrid',country:'ES',count:2000,offset:1,source:'COUNTRY',status:'SENT',provider:'mailchimp'},
+    {tz:'America/New_York',country:'US',count:1700,offset:-5,source:'CUSTOMER',status:'SCHEDULED',provider:'mailchimp'},
+    {tz:'America/Chicago',country:'US',count:650,offset:-6,source:'STORE',status:'SCHEDULED',provider:'mailchimp'},
+    {tz:'America/Los_Angeles',country:'US',count:850,offset:-8,source:'COUNTRY',status:'SCHEDULED',provider:'mailchimp'},
+    {tz:'Asia/Shanghai',country:'CN',count:340,offset:8,source:'CUSTOMER',status:'SENT',provider:'mailchimp'},
+    {tz:'Asia/Singapore',country:'SG',count:190,offset:8,source:'COUNTRY',status:'SENT',provider:'mailchimp'},
+    {tz:'Australia/Sydney',country:'AU',count:250,offset:11,source:'COUNTRY',status:'SENT',provider:'mailchimp'},
+    {tz:'DEFAULT',country:'—',count:720,offset:1,source:'FALLBACK',status:'PARTIAL',provider:'mailchimp',fallback:true}
+  ];
+  const TOTAL=BUCKETS.reduce((a,b)=>a+b.count,0); // 24000
+  let localMinutes=12*60;
+  let state_sendDate='2026-12-20';
+  const state={mode:'LOCAL',previewed:false,scheduled:true,view:'recipient',page:1,pageSize:20,
+    clock:12*60+30, events:[], recipients:null};
+
+  function utcOf(b){ // 2026-12-20 winter
+    let m=localMinutes-b.offset*60;
+    if(m<0)m+=1440; if(m>=1440)m-=1440;
+    return m;
+  }
+  function hhmm(m){const h=Math.floor(m/60)%24,mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
+  function utcIso(b){
+    const m=utcOf(b); const h=Math.floor(m/60),mm=m%60;
+    return state_sendDate+'T'+String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':00Z';
+  }
+  function tzLabel(tz){return tz==='DEFAULT'?'回退默认（Europe/Berlin）':tz;}
+
+  /* 生成收件人样本 */
+  function buildRecipients(){
+    const rows=[]; let seq=0;
+    BUCKETS.forEach((b,bi)=>{
+      const sample=Math.min(8,b.count);
+      for(let i=0;i<sample;i++){
+        seq++;
+        const local=hhmm(localMinutes);
+        let status=b.status==='SENT'?'SENT':b.status==='SCHEDULED'?'SCHEDULED':'FAILED';
+        if(b.status==='PARTIAL') status=(i%5===0)?'FAILED':'SENT';
+        rows.push({
+          id:'R'+String(seq).padStart(5,'0'),
+          email:['alex','maria','lukas','sophie','noah','emma','liam','julia'][i%8]+(seq)+'@example.com',
+          tz:b.tz, source:b.source, local, utc:utcIso(b),
+          batch:'B-'+b.tz.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()+'-01',
+          status, bucket:b
+        });
+      }
+    });
+    return rows;
+  }
+  state.recipients=buildRecipients();
+
+  /* ---------- Tabs ---------- */
+  function switchTab(t){
+    $$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
+    ['config','dispatch','monitor','contract'].forEach(v=>$('#view-'+v).style.display=v===t?'block':'none');
+    if(t==='dispatch') renderDispatch();
+    if(t==='monitor') renderMonitor();
+  }
+  $$('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+
+  /* ---------- 模式 ---------- */
+  $$('#modeSeg button').forEach(b=>b.addEventListener('click',()=>{
+    $$('#modeSeg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    state.mode=b.dataset.mode; state.previewed=false;
+    if(state.mode==='FIXED'){
+      $('#previewMeta').textContent='固定时刻模式';
+      $('#bucketList').innerHTML='<div class="summary">按操作员时区 <b>Europe/Paris</b> 的 12:00 发送（11:00 UTC），单批次 24,000 人。</div>';
+      $('#covResolved').textContent=fmt(TOTAL); $('#covUnknown').textContent='0';
+      $('#covBuckets').textContent='1'; $('#covTotal').textContent=fmt(TOTAL);
+      $('#covRate').textContent='100%';
+      $('#warnings').innerHTML='<div class="warnbox">固定时刻模式不解决跨时区问题；海外收件人可能在本地的夜间收到。</div>';
+    } else {
+      $('#previewMeta').textContent='等待预览';
+      $('#bucketList').innerHTML='<div class="empty">点击「预览发送计划」生成时区桶</div>';
+      $('#warnings').innerHTML='';
+      ['covResolved','covUnknown','covBuckets','covTotal','covRate'].forEach(id=>$('#'+id).textContent='—');
+    }
+  }));
+
+  /* ---------- 预览 ---------- */
+  function currentBuckets(){
+    const exclude=$('#unknownPolicy').value==='EXCLUDE';
+    return BUCKETS.filter(b=>!(exclude&&b.fallback));
+  }
+  function preview(){
+    const list=currentBuckets();
+    const total=list.reduce((a,b)=>a+b.count,0);
+    const unknown=list.filter(b=>b.fallback).reduce((a,b)=>a+b.count,0);
+    const resolved=total-unknown;
+    $('#covResolved').textContent=fmt(resolved);
+    $('#covUnknown').textContent=fmt(unknown);
+    $('#covBuckets').textContent=list.length;
+    $('#covTotal').textContent=fmt(total);
+    $('#covRate').textContent=((resolved/total)*100).toFixed(1)+'% 覆盖';
+    $('#previewMeta').textContent='本地 '+hhmm(localMinutes)+' · '+state_sendDate;
+
+    const box=$('#bucketList'); box.innerHTML='';
+    list.forEach(b=>{
+      const row=el('div','bucket');
+      const utc=utcIso(b);
+      const pct=Math.round(b.count/total*100);
+      row.innerHTML='<div class="tz"><b>'+tzLabel(b.tz)+'</b><small>'+b.country+' · '+b.source+'</small></div>'+
+        '<div class="cnt"><b>'+fmt(b.count)+'</b><div class="hint">'+pct+'%</div></div>'+
+        '<div class="times">本地 <code>'+hhmm(localMinutes)+'</code> → UTC <code>'+utc.slice(11,16)+'</code>'+
+        (b.fallback?' · <span style="color:#b45309">回退桶</span>':'')+'</div>'+
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>';
+      box.appendChild(row);
+    });
+
+    const w=[];
+    if(unknown>0) w.push('未知时区 '+fmt(unknown)+' 人（'+((unknown/total)*100).toFixed(1)+'%），将按策略回退并告警。');
+    if(list.some(b=>b.country==='US')) w.push('美国为多时区国家，已按 IANA 拆为 New_York / Chicago / Los_Angeles 三个桶。');
+    if(list.some(b=>b.country==='AU')) w.push('澳大利亚已按 Sydney 时区解析，其他地区需补充二级地区。');
+    if(list.length>8) w.push('本次将生成 '+list.length+' 个批次，注意供应商限流与报表聚合。');
+    $('#warnings').innerHTML=w.length?('<div class="warnbox">'+w.map(x=>'• '+x).join('<br/>')+'</div>'):'<div class="okbox">时区覆盖良好，未发现阻塞项。</div>';
+    state.previewed=true;
+    toast('已生成 '+list.length+' 个时区桶，共 '+fmt(total)+' 人','ok');
+  }
+  $('#localTime').addEventListener('change',()=>{
+    const v=$('#localTime').value||'12:00';
+    const [h,m]=v.split(':').map(Number); localMinutes=(h||0)*60+(m||0);
+    state.previewed=false; $('#previewMeta').textContent='本地 '+hhmm(localMinutes)+' · '+state_sendDate;
+    toast('发送时间改为本地 '+hhmm(localMinutes),'ok');
+  });
+  $('#sendDate').addEventListener('change',()=>{
+    state_sendDate=$('#sendDate').value||'2026-12-20';
+    state.previewed=false; $('#previewMeta').textContent='本地 '+hhmm(localMinutes)+' · '+state_sendDate;
+  });
+  $('#btnPreview').addEventListener('click',preview);
+
+  $('#btnSchedule').addEventListener('click',()=>{
+    if(state.mode==='FIXED'){ toast('固定时刻排期已提交（单批次）','ok'); $('#statusChip').textContent='已排期'; return; }
+    if(!state.previewed){ toast('请先预览发送计划','warn'); return; }
+    state.scheduled=true; $('#statusChip').textContent='已排期';
+    $('#scheduleHint').textContent='已生成 24,000 条收件人计划 / '+currentBuckets().length+' 个批次';
+    toast('排期成功：逻辑分人，执行合批','ok');
+    switchTab('dispatch');
+  });
+
+  /* ---------- 发送计划 ---------- */
+  function statusPill(s){
+    if(s==='SENT')return '<span class="pill sent">已发送</span>';
+    if(s==='SCHEDULED')return '<span class="pill sched">待发送</span>';
+    if(s==='PARTIAL')return '<span class="pill partial">部分失败</span>';
+    if(s==='FAILED')return '<span class="pill fail">失败</span>';
+    return '<span class="pill skip">跳过</span>';
+  }
+  function renderStats(){
+    const list=state.recipients;
+    const sent=list.filter(r=>r.status==='SENT').length;
+    const failed=list.filter(r=>r.status==='FAILED').length;
+    const pending=list.length-sent-failed;
+    // 缩放到真实人数
+    const scale=TOTAL/list.length;
+    $('#planTotal').textContent=fmt(TOTAL);
+    $('#planSent').textContent=fmt(Math.round(sent*scale));
+    $('#planFailed').textContent=fmt(Math.round(failed*scale));
+    $('#planPending').textContent=fmt(Math.round(pending*scale));
+  }
+  function filteredRecipients(){
+    const tz=$('#fTz').value, st=$('#fStatus').value, src=$('#fSource').value;
+    return state.recipients.filter(r=>{
+      if(tz&&r.tz!==tz)return false;
+      if(st&&r.status!==st)return false;
+      if(src&&r.source!==src)return false;
+      return true;
+    });
+  }
+  function renderRecipients(){
+    const list=filteredRecipients();
+    const pages=Math.max(1,Math.ceil(list.length/state.pageSize));
+    if(state.page>pages)state.page=pages;
+    const start=(state.page-1)*state.pageSize;
+    const page=list.slice(start,start+state.pageSize);
+    const body=$('#recBody'); body.innerHTML='';
+    if(!page.length) body.innerHTML='<tr><td colspan="8"><div class="empty">没有匹配的收件人</div></td></tr>';
+    page.forEach(r=>{
+      const tr=el('tr');
+      tr.innerHTML='<td><b>'+r.email.replace(/^(.{1}).*(@.*)$/,'$1***$2')+'</b><div class="hint">'+r.id+'</div></td>'+
+        '<td>'+esc(tzLabel(r.tz))+'</td>'+
+        '<td><span class="chip">'+r.source+'</span></td>'+
+        '<td>'+r.local+'</td>'+
+        '<td><span class="mono">'+r.utc.replace('2026-12-20T','').replace(':00Z','')+'</span></td>'+
+        '<td><span class="mono">'+r.batch+'</span></td>'+
+        '<td>'+statusPill(r.status)+'</td>'+
+        '<td>'+(r.status==='FAILED'?'<button class="btn" data-retry="'+r.id+'">重试</button>':'—')+'</td>';
+      tr.querySelector('[data-retry]')?.addEventListener('click',(e)=>{e.stopPropagation();retryOne(r.id);});
+      body.appendChild(tr);
+    });
+    const pager=$('#recPager'); pager.innerHTML='';
+    pager.innerHTML='<span>共 '+list.length+' 条样本 · 第 '+state.page+'/'+pages+' 页</span>';
+    const prev=el('button',null,'上一页'); prev.disabled=state.page<=1; prev.onclick=()=>{state.page--;renderRecipients();};
+    const next=el('button',null,'下一页'); next.disabled=state.page>=pages; next.onclick=()=>{state.page++;renderRecipients();};
+    pager.appendChild(prev); pager.appendChild(next);
+  }
+  function renderBatches(){
+    const body=$('#batchBody'); body.innerHTML='';
+    currentBuckets().forEach(b=>{
+      const tr=el('tr');
+      const status=b.status==='SENT'?'SENT':b.status==='SCHEDULED'?'SCHEDULED':'PARTIAL';
+      const pct=status==='SENT'?100:status==='SCHEDULED'?0:Math.round((1-0.2)*100);
+      tr.innerHTML='<td><span class="mono">B-'+b.tz.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()+'-01</span></td>'+
+        '<td>'+esc(tzLabel(b.tz))+'</td>'+
+        '<td><span class="mono">'+utcIso(b).replace('2026-12-20T','').replace(':00Z','')+'</span></td>'+
+        '<td>'+fmt(b.count)+'</td>'+
+        '<td>'+esc(b.provider)+'</td>'+
+        '<td>'+statusPill(status)+'</td>'+
+        '<td><div class="bar" style="width:100%"><i style="width:'+pct+'%"></i></div></td>'+
+        '<td>'+(status==='PARTIAL'?'<button class="btn" data-retry-b="'+b.tz+'">重试</button>':'—')+'</td>';
+      tr.querySelector('[data-retry-b]')?.addEventListener('click',()=>retryBucket(b.tz));
+      body.appendChild(tr);
+    });
+  }
+  function renderDispatch(){
+    renderStats(); renderRecipients(); renderBatches();
+    const tzSel=$('#fTz');
+    if(tzSel.options.length<=1){
+      BUCKETS.forEach(b=>{const o=el('option',null,tzLabel(b.tz));o.value=b.tz;tzSel.appendChild(o);});
+    }
+  }
+  $$('#viewSeg button').forEach(b=>b.addEventListener('click',()=>{
+    $$('#viewSeg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    state.view=b.dataset.view;
+    $('#recipientView').style.display=state.view==='recipient'?'block':'none';
+    $('#batchView').style.display=state.view==='batch'?'block':'none';
+  }));
+  ['fTz','fStatus','fSource'].forEach(id=>$('#'+id).addEventListener('change',()=>{state.page=1;renderRecipients();}));
+
+  function retryOne(id){
+    const r=state.recipients.find(x=>x.id===id); if(!r)return;
+    r.status='SCHEDULED'; renderDispatch();
+    addEvent('RETRY','重试收件人 '+id+'（'+tzLabel(r.tz)+'）');
+    toast('已重新入队：'+id,'ok');
+  }
+  function retryBucket(tz){
+    state.recipients.filter(r=>r.tz===tz&&r.status==='FAILED').forEach(r=>r.status='SCHEDULED');
+    renderDispatch(); addEvent('RETRY','重试批次 '+tz); toast('已重试批次：'+tzLabel(tz),'ok');
+  }
+  $('#btnRetry').addEventListener('click',()=>{
+    const n=state.recipients.filter(r=>r.status==='FAILED').length;
+    state.recipients.forEach(r=>{if(r.status==='FAILED')r.status='SCHEDULED';});
+    renderDispatch(); addEvent('RETRY','批量重试失败收件人 '+n+' 条'); toast('已重试 '+n+' 条失败记录','ok');
+  });
+
+  /* ---------- 监控 ---------- */
+  function addEvent(type,text){
+    state.events.unshift({t:hhmm(state.clock)+' UTC',type,text});
+    if(state.events.length>50)state.events.pop();
+  }
+  function renderMonitor(){
+    const list=state.recipients; const scale=TOTAL/list.length;
+    const sent=list.filter(r=>r.status==='SENT').length;
+    const fail=list.filter(r=>r.status==='FAILED').length;
+    const left=list.length-sent-fail;
+    $('#clockNow').textContent=hhmm(state.clock);
+    document.querySelector('#clockNow').nextElementSibling.textContent=state_sendDate;
+    $('#monSent').textContent=fmt(Math.round(sent*scale));
+    $('#monSentRate').textContent=((sent/list.length)*100).toFixed(1)+'%';
+    $('#monFail').textContent=fmt(Math.round(fail*scale));
+    $('#monLeft').textContent=fmt(Math.round(left*scale));
+    const wf=$('#waterfall'); wf.innerHTML='';
+    currentBuckets().forEach(b=>{
+      const total=b.count;
+      let s=0,f=0,p=0;
+      if(b.status==='SENT')s=total;
+      else if(b.status==='SCHEDULED')p=total;
+      else {f=Math.round(total*0.2);s=total-f;}
+      const wfRow=el('div','wf');
+      wfRow.innerHTML='<div>'+esc(tzLabel(b.tz))+'<div class="hint">UTC '+utcIso(b).slice(11,16)+'</div></div>'+
+        '<div class="track"><i class="s" style="width:'+(s/total*100)+'%"></i><i class="f" style="width:'+(f/total*100)+'%"></i><i class="p" style="width:'+(p/total*100)+'%"></i></div>'+
+        '<div class="num">'+fmt(s)+' / '+fmt(total)+'</div>';
+      wf.appendChild(wfRow);
+    });
+    const log=$('#eventLog'); log.innerHTML='';
+    if(!state.events.length){
+      addEvent('PLAN','发送计划已生成：24,000 人 / '+currentBuckets().length+' 个批次');
+      addEvent('SEND','Europe/London 批次已提交，8,700 人');
+      addEvent('SEND','Europe/Berlin / Paris / Madrid 批次已提交，10,600 人');
+      addEvent('SEND','Asia/Shanghai、Singapore、Sydney 批次已提交，780 人');
+      addEvent('WARN','未知时区 720 人进入回退桶');
+      addEvent('ERROR','回退桶中 144 人供应商拒绝（hard bounce）');
+    }
+    state.events.forEach(e=>{
+      const row=el('div','row');
+      row.innerHTML='<div class="t">'+e.t+'</div><div><span class="chip '+(e.type==='ERROR'?'warn':'blue')+'">'+e.type+'</span> '+esc(e.text)+'</div>';
+      log.appendChild(row);
+    });
+    $('#eventMeta').textContent=state.events.length+' 条';
+    $('#alerts').innerHTML='<div class="warnbox">'+
+      '• 回退桶 720 人：建议补齐客户时区或按国家默认收窄。<br/>'+
+      '• 美国 3 个时区桶，纽约/芝加哥/洛杉矶分别 17:00 / 18:00 / 20:00 UTC。<br/>'+
+      '• 建议将「精确 12:00」改为 12:00±30min 窗口，容忍供应商队列延迟。</div>';
+  }
+  $('#btnClock').addEventListener('click',()=>{
+    state.clock+=60; if(state.clock>=24*60)state.clock-=24*60;
+    // 推进状态：按 UTC 时刻
+    currentBuckets().forEach(b=>{
+      if(utcOf(b)<=state.clock && b.status==='SCHEDULED'){
+        b.status=(b.fallback?'PARTIAL':'SENT');
+        addEvent('SEND',tzLabel(b.tz)+' 批次已提交（'+fmt(b.count)+' 人）');
+      }
+    });
+    // 收件人状态
+    state.recipients.forEach(r=>{
+      const b=r.bucket;
+      if(b.status==='SENT')r.status='SENT';
+      else if(b.status==='PARTIAL')r.status=(r.id.endsWith('0')?'FAILED':'SENT');
+    });
+    renderMonitor(); renderDispatch();
+    toast('模拟时钟推进到 '+hhmm(state.clock)+' UTC','ok');
+  });
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+  // 初始化
+  $('#previewMeta').textContent='本地 12:00 · 2026-12-20';
+  renderDispatch();
+})();
+</script>
+</body>
+</html>
