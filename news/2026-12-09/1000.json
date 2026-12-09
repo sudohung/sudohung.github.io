@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-09",
+  "time": "1000",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "早报｜曝苹果明年推机械臂版HomeView/卢伟冰回应小米18定价：做不到4999起/Nano Banana 3发布，生图进入「图层时代」",
+      "link": "https://www.ifanr.com/1699752?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "派早报：Google 发布 Nano Banana 3、Nothing 发布 AI 记录耳机 Ear (note) 等",
+      "link": "https://sspai.com/post/120249",
+      "source": "少数派"
+    },
+    {
+      "title": "Stellantis 股价跌破 3 欧元，创下成立近六年来新低",
+      "link": "https://www.ithome.com/1/039/002.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜",
+      "link": "https://www.qbitai.com/2026/12/516051.html",
+      "source": "量子位"
+    },
+    {
+      "title": "Nano Banana 3",
+      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Skydance’s co-CEO thinks it could be as big as YouTube",
+      "link": "https://www.theverge.com/streaming/1052429/skydance-viewership-compete-with-youtube",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "早报｜曝苹果明年推机械臂版HomeView/卢伟冰回应小米18定价：做不到4999起/Nano Banana 3发布，生图进入「图层时代」",
+          "link": "https://www.ifanr.com/1699752?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "影石终于想明白了，自拍屏该怎么做",
+          "link": "https://www.ifanr.com/1699662?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "首发实测：最有「活人感」的数字人来了，复联 5 上映前，我跟「雷神索尔」聊了聊育儿经",
+          "link": "https://www.ifanr.com/1699618?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "LibTV 再度首发视频模型：HappyWan 45 秒一镜到底，杀入 AI 视频新顶流",
+          "link": "https://www.ifanr.com/1699511?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "苹果准备开一家没有人味的苹果店，以及开更多有人味的 Apple Store",
+          "link": "https://www.ifanr.com/1699414?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "14.77 万元起！吉利星越 L PLUS 上市，这次轮到蓝牌车卷配置了",
+          "link": "https://www.ifanr.com/1699431?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "派早报：Google 发布 Nano Banana 3、Nothing 发布 AI 记录耳机 Ear (note) 等",
+          "link": "https://sspai.com/post/120249"
+        },
+        {
+          "title": "社区速递 169｜派友十一月买了什么好东西与《GTA 6》首发投票",
+          "link": "https://sspai.com/post/120201"
+        },
+        {
+          "title": "我的 2026 年度好物",
+          "link": "https://sspai.com/post/120162"
+        },
+        {
+          "title": "论文写完只是开始：一份帮你少走弯路的投稿前核查与返修指南",
+          "link": "https://sspai.com/post/120065"
+        },
+        {
+          "title": "派早报：英国政府将于明年五月启动社交平台未成年人禁令等",
+          "link": "https://sspai.com/post/120177"
+        },
+        {
+          "title": "派评 | 近期值得关注的 App",
+          "link": "https://sspai.com/post/120157"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "Stellantis 股价跌破 3 欧元，创下成立近六年来新低",
+          "link": "https://www.ithome.com/1/039/002.htm"
+        },
+        {
+          "title": "本周冲击 100 万次开合：苹果首款折叠 iPhone Duo 通关第 30 天耐用性测试",
+          "link": "https://www.ithome.com/1/039/001.htm"
+        },
+        {
+          "title": "Anthropic 正自研机器人，年薪 40 万美元招聘安全研究员",
+          "link": "https://www.ithome.com/1/038/999.htm"
+        },
+        {
+          "title": "生数科技开源 Vidu S3 实时视频模型：更具真人感、更自然连贯",
+          "link": "https://www.ithome.com/1/038/998.htm"
+        },
+        {
+          "title": "西部数据推出 TrackFlex 技术：一条指令让机械硬盘在 CMR 与 SMR 间切换",
+          "link": "https://www.ithome.com/1/038/997.htm"
+        },
+        {
+          "title": "澳大利亚邮政遭数据泄露，黑客窃取 500 万名客户姓名、地址等信息",
+          "link": "https://www.ithome.com/1/038/996.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜",
+          "link": "https://www.qbitai.com/2026/12/516051.html"
+        },
+        {
+          "title": "打工人免费嘴替！我用网易AI输入神器把打字外包，15秒直出排版",
+          "link": "https://www.qbitai.com/2026/12/516032.html"
+        },
+        {
+          "title": "倒计时1天！明天一起MEET2027！",
+          "link": "https://www.qbitai.com/2026/12/515992.html"
+        },
+        {
+          "title": "芯片级抗量子安全底座来了！科技巨头呼吁的密码升级，国内已有公司跑通底层固件",
+          "link": "https://www.qbitai.com/2026/12/515980.html"
+        },
+        {
+          "title": "GPT-6.3和Sonnet 5.6双双偷跑！基模狂卷停不下来了",
+          "link": "https://www.qbitai.com/2026/12/515954.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Nano Banana 3",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        },
+        {
+          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "link": "https://web.eecs.umich.edu/~paulgrub/essay.html"
+        },
+        {
+          "title": "Vega",
+          "link": "https://www.nianticspatial.com/blog/vega"
+        },
+        {
+          "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+          "link": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+        },
+        {
+          "title": "State of AI, 2026",
+          "link": "https://openrouter.ai/state-of-ai/2026"
+        },
+        {
+          "title": "GameStop exits its entire Bitcoin position at below purchase price",
+          "link": "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price"
+        },
+        {
+          "title": "After the Lead Detonation in Iowa",
+          "link": "https://www.science.org/content/blog-post/after-lead-detonation-iowa"
+        },
+        {
+          "title": "The New Autodidacts",
+          "link": "https://yalereview.org/article/charlie-tyson-new-autodidacts"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Skydance’s co-CEO thinks it could be as big as YouTube",
+          "link": "https://www.theverge.com/streaming/1052429/skydance-viewership-compete-with-youtube"
+        },
+        {
+          "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+        },
+        {
+          "title": "Apple’s robot HomeView may launch next year",
+          "link": "https://www.theverge.com/tech/1052352/apple-robot-homeview"
+        },
+        {
+          "title": "Brand-new PS5 games can ship on disc in 2028",
+          "link": "https://www.theverge.com/games/1052315/sony-playstation-disc-games-order-deadline"
+        },
+        {
+          "title": "With battery, MagSafe and kickstand, Mophie’s Juice Pack Extreme is the do-it-all iPhone case",
+          "link": "https://www.theverge.com/gadgets/1052267/with-battery-magsafe-and-kickstand-mophies-juice-pack-extreme-is-the-do-it-all-iphone-case"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Elon Musk’s Tesla-SpaceX mega-merger was never going to add up",
+          "link": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/"
+        },
+        {
+          "title": "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers",
+          "link": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
+        },
+        {
+          "title": "Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round",
+          "link": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/"
+        },
+        {
+          "title": "Vevo is shutting down in 2027",
+          "link": "https://techcrunch.com/2026/12/08/vevo-is-shutting-down-in-2027/"
+        },
+        {
+          "title": "Making sense of Silicon Valley’s fears of broken web encryption",
+          "link": "https://techcrunch.com/2026/12/08/making-sense-of-silicon-valleys-fears-of-broken-web-encryption/"
+        }
+      ]
+    }
+  ]
+}
