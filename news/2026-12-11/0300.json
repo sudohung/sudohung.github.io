@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-11",
+  "time": "0300",
+  "label": "海外科技资讯快报",
+  "total": 43,
+  "sources": [
+    "Hacker News",
+    "The Verge",
+    "Ars Technica",
+    "Engadget",
+    "InfoQ",
+    "MIT Technology Review",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "Private equity is making pet care worse, vets and owners say",
+      "link": "https://www.berkeleyside.org/2026/12/07/private-equity-veterinarian-pet-care",
+      "source": "Hacker News"
+    },
+    {
+      "title": "The Verge’s 2026 holiday gift guide for moms",
+      "link": "https://www.theverge.com/gadgets/1021621/best-gifts-for-mom-2026",
+      "source": "The Verge"
+    },
+    {
+      "title": "Dunk and Egg are back and a bit bored in Knight of the Seven Kingdoms S2 teaser",
+      "link": "https://arstechnica.com/culture/2026/12/dunk-and-egg-are-back-and-a-bit-bored-in-knight-of-the-seven-kingdoms-s2-teaser/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Kodak is bringing back microfilm, pitching it as a defense against cyberattacks",
+      "link": "https://www.engadget.com/2342480/kodak-is-bringing-back-microfilm-pitching-it-as-a-defense-against-cyberattacks/",
+      "source": "Engadget"
+    },
+    {
+      "title": "Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses",
+      "link": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ"
+    },
+    {
+      "title": "The Download: An AI doomsday forecast and the end of gas stations",
+      "link": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/",
+      "source": "MIT Technology Review"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Private equity is making pet care worse, vets and owners say",
+          "link": "https://www.berkeleyside.org/2026/12/07/private-equity-veterinarian-pet-care"
+        },
+        {
+          "title": "Gemini Transcribe 1",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        },
+        {
+          "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
+          "link": "https://maccus.fr/en/theta-danish-social-network/"
+        },
+        {
+          "title": "Qwen-SVG",
+          "link": "https://github.com/QwenLM/Qwen-SVG"
+        },
+        {
+          "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+          "link": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+        },
+        {
+          "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+          "link": "https://hyperknot.com/blog/github-sponsors-fee-bug/"
+        },
+        {
+          "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+          "link": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+        },
+        {
+          "title": "Raspberry Pi 5 sees suspend to RAM support",
+          "link": "https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/"
+        },
+        {
+          "title": "Wonder where generic drug names come from? Two women in Chicago, that's where",
+          "link": "https://www.latimes.com/business/lazarus/la-fi-lazarus-drug-names-20190719-story.html"
+        },
+        {
+          "title": "Does YC still accept non-AI startups since most of the hype is all about AI?",
+          "link": "https://news.ycombinator.com/item?id=50840177"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "The Verge’s 2026 holiday gift guide for moms",
+          "link": "https://www.theverge.com/gadgets/1021621/best-gifts-for-mom-2026"
+        },
+        {
+          "title": "Microsoft’s 25th anniversary Xbox Series X is available by invite again",
+          "link": "https://www.theverge.com/gadgets/1053737/xbox-series-x-x25-25th-anniversary-translucent-console-invite-restock-availability"
+        },
+        {
+          "title": "Cryptography for normies",
+          "link": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai"
+        },
+        {
+          "title": "Sony’s XM4C headphones are cheaper now than they were on Black Friday",
+          "link": "https://www.theverge.com/gadgets/1053471/sony-wh-1000xm4c-noise-canceling-headphones-deal-sale"
+        },
+        {
+          "title": "FCC Chair Brendan Carr indicates more China tech bans are coming",
+          "link": "https://www.theverge.com/policy/1053752/fcc-brendan-carr-china-bans"
+        },
+        {
+          "title": "Apple’s new ‘managed financing’ will disable iPhone apps if you don’t pay on time",
+          "link": "https://www.theverge.com/tech/1053739/apple-iphone-managed-financing-disable-apps"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "items": [
+        {
+          "title": "Dunk and Egg are back and a bit bored in Knight of the Seven Kingdoms S2 teaser",
+          "link": "https://arstechnica.com/culture/2026/12/dunk-and-egg-are-back-and-a-bit-bored-in-knight-of-the-seven-kingdoms-s2-teaser/"
+        },
+        {
+          "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
+          "link": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/"
+        },
+        {
+          "title": "The 2027 Rivian R2 more than lives up to the hype",
+          "link": "https://arstechnica.com/cars/2026/12/the-2027-rivian-r2-is-the-best-suv-weve-driven-this-year/"
+        },
+        {
+          "title": "The US needs rare earth minerals. This startup has a cleaner way to get them.",
+          "link": "https://arstechnica.com/science/2026/12/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/"
+        },
+        {
+          "title": "Eric Schmidt bought a nearly bankrupt rocket company—now it has a $7 billion backlog",
+          "link": "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/"
+        },
+        {
+          "title": "NASA's Mars Odyssey orbiter runs out of fuel after 25 years",
+          "link": "https://arstechnica.com/space/2026/12/nasas-mars-odyssey-orbiter-ends-record-setting-mission/"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "items": [
+        {
+          "title": "Kodak is bringing back microfilm, pitching it as a defense against cyberattacks",
+          "link": "https://www.engadget.com/2342480/kodak-is-bringing-back-microfilm-pitching-it-as-a-defense-against-cyberattacks/"
+        },
+        {
+          "title": "YouTube made a dedicated hub for free audiobooks and book content",
+          "link": "https://www.engadget.com/2342448/youtube-made-a-dedicated-hub-for-free-audiobooks-and-book-content/"
+        },
+        {
+          "title": "5 handy car gadgets that are just as useful in your home",
+          "link": "https://www.engadget.com/2342105/handy-car-gadgets-for-home-use/"
+        },
+        {
+          "title": "NVIDIA has cut Jensen Huang's annual salary to $1 until 2028",
+          "link": "https://www.engadget.com/2342311/nvidia-has-cut-jensen-huangs-annual-salary-to-1-until-2028/"
+        },
+        {
+          "title": "8 of the best gadget stocking stuffers under $25 that are actually worth giving",
+          "link": "https://www.engadget.com/2342257/best-gadget-stocking-stuffers-under-25-dollars-worth-giving/"
+        },
+        {
+          "title": "House votes to ban Chinese cars that basically aren't sold in the US anyway",
+          "link": "https://www.engadget.com/2342216/house-votes-to-ban-chinese-cars-that-basically-arent-sold-in-the-us-anyway/"
+        }
+      ]
+    },
+    {
+      "name": "InfoQ",
+      "items": [
+        {
+          "title": "Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses",
+          "link": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Preact 11 Reaches Stable with Finalised Migration Path and Expanded preact/compat Surface",
+          "link": "https://www.infoq.com/news/2026/12/preact-11-stable/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "How Software Developers Can Invest in Fundamentals to Grow and Remain Effective",
+          "link": "https://www.infoq.com/news/2026/12/software-developers-fundamentals/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Cloudflare Lets Websites Expose a Search Endpoint for AI Agents",
+          "link": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Hugging Face Introduces Container Repos to Host OCI Images Alongside Models",
+          "link": "https://www.infoq.com/news/2026/12/huggingface-container-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ]
+    },
+    {
+      "name": "MIT Technology Review",
+      "items": [
+        {
+          "title": "The Download: An AI doomsday forecast and the end of gas stations",
+          "link": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/"
+        },
+        {
+          "title": "The EV transition is coming. What happens to gas stations?",
+          "link": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing/"
+        },
+        {
+          "title": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+          "link": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/"
+        },
+        {
+          "title": "Fraud prevention as a catalyst for growth",
+          "link": "https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/"
+        },
+        {
+          "title": "The Download: AI maps the world, and reverse game theory",
+          "link": "https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory/"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Gemini in Chrome can now automatically apply saved AI skills",
+          "link": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/"
+        },
+        {
+          "title": "Google updates its shopping protocol to let users buy directly from YouTube ads",
+          "link": "https://techcrunch.com/2026/12/10/google-updates-its-shopping-protocol-to-let-users-buy-directly-from-youtube-ads/"
+        },
+        {
+          "title": "Instinct brings its AI agent to Google Messages with RCS support",
+          "link": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/"
+        },
+        {
+          "title": "Meta adds paid plan to Edits with more storage and higher AI limits",
+          "link": "https://techcrunch.com/2026/12/10/meta-adds-paid-plan-to-edits-with-more-storage-and-higher-ai-limits/"
+        },
+        {
+          "title": "Muse now integrates with Adobe, HubSpot, and more business platforms",
+          "link": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/"
+        }
+      ]
+    }
+  ]
+}
