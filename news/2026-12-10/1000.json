@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-10",
+  "time": "1000",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "早报｜黄仁勋年薪降至1美元，英伟达补交财报/三星官宣史上最大收购/甄子丹将担任TGA颁奖嘉宾",
+      "link": "https://www.ifanr.com/1700019?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "派早报：OpenAI 推出 Dots 专属邮箱、Meta 发布新模型等",
+      "link": "https://sspai.com/post/120288",
+      "source": "少数派"
+    },
+    {
+      "title": "崇太长江隧道贯通：高铁过江不减速，未来约两分钟即可下穿长江",
+      "link": "https://www.ithome.com/1/039/622.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "国产灵巧手赛道跑出黑马！成立半年，在迪拜爆火！",
+      "link": "https://www.qbitai.com/2026/12/516225.html",
+      "source": "量子位"
+    },
+    {
+      "title": "The internet needs new locks. Don't let NSA pick them",
+      "link": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "House House confirms it pulled Untitled Goose Game from Xbox",
+      "link": "https://www.theverge.com/games/1053497/untitled-goose-game-house-house-xbox-store-pulled-boycott",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "早报｜黄仁勋年薪降至1美元，英伟达补交财报/三星官宣史上最大收购/甄子丹将担任TGA颁奖嘉宾",
+          "link": "https://www.ifanr.com/1700019?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "苹果的「台灯」机器人明年想进你家，但眼下 Siri AI 还听不懂人话",
+          "link": "https://www.ifanr.com/1699948?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "英伟达和 OpenAI 联手，想让你的 AI 也能「携号转网」",
+          "link": "https://www.ifanr.com/1699637?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "人类已经不是 AI 最大的用户：3130万亿Token智能体接管八成 ，国产模型成最大赢家",
+          "link": "https://www.ifanr.com/1699870?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "极氪交付破 100 万辆！均价近 37 万，中国汽车开始做更贵的生意",
+          "link": "https://www.ifanr.com/1699901?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "安卓秒变Steam掌机！教你把PC游戏放进口袋",
+          "link": "https://www.ifanr.com/1699851?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "派早报：OpenAI 推出 Dots 专属邮箱、Meta 发布新模型等",
+          "link": "https://sspai.com/post/120288"
+        },
+        {
+          "title": "大公司怎么用 Mac？聊聊我们在 Apple at Work 看到的新玩法",
+          "link": "https://sspai.com/post/120244"
+        },
+        {
+          "title": "当一套操作系统走上大众晚会，看鸿蒙一亿数字背后的人与事",
+          "link": "https://sspai.com/post/120224"
+        },
+        {
+          "title": "城市漫步指南｜四探霓虹：东京、箱根、金泽和名古屋",
+          "link": "https://sspai.com/post/120073"
+        },
+        {
+          "title": "派早报：Google 发布 Nano Banana 3、Nothing 发布 AI 记录耳机 Ear (note) 等",
+          "link": "https://sspai.com/post/120249"
+        },
+        {
+          "title": "社区速递 169｜派友十一月买了什么好东西与《GTA 6》首发投票",
+          "link": "https://sspai.com/post/120201"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "崇太长江隧道贯通：高铁过江不减速，未来约两分钟即可下穿长江",
+          "link": "https://www.ithome.com/1/039/622.htm"
+        },
+        {
+          "title": "一键二创：Anthropic 推出 Explore 页面，别人做好的 AI 工具直接拿来改",
+          "link": "https://www.ithome.com/1/039/621.htm"
+        },
+        {
+          "title": "《街头霸王 6》全球销量突破 800 万份，追平前作《街头霸王 5》并列系列第一",
+          "link": "https://www.ithome.com/1/039/620.htm"
+        },
+        {
+          "title": "文远知行发布升级版 RobobusLQR，有望成为广州自动驾驶公交主力车型",
+          "link": "https://www.ithome.com/1/039/618.htm"
+        },
+        {
+          "title": "微软推出 Win11 新应用，玩家可定制 XBOX Series X|S 主机动态壁纸",
+          "link": "https://www.ithome.com/1/039/617.htm"
+        },
+        {
+          "title": "OPPO 刘作虎：是的，我们的新相机在路上了",
+          "link": "https://www.ithome.com/1/039/616.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "国产灵巧手赛道跑出黑马！成立半年，在迪拜爆火！",
+          "link": "https://www.qbitai.com/2026/12/516225.html"
+        },
+        {
+          "title": "抽卡自由了！15秒2K大片仅需2毛，秘塔把AI视频干到1分钱/秒",
+          "link": "https://www.qbitai.com/2026/12/516214.html"
+        },
+        {
+          "title": "AI4S升温，传统超算与智算需要深度融合｜太初元碁@MEET2027",
+          "link": "https://www.qbitai.com/2026/12/516191.html"
+        },
+        {
+          "title": "暗讽Dario！微软CEO最新长文：光往数据中心塞天才，建不起前沿经济体",
+          "link": "https://www.qbitai.com/2026/12/516185.html"
+        },
+        {
+          "title": "浙大校友三年2夺NeurIPS最佳论文！英伟达开源模型加冕",
+          "link": "https://www.qbitai.com/2026/12/516163.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "The internet needs new locks. Don't let NSA pick them",
+          "link": "https://soghoian.net/blog/internet-needs-new-locks/"
+        },
+        {
+          "title": "Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation",
+          "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+        },
+        {
+          "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
+          "link": "https://olo-desktop.com/"
+        },
+        {
+          "title": "Fortinet confirms FortiManager auth bypass exploited in the wild (CVSS 9.6)",
+          "link": "https://www.fortiguard.com/psirt/FG-IR-26-290"
+        },
+        {
+          "title": "After Oakland installed classroom air purifiers, kids missed less school",
+          "link": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/"
+        },
+        {
+          "title": ".NET Framework flaw lets unauthenticated attackers run code",
+          "link": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce"
+        },
+        {
+          "title": "Theta – A foundation model trained on neural network weights directly",
+          "link": "https://weightspacelabs.ai/theta/"
+        },
+        {
+          "title": "GPUI Has Its Own Repository",
+          "link": "https://zed.dev/blog/gpui-own-repository"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "House House confirms it pulled Untitled Goose Game from Xbox",
+          "link": "https://www.theverge.com/games/1053497/untitled-goose-game-house-house-xbox-store-pulled-boycott"
+        },
+        {
+          "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations"
+        },
+        {
+          "title": "Dune: Part Three ends the trilogy in breathtaking form",
+          "link": "https://www.theverge.com/entertainment/1052942/dune-part-three-review"
+        },
+        {
+          "title": "Just how shady is Trump’s Nvidia stock?",
+          "link": "https://www.theverge.com/report/1053267/trump-grift-huang-market-manipulation-nvidia"
+        },
+        {
+          "title": "The Verge’s 2026 gift guide for dads",
+          "link": "https://www.theverge.com/gadgets/1024777/best-gifts-for-dad-2026"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
+          "link": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/"
+        },
+        {
+          "title": "Nvidia just issued a slew of new warnings about problems with its business",
+          "link": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/"
+        },
+        {
+          "title": "Former product chief at X launches trust infrastructure startup called Foil",
+          "link": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/"
+        },
+        {
+          "title": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
+          "link": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/"
+        },
+        {
+          "title": "Nvidia has reduced CEO Jensen Huang’s salary to $1",
+          "link": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
+        }
+      ]
+    }
+  ]
+}
