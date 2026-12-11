@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-11",
+  "time": "1400",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "TGA 2026 汇总：《逆转裁判》十年归来，GTA 6 领跑诸神之战",
+      "link": "https://www.ifanr.com/1700415?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "AI 时代，孩子还需要培养阅读能力吗？",
+      "link": "https://sspai.com/post/118462",
+      "source": "少数派"
+    },
+    {
+      "title": "报道称英伟达 AI 商业模式大调整，从卖铲子转向收租金",
+      "link": "https://www.ithome.com/1/040/421.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "21位AI一线大牛在北京分享的年度认知，已被300万人围观",
+      "link": "https://www.qbitai.com/2026/12/516410.html",
+      "source": "量子位"
+    },
+    {
+      "title": "Is your son an open source AI hacker?",
+      "link": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Big Walk developer says ‘Free Palestine’ and calls for Xbox boycott at The Game Awards",
+      "link": "https://www.theverge.com/news/1054482/big-walk-developer-says-free-palestine-and-calls-for-xbox-boycott-at-the-game-awards",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "TGA 2026 汇总：《逆转裁判》十年归来，GTA 6 领跑诸神之战",
+          "link": "https://www.ifanr.com/1700415?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "预售价 33.98 万元！标配线控底盘，但智己 LS9 2.0 不只想做一辆好开的车",
+          "link": "https://www.ifanr.com/1700384?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "早报｜明年全球手机出货或跌破10亿部/苹果靠MacBook Neo登顶美国PC榜/GTA6获IGN年度游戏",
+          "link": "https://www.ifanr.com/1700325?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "5499 元起，小米 18 标准版来了：双 2 亿影像下放，电池比 Pro 还大",
+          "link": "https://www.ifanr.com/1700258?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "3.2 秒破百！奔驰推出纯电 AMG C 53，起售价 8 万欧元",
+          "link": "https://www.ifanr.com/1700223?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "前 iOS 灵魂设计师，正在为 AI 重新发明手机",
+          "link": "https://www.ifanr.com/1700177?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "AI 时代，孩子还需要培养阅读能力吗？",
+          "link": "https://sspai.com/post/118462"
+        },
+        {
+          "title": "派早报：小米推出多款新品等",
+          "link": "https://sspai.com/post/120372"
+        },
+        {
+          "title": "一日一技｜借 ESP8266 实现 NAS 远程开机",
+          "link": "https://sspai.com/post/117393"
+        },
+        {
+          "title": "冬天也不用裹成球，这是你需要了解的冬季穿衣指南",
+          "link": "https://sspai.com/post/93614"
+        },
+        {
+          "title": "派早报：OpenAI 推出 Dots 专属邮箱、Meta 发布新模型等",
+          "link": "https://sspai.com/post/120288"
+        },
+        {
+          "title": "大公司怎么用 Mac？聊聊我们在 Apple at Work 看到的新玩法",
+          "link": "https://sspai.com/post/120244"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "报道称英伟达 AI 商业模式大调整，从卖铲子转向收租金",
+          "link": "https://www.ithome.com/1/040/421.htm"
+        },
+        {
+          "title": "吉利汽车将正式进入加拿大市场：首款车型 Geely E5 发布，2027 年上市",
+          "link": "https://www.ithome.com/1/040/420.htm"
+        },
+        {
+          "title": "英伟达股价承压：黄仁勋回归行情落幕，近 1 万亿美元市值涨幅已回吐",
+          "link": "https://www.ithome.com/1/040/418.htm"
+        },
+        {
+          "title": "Kimi Work 接入超 30 款办公插件：含飞书、钉钉、企业微信、腾讯会议、WPS 云文档、百度网盘等",
+          "link": "https://www.ithome.com/1/040/417.htm"
+        },
+        {
+          "title": "Anthropic CEO 阿莫迪百度经历曝光：简历险被筛，与吴恩达产生分歧最终离职",
+          "link": "https://www.ithome.com/1/040/414.htm"
+        },
+        {
+          "title": "中国纯电超跑“开进东京”！比亚迪仰望 U9 将加入《极限竞速：地平线 6》",
+          "link": "https://www.ithome.com/1/040/374.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "21位AI一线大牛在北京分享的年度认知，已被300万人围观",
+          "link": "https://www.qbitai.com/2026/12/516410.html"
+        },
+        {
+          "title": "突发：黄仁勋年薪被降至1美元，奖金停发，新股票激励也没了",
+          "link": "https://www.qbitai.com/2026/12/516403.html"
+        },
+        {
+          "title": "四大榜单登顶！国产触觉灵巧操作模型全栈开源，超越GPT-6 Astra与Fable 5.2",
+          "link": "https://www.qbitai.com/2026/12/516393.html"
+        },
+        {
+          "title": "17 年，IF 依然是创新者的主场：极客公园创新大会 2027 现场高光",
+          "link": "https://www.qbitai.com/2026/12/516330.html"
+        },
+        {
+          "title": "OmAI联汇正式发布VLX-X1 智算模组，完善端侧AI通用大脑底座布局！",
+          "link": "https://www.qbitai.com/2026/12/516326.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Is your son an open source AI hacker?",
+          "link": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html"
+        },
+        {
+          "title": "GitLab pushes a prompt injection to every instance",
+          "link": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+        },
+        {
+          "title": "Pretraining data can play a large role in misalignment",
+          "link": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+        },
+        {
+          "title": "Bring back netbooks please",
+          "link": "https://jetgirl.art/bring-back-netbooks-please/"
+        },
+        {
+          "title": "Evangelion UI",
+          "link": "https://www.ff.bio/ui/evangelion"
+        },
+        {
+          "title": "US govt and frontier AI labs plotting to quickly kill off open-weight AI models",
+          "link": "https://twitter.com/franzbruckhoff/status/2130839147124519241"
+        },
+        {
+          "title": "Attention really is all you need",
+          "link": "https://nickalexander.org/attention-really-is-all-you-need.html"
+        },
+        {
+          "title": "Gemini Transcribe 1",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Big Walk developer says ‘Free Palestine’ and calls for Xbox boycott at The Game Awards",
+          "link": "https://www.theverge.com/news/1054482/big-walk-developer-says-free-palestine-and-calls-for-xbox-boycott-at-the-game-awards"
+        },
+        {
+          "title": "Fallout season 3 streams in the summer",
+          "link": "https://www.theverge.com/entertainment/1054431/fallout-season-3-trailer-amazon-prime-video"
+        },
+        {
+          "title": "The next BioShock is a new shooter called Memento Mori",
+          "link": "https://www.theverge.com/games/1054313/bioshock-memento-mori-remake"
+        },
+        {
+          "title": "The Game Awards 2026: All the biggest news and trailers",
+          "link": "https://www.theverge.com/entertainment/1053900/the-game-awards-2026-news-trailers-announcements"
+        },
+        {
+          "title": "The Odyssey 4K Blu-ray is supposed to look that way",
+          "link": "https://www.theverge.com/tech/1053988/odyssey-4k-blu-ray-look-is-deliberate-choice"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Nvidia’s stock gives back its Huang bump entirely",
+          "link": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/"
+        },
+        {
+          "title": "It shouldn’t be this easy to launch an online smear campaign",
+          "link": "https://techcrunch.com/2026/12/10/it-shouldnt-be-this-easy-to-launch-an-online-smear-campaign/"
+        },
+        {
+          "title": "StrictlyVC’s going to the Googleplex: Join Astro Teller and Gideon Yu February 4",
+          "link": "https://techcrunch.com/2026/12/10/strictlyvcs-going-to-the-googleplex-join-astro-teller-and-gideon-yu-february-4/"
+        },
+        {
+          "title": "Runlayer nabs $90M from Iconiq, Satya Nadella, and Mustafa Suleyman",
+          "link": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/"
+        },
+        {
+          "title": "Rocket Money promised subscription savings — now it’s paying $27.5M to settle FTC claims",
+          "link": "https://techcrunch.com/2026/12/10/rocket-money-promised-subscription-savings-now-its-paying-27-5m-to-settle-ftc-claims/"
+        }
+      ]
+    }
+  ]
+}
