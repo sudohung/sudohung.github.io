@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>M6 分人分时区发送 · 流程图</title>
+<title>M3 人群时区与本地时间计划 · 流程图</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#f6f8fb;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:36px 42px 48px}
@@ -16,14 +16,15 @@
   .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
   .node{border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:10px 12px;min-width:132px;flex:0 0 auto;font-size:12px;line-height:1.45;box-shadow:0 2px 6px rgba(15,23,42,.04)}
   .node b{display:block;font-size:12.5px;margin-bottom:2px}
-  .node small{color:#64748b;font-size:10.5px}
+  .node small{color:#64748b;font-size:10.5px;display:block}
   .node.src{border-color:#cbd5e1;background:#f8fafc}
   .node.m3{border-color:#93c5fd;background:#eff6ff}
-  .node.m6{border-color:#c4b5fd;background:#f5f3ff}
+  .node.camp{border-color:#c4b5fd;background:#f5f3ff}
   .node.plan{border-color:#a7f3d0;background:#ecfdf5}
   .node.esp{border-color:#fcd34d;background:#fffbeb}
   .node.warn{border-color:#fca5a5;background:#fef2f2}
   .arrow{display:flex;align-items:center;padding:0 7px;color:#94a3b8;font-size:18px;font-weight:700}
+  .stage-sep{margin:9px 0 9px 16px;font-size:11px;color:#64748b}
   .vline{width:2px;height:18px;background:#cbd5e1;margin:0 auto}
   .tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:5px;background:#e0e7ff;color:#3730a3;margin-top:5px}
   .tag.green{background:#d1fae5;color:#065f46}
@@ -50,14 +51,14 @@
 </style>
 </head>
 <body>
-  <h1>M6 · 分人分时区发送流程图</h1>
-  <div class="sub">逻辑上分人（每人独立 scheduled_at_utc），物理上合批（按 UTC/时区/供应商批量投递）</div>
+  <h1>M3 · 人群时区与本地时间计划流程图</h1>
+  <div class="sub">M3 维护人群、国家/时区与每人本地发送计划；活动域按计划合批并执行，发送域只做投递</div>
   <div class="legend">
     <span class="lg"><i class="dot" style="background:#e2e8f0"></i>数据源</span>
-    <span class="lg"><i class="dot" style="background:#93c5fd"></i>M3 人群</span>
-    <span class="lg"><i class="dot" style="background:#c4b5fd"></i>M6 编排</span>
-    <span class="lg"><i class="dot" style="background:#a7f3d0"></i>计划/批次</span>
-    <span class="lg"><i class="dot" style="background:#fcd34d"></i>供应商</span>
+    <span class="lg"><i class="dot" style="background:#93c5fd"></i>M3 人群 / 时区 / 计划</span>
+    <span class="lg"><i class="dot" style="background:#c4b5fd"></i>活动域批次 / 执行</span>
+    <span class="lg"><i class="dot" style="background:#a7f3d0"></i>每人计划 / 批次</span>
+    <span class="lg"><i class="dot" style="background:#fcd34d"></i>发送域 / 供应商</span>
   </div>
 
   <h2>1. 端到端：人从数据源到发送</h2>
@@ -68,27 +69,29 @@
     <div class="arrow">→</div>
     <div class="node m3"><b>M3 版本刷新</b><small>解析时区</small><small>source / confidence</small><span class="tag">打时区</span></div>
     <div class="arrow">→</div>
-    <div class="node"><b>版本成员快照</b><small>一人一行</small><small>仍未分桶</small></div>
+    <div class="node m3"><b>M3 版本成员快照</b><small>一人一行</small><small>含国家/时区</small><small>仍未分桶</small></div>
     <div class="arrow">→</div>
-    <div class="node m6"><b>M6 活动人群快照</b><small>继承时区/locale</small><small>仍未分桶</small></div>
+    <div class="node m3"><b>M3 活动人群快照</b><small>继承时区/locale</small><small>仍未分桶</small></div>
     <div class="arrow">→</div>
-    <div class="node m6"><b>M6 Planner</b><small>本地 12:00 → UTC</small><span class="tag">第一次分桶</span></div>
+    <div class="node m3"><b>M3 Planner</b><small>本地 12:00 → UTC</small><span class="tag">第一次分桶</span></div>
     <div class="arrow">→</div>
     <div class="node plan"><b>每人计划</b><small>scheduled_at_utc</small><small>idempotency</small></div>
+  </div>
+  <div class="stage-sep">↓ 活动域按计划合批执行（M3 不发送）</div>
+  <div class="flow">
+    <div class="node camp"><b>活动域批次</b><small>(UTC, tz, provider)</small></div>
     <div class="arrow">→</div>
-    <div class="node plan"><b>批次</b><small>(UTC, tz, provider)</small></div>
+    <div class="node camp"><b>活动域 Scheduler</b><small>CAS 领取</small></div>
     <div class="arrow">→</div>
-    <div class="node m6"><b>Scheduler</b><small>CAS 领取</small></div>
+    <div class="node camp"><b>活动域 Executor</b><small>限流/重试</small></div>
     <div class="arrow">→</div>
-    <div class="node m6"><b>Executor</b><small>限流/重试</small></div>
-    <div class="arrow">→</div>
-    <div class="node esp"><b>Provider Adapter</b><small>原生时区 / send_at / 分桶</small></div>
+    <div class="node esp"><b>发送域 Provider Adapter</b><small>send_at / 分桶</small></div>
     <div class="arrow">→</div>
     <div class="node esp"><b>ESP</b><small>Mailchimp/SendGrid/SES</small></div>
     <div class="arrow">→</div>
     <div class="node"><b>回执 / 报表</b><small>父活动聚合</small><small>DLQ / 重放</small></div>
   </div>
-  <div class="note"><b>关键：</b>M3 只给成员打时区标签，不做发送分桶；<b>M6 Planner 是第一次按 UTC/时区拆开的地方</b>。M6 发送时不再逐人回查 CRM，避免 N+1 与快照漂移。</div>
+  <div class="note"><b>关键：</b>M3 负责人群、时区标签与每人本地时间计划；<b>活动域只按计划合批并执行</b>；发送域只负责投递。M3 不做实际发送，活动域发送时不再逐人回查 CRM，避免 N+1 与快照漂移。</div>
 
   <h2>2. 成员时区解析决策（M3 内）</h2>
   <div class="tree2">
@@ -108,15 +111,15 @@
   </div>
   <div class="note">时区解析结果写入 M3 版本成员（timezone / timezoneSource / timezoneConfidence），随 version 冻结；动态人群每次刷新重新解析，静态人群保存时解析。</div>
 
-  <h2>3. 分桶发生在哪一层</h2>
+  <h2>3. 分工：M3 打时区与计划，活动域执行</h2>
   <div class="split">
     <div class="col"><span class="badge blue">M3</span><h3>成员列表</h3><p>24,000 人<br>每人有时区标签<br><b>未分桶</b></p></div>
-    <div class="col"><span class="badge blue">M6</span><h3>活动人群快照</h3><p>继承 24,000 人<br>时区/locale/consent<br><b>未分桶</b></p></div>
-    <div class="col"><span class="badge purple">M6</span><h3>Dispatch Planner</h3><p>本地 12:00 → UTC<br>去重/频控<br><b>第一次分桶</b></p></div>
-    <div class="col"><span class="badge green">M6</span><h3>Batch / Executor</h3><p>11 个时区桶<br>同刻同区同供应商合批<br><b>物理执行</b></p></div>
+    <div class="col"><span class="badge blue">M3</span><h3>活动人群快照</h3><p>继承 24,000 人<br>时区/locale/consent<br><b>未分桶</b></p></div>
+    <div class="col"><span class="badge blue">M3</span><h3>Dispatch Planner</h3><p>本地 12:00 → UTC<br>去重/频控<br><b>第一次分桶</b></p></div>
+    <div class="col"><span class="badge purple">活动域</span><h3>Batch / Executor</h3><p>11 个时区桶<br>同刻同区同供应商合批<br><b>物理执行</b></p></div>
   </div>
-  <div class="note"><b>示例：</b>24,000 人 → 23,280 已解析（97%）+ 720 unknown；Planner 生成 11 个桶（含回退桶），24,000 条每人计划；Executor 按 UTC 时刻执行 11 个批次。</div>
+  <div class="note"><b>示例：</b>24,000 人 → 23,280 已解析（97%）+ 720 unknown；M3 Planner 生成 11 个桶（含回退桶），24,000 条每人计划；活动域按 UTC 时刻执行 11 个批次。</div>
 
-  <div class="foot">XPENG International CRM · EDM Phase 2 · M6 Timezone Send · 2026-12-09</div>
+  <div class="foot">XPENG International CRM · EDM Phase 2 · M3 Audience Timezone & Activity Schedule · 2026-12-10</div>
 </body>
 </html>

@@ -101,6 +101,34 @@
   .callout.warn{border-color:#fbbf2455;background:#2a1f05;color:#fde68a}
   .foot{margin-top:34px;color:#475569;font-size:11px}
   code{background:#1e293b;padding:1px 5px;border-radius:4px;font-size:11px}
+
+  /* HTML 导入试用 */
+  .htmlimport{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px}
+  @media(max-width:900px){.htmlimport{grid-template-columns:1fr}}
+  .htmlimport label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+  .htmlimport textarea{width:100%;min-height:238px;background:#0b1220;border:1px solid var(--line);border-radius:9px;color:#e2e8f0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.55;padding:10px 11px;resize:vertical}
+  .hi-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  .convStats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+  .convStats span{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:#cbd5e1;background:#0b1220}
+  .convStats span.ok{border-color:#34d39955;color:#6ee7b7}
+  .convStats span.warn{border-color:#fbbf2455;color:#fde68a}
+  .convTabs{display:flex;gap:6px;margin-bottom:8px}
+  .convTabs button{border:1px solid var(--line);background:#0b1220;color:#cbd5e1;border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer}
+  .convTabs button.on{border-color:#3b82f6;background:#1d4ed822;color:#bfdbfe}
+  #convOut{max-height:300px;overflow:auto;background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:10px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;color:#bfdbfe;white-space:pre-wrap;word-break:break-word;margin:0}
+  #convPreview{min-height:238px;max-height:300px;overflow:auto;background:#fff;color:#0f172a;border-radius:9px;padding:14px 16px}
+  .pv-title{font-size:20px;font-weight:800;margin:4px 0 8px}
+  .pv-title.h3{font-size:16px}
+  .pv-paragraph{font-size:13px;line-height:1.7;margin:6px 0}
+  .pv-button{display:inline-block;background:#1d4ed8;color:#fff;padding:7px 14px;border-radius:7px;margin:8px 0;font-size:12px}
+  .pv-image{max-width:100%;border-radius:8px;margin:8px 0;display:block}
+  .pv-html{border:1px dashed #cbd5e1;border-radius:8px;padding:8px;margin:8px 0;background:#f8fafc}
+  #convPreview table{width:100%;border-collapse:collapse}
+  #convPreview th,#convPreview td{background:#fff;color:#0f172a;border:1px solid #cbd5e1;padding:6px 8px;text-align:left;white-space:normal}
+  .hi-ok{font-size:10.5px;color:#6ee7b7}
+  .hi-warn{font-size:10.5px;color:#fde68a;margin-top:8px}
 </style>
 </head>
 <body>
@@ -206,6 +234,7 @@
         <div style="font-weight:800;font-size:14px" id="sName">Templatical</div>
         <div class="facts" id="sFacts"></div>
       </div>
+      <a class="btn" href="editor-selection.html#htmlImport" style="margin-left:auto">Templatical HTML 导入 →</a>
       <a class="btn open" id="sOpen" target="_blank" rel="noopener">在新窗口打开 ↗</a>
     </div>
     <div class="frameWrap">
@@ -299,6 +328,7 @@
         <li>输出 MJML 被官方 <code>mjml@4.15.3</code> 编译：<b>0 errors</b></li>
         <li>MJML 使用标准自闭合标签（如 <code>&lt;mj-image /&gt;</code>）</li>
       </ul>
+      <p style="margin-top:8px"><a href="editor-selection.html#htmlImport">试用 HTML → 可编辑块 →</a></p>
     </div>
     <div class="mini">
       <h3>GrapesJS：HTML 不能直接进 MJML 模式</h3>
@@ -322,6 +352,41 @@
       <div class="callout">
         历史 HTML 若要“可视化重排”：Templatical（≥0.62.0）是唯一实测可用的；
         若只需“保真维护”：用 HTML/LEGACY 源码模式（GrapesJS code view 或 TinyMCE code）更稳。
+      </div>
+    </div>
+  </div>
+
+  <h2 id="htmlImport">Templatical · 普通 HTML 导入（试用入口）</h2>
+  <div class="panel">
+    <div class="head">
+      <b>HTML → editorSchema（可二次编辑）</b>
+      <span class="hint">直接调用 Templatical 官方 <code>@templatical/import-html</code>（本地 bundle）转换；结果为官方 TemplateContent</span>
+    </div>
+    <div class="htmlimport">
+      <div>
+        <label>源 HTML（普通邮件 HTML）</label>
+        <textarea id="rawHtml" spellcheck="false"></textarea>
+        <div class="hi-row">
+          <button class="btn" id="btnLoadSample">载入示例</button>
+          <button class="btn primary" id="btnConvert">转换 → 生成可编辑块</button>
+          <span class="hi-ok" id="convHint"></span>
+        </div>
+      </div>
+      <div>
+        <div class="convStats" id="convStats"><span>等待导入</span></div>
+        <div class="convTabs" id="convTabs">
+          <button data-view="schema" class="on">editorSchema</button>
+          <button data-view="report">转换报告</button>
+          <button data-view="preview">画布预览</button>
+        </div>
+        <pre id="convOut">点击「转换」查看生成的 editorSchema</pre>
+        <div id="convPreview" contenteditable="true" style="display:none"></div>
+        <div class="hi-row">
+          <button class="btn" id="btnCopy">复制当前视图</button>
+          <button class="btn" id="btnDownload">下载 editorSchema.json</button>
+          <button class="btn primary" id="btnOpenEditor">在 Templatical 中打开（加载转换结果）→</button>
+        </div>
+        <div class="hi-warn" id="convWarn"></div>
       </div>
     </div>
   </div>
@@ -466,6 +531,119 @@
 
   renderMatrix();
   setSample('templatical');
+})();
+</script>
+
+<script src="editors/templatical/import-html.bundle.js"></script>
+<script>
+(function(){
+  const $=(s)=>document.querySelector(s);
+  const SAMPLE = `<h1>试驾完成，感谢您的到访</h1>
+<p>Hi Alex，感谢您完成 XPENG G6 的试驾。</p>
+<img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='180'%3E%3Crect width='600' height='180' fill='%23e0f2fe'/%3E%3Ctext x='300' y='100' font-size='24' text-anchor='middle' fill='%230f172a'%3EXPENG G6%3C/text%3E%3C/svg%3E" alt="试驾报告" />
+<p>我们为您准备了专属试驾报告：</p>
+<a href="https://xpeng.com/report/td_88">查看试驾报告</a>
+<table><tr><td>车型</td><td>XPENG G6</td></tr><tr><td>门店</td><td>XPENG London</td></tr></table>`;
+
+  let result = null;
+  let view = 'schema';
+
+  function converter(){
+    return window.TemplaticalImportHtml && typeof window.TemplaticalImportHtml.convertHtmlTemplate === 'function'
+      ? window.TemplaticalImportHtml : null;
+  }
+
+  function flatten(content){
+    const out = [];
+    (content && content.blocks || []).forEach(function(b){
+      if(b.type === 'section' && Array.isArray(b.children)){
+        b.children.forEach(function(col){ (col || []).forEach(function(x){ out.push(x); }); });
+      } else out.push(b);
+    });
+    return out;
+  }
+
+  function renderPreview(content){
+    const host = $('#convPreview');
+    host.innerHTML = '';
+    flatten(content).forEach(function(b){
+      let el;
+      if(b.type === 'image'){
+        el = document.createElement('img'); el.className = 'pv-image'; el.src = b.src || ''; el.alt = b.alt || '';
+      } else if(b.type === 'button'){
+        el = document.createElement('a'); el.className = 'pv-button'; el.href = b.url || b.href || '#'; el.textContent = b.text || '按钮';
+      } else if(b.type === 'html'){
+        el = document.createElement('div'); el.className = 'pv-html'; el.innerHTML = b.content || b.html || '';
+      } else if(b.type === 'title'){
+        el = document.createElement('div'); el.className = 'pv-title' + (b.level >= 3 ? ' h3' : ''); el.innerHTML = b.content || '';
+      } else {
+        el = document.createElement('div'); el.className = 'pv-paragraph'; el.innerHTML = b.content || b.text || '';
+      }
+      host.appendChild(el);
+    });
+  }
+
+  function render(){
+    if(!result) return;
+    const sum = (result.report && result.report.summary) || {};
+    $('#convStats').innerHTML =
+      '<span class="ok">converted ' + (sum.converted || 0) + '</span>' +
+      '<span>approximated ' + (sum.approximated || 0) + '</span>' +
+      '<span class="warn">html-fallback ' + (sum.htmlFallback || 0) + '</span>' +
+      '<span>skipped ' + (sum.skipped || 0) + '</span>' +
+      '<span>total ' + (sum.total || 0) + '</span>';
+    const warns = (result.report && result.report.warnings) || [];
+    $('#convWarn').textContent = warns.length ? ('⚠ ' + warns.slice(0, 8).join('；')) : '';
+    $('#convHint').textContent = '官方转换器完成：' + (sum.total || 0) + ' 个源元素';
+    const out = $('#convOut'), prev = $('#convPreview');
+    document.querySelectorAll('#convTabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.view === view); });
+    if(view === 'preview'){
+      out.style.display = 'none'; prev.style.display = 'block'; renderPreview(result.content);
+    } else {
+      out.style.display = 'block'; prev.style.display = 'none';
+      out.textContent = JSON.stringify(view === 'report' ? result.report : result.content, null, 2);
+    }
+  }
+
+  $('#rawHtml').value = SAMPLE;
+  $('#btnLoadSample').onclick = function(){ $('#rawHtml').value = SAMPLE; };
+  $('#btnConvert').onclick = function(){
+    const c = converter();
+    if(!c){ $('#convHint').textContent = '转换器未加载，请刷新页面'; return; }
+    try{
+      result = c.convertHtmlTemplate($('#rawHtml').value, { defaultLocale: 'en' });
+      view = 'schema'; render();
+    }catch(e){
+      $('#convHint').textContent = '转换失败：' + e.message;
+    }
+  };
+  document.querySelectorAll('#convTabs button').forEach(function(b){
+    b.onclick = function(){ view = b.dataset.view; render(); };
+  });
+  $('#btnCopy').onclick = async function(){
+    if(!result) return;
+    const txt = JSON.stringify(view === 'report' ? result.report : result.content, null, 2);
+    try{ await navigator.clipboard.writeText(txt); $('#convHint').textContent = '已复制'; }
+    catch(e){ $('#convHint').textContent = '复制失败，请手动选择'; }
+  };
+  $('#btnDownload').onclick = function(){
+    if(!result) return;
+    const blob = new Blob([JSON.stringify(result.content, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'templatical-template-content.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+  };
+  document.querySelectorAll('a[href$="editor-selection.html#htmlImport"]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); const el = document.getElementById('htmlImport'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); });
+  });
+  $('#btnOpenEditor').onclick = function(){
+    if(!result){ $('#convHint').textContent = '请先点击转换'; return; }
+    const first = flatten(result.content)[0] || {};
+    const rawName = (first.content || first.text || '未命名').replace(/<[^>]+>/g, '').slice(0, 18);
+    const payload = { name: 'HTML 导入草稿 · ' + rawName, savedAt: new Date().toISOString(), content: result.content };
+    localStorage.setItem('edm.templatical.import.v1', JSON.stringify(payload));
+    window.open('editors/templatical/?import=1', '_blank');
+    $('#convHint').textContent = '已发送到 Templatical，新窗口加载中…';
+  };
 })();
 </script>
 </body>

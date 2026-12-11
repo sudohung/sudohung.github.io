@@ -24,6 +24,7 @@
     </style>
     <script type="module" crossorigin src="/edm-phase2/editors/templatical/assets/index-Csx8wBLZ.js"></script>
     <link rel="stylesheet" crossorigin href="/edm-phase2/editors/templatical/assets/index-DTPwbgBQ.css">
+    <link rel="stylesheet" href="import-html.css?v=20261210c">
   </head>
   <body>
     <script>
@@ -61,6 +62,7 @@
           <label>模板名称</label>
           <input id="name" style="width:280px" />
           <button id="edm-save-draft" style="height:30px;border:0;border-radius:6px;padding:0 12px;background:#7c5cff;color:#fff;font-weight:700;cursor:pointer">保存草稿</button>
+          <button id="mc-import-open" class="mc-import-header-btn" type="button" title="把普通 HTML 邮件转换成 Templatical 区块（官方 @templatical/import-html）">导入 HTML</button>
           <span id="edm-save-status" style="color:#a5b4fc;font-size:11px"></span>
           <span id="status">初始化中...</span>
           <span class="hint">正文输入 <code>{{</code> 打开原生变量选择器</span>
@@ -165,10 +167,18 @@
 /* EDM embed bridge：让 M1 宿主通过 postMessage 驱动 Templatical */
 (function(){
   var qs=new URLSearchParams(location.search);
-  if(qs.get('embed')!=='1') return;
+  var pv=document.createElement('style');
+  pv.textContent='html.edm-preview #app > header,html.edm-preview #app > .actions{display:none!important}'+
+    'html.edm-preview .tpl-sidebar-rail,html.edm-preview .tpl-right-sidebar,html.edm-preview #editor footer{display:none!important}'+
+    'html.edm-preview .tpl-body{left:0!important;right:0!important;top:56px!important}html.edm-preview #edm-var-banner{display:none!important}'+
+    'html.edm-preview .tpl-block{border-color:transparent!important;box-shadow:none!important}'+
+    'html.edm-preview .tpl-block-badges{display:none!important}';
+  document.head.appendChild(pv);
+  if(qs.get('preview')==='1') document.documentElement.classList.add('edm-preview');
+  if(qs.get('embed')!=='1' && qs.get('preview')!=='1') return;
   document.documentElement.classList.add('edm-embed');
   var st=document.createElement('style');
-  st.textContent='html.edm-embed header{display:none!important}html.edm-embed .actions{display:none!important}html.edm-embed #app{height:100%}';
+  st.textContent='html.edm-embed #app > header{display:none!important}html.edm-embed #app > .actions{display:none!important}html.edm-embed #app{height:100%}';
   document.head.appendChild(st);
 
   function api(){ return window.__templaticalEditor; }
@@ -185,7 +195,10 @@
     var d=e.data||{}; if(d.type!=='m1:cmd') return;
     var ed=api(); if(!ed) return;
     var p=d.payload||{};
-    if(d.cmd==='insertVariable'){
+    if(d.cmd==='openHtmlImport'){
+      var impBtn=document.getElementById('mc-import-open');
+      if(impBtn) impBtn.click();
+    } else if(d.cmd==='insertVariable'){
       var key=p.key || (typeof p==='string'?p:null);
       if(!key) return;
       try{ var c=ed.getContent(); if(appendVar(c.blocks||c,key)) ed.setContent(c); }catch(x){}
@@ -201,11 +214,57 @@
     } else if(d.cmd==='setDevice'){
       post('deviceChanged',{device:p.device||'desktop'});
     } else if(d.cmd==='preview'){
+      document.documentElement.classList.toggle('edm-preview', !!p.preview);
       post('previewChanged',{preview:!!p.preview});
     }
   });
 })();
 </script>
 
+
+<script>
+/* HTML 导入入口：从 editor-selection 转换结果加载到 Templatical */
+(function(){
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('import')!=='1') return;
+  var tries=0;
+  var timer=setInterval(function(){
+    var ed=window.__templaticalEditor;
+    if(ed&&ed.setContent){
+      clearInterval(timer);
+      try{
+        var raw=localStorage.getItem('edm.templatical.import.v1');
+        if(!raw){ var st=document.getElementById('status'); if(st) st.textContent='未找到导入草稿'; return; }
+        var rec=JSON.parse(raw);
+        ed.setContent(rec.content);
+        if(rec.name){ var n=document.getElementById('name'); if(n) n.value=rec.name; }
+        var s=document.getElementById('status'); if(s) s.textContent='已加载 HTML 导入草稿 · '+(rec.savedAt||'').replace('T',' ').slice(0,16);
+      }catch(e){
+        var s2=document.getElementById('status'); if(s2) s2.textContent='导入失败：'+e.message;
+      }
+    } else if(++tries>80){
+      clearInterval(timer);
+      var s3=document.getElementById('status'); if(s3) s3.textContent='编辑器未就绪，导入超时';
+    }
+  },250);
+})();
+</script>
+
+<script>
+window.MC_TEMPLATICAL_EDITOR = {
+  wait: function(timeout){
+    return new Promise(function(resolve, reject){
+      var waited = 0, step = 100;
+      var timer = setInterval(function(){
+        var ed = window.__templaticalEditor;
+        if (ed && typeof ed.setContent === 'function') { clearInterval(timer); resolve(ed); return; }
+        waited += step;
+        if (waited >= (timeout || 6000)) { clearInterval(timer); reject(new Error('Templatical 编辑器未就绪')); }
+      }, step);
+    });
+  }
+};
+</script>
+<script src="import-html.js?v=20261210c" defer></script>
 </body>
 </html>

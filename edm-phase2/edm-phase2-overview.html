@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>营销二期 M1–M5 · 模块关系与邮件链路示意</title>
+<style>
+  :root{--bg:#0b1220;--panel:#111a2e;--line:#243049;--text:#e5e7eb;--muted:#94a3b8;--accent:#60a5fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 20px 50px}
+  h1{margin:0 0 6px;font-size:25px}
+  .sub{margin:0;color:var(--muted);font-size:13px}
+  h2{margin:30px 0 10px;font-size:17px;border-left:3px solid var(--accent);padding-left:10px}
+  h3{margin:22px 0 8px;font-size:14.5px;color:#dbeafe}
+  .note{color:var(--muted);font-size:12px;margin:0 0 10px}
+  .card{background:#fff;border-radius:12px;padding:10px;overflow:auto}
+  .card svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#0a1322;color:#cbd5e1;font-weight:600}
+  tr:last-child td{border-bottom:0}
+  code{background:#0a1322;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:11.5px;color:#bfdbfe}
+  .pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.two{grid-template-columns:1fr}}
+  .k{color:#cbd5e1;font-weight:600}
+
+  /* ---- HTML 操作流程（第 4 节） ---- */
+  .flow-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+  .flow-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .lg{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#0a1322}
+  .lg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .flow-stage{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:10px 0}
+  .flow-stage h3{margin:0 0 8px;font-size:13px;color:#cbd5e1}
+  .flow-stage h3 span{font-weight:400;color:var(--muted);font-size:11px;margin-left:6px}
+  .flow-row{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+  .step{flex:1 1 132px;min-width:124px;border:1px solid var(--line);border-left-width:4px;border-radius:9px;padding:8px 9px;background:#0a1322}
+  .step .mod{display:inline-block;font-size:9.5px;letter-spacing:.3px;border-radius:999px;padding:0 6px;margin-bottom:4px;border:1px solid var(--line);color:#cbd5e1}
+  .step b{display:block;font-size:12.5px;color:var(--text);font-weight:600;line-height:1.35}
+  .step small{display:block;margin-top:3px;font-size:10.5px;color:var(--muted)}
+  .arrow{align-self:center;color:#64748b;font-size:16px;font-weight:700;padding:0 1px;text-align:center;min-width:16px}
+  .arrow small{display:block;font-size:9px;color:var(--muted);font-weight:400;line-height:1.1;white-space:nowrap}
+  .flow-down{color:#64748b;font-size:11.5px;margin:3px 0 3px 18px}
+  .cfg{border-left-color:#2563eb;background:rgba(37,99,235,.10)}
+  .cfg .mod{border-color:#2563eb;color:#93c5fd}
+  .var{border-left-color:#0891b2;background:rgba(8,145,178,.10)}
+  .var .mod{border-color:#0891b2;color:#67e8f9}
+  .seg{border-left-color:#16a34a;background:rgba(22,163,74,.10)}
+  .seg .mod{border-color:#16a34a;color:#86efac}
+  .trg{border-left-color:#d97706;background:rgba(217,119,6,.10)}
+  .trg .mod{border-color:#d97706;color:#fcd34d}
+  .snd{border-left-color:#7c3aed;background:rgba(124,58,237,.12)}
+  .snd .mod{border-color:#7c3aed;color:#c4b5fd}
+  .obs{border-left-color:#0d9488;background:rgba(13,148,136,.10)}
+  .obs .mod{border-color:#0d9488;color:#5eead4}
+  .dec{border-left-color:#64748b;background:rgba(100,116,139,.12)}
+  .dec .mod{border-color:#64748b;color:#cbd5e1}
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:820px){.lanes{grid-template-columns:1fr}}
+  .lane{border:1px solid var(--line);border-radius:9px;padding:8px;background:#0a1322}
+  .lane-title{font-size:11px;color:#cbd5e1;margin-bottom:6px}
+  .lane-title b{color:#e5e7eb}
+  .flow-foot{font-size:10.5px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>营销二期 M1–M5 · 模块关系与邮件链路示意</h1>
+  <p class="sub">5 张 Mermaid 图（模块架构 / 邮件产物 / 营销发送 / 事务发送 / 操作时序）+ 1 个 HTML 操作流程</p>
+
+  <h2>1. 模块架构与交互关系</h2>
+  <p class="note">模板域（M1/M2）产出模板与版本；变量域（M5）产出变量字典；圈选域（M3）只产出人群给活动域/触发域，不依赖模板库；触发域（M4）在运行时取模板与绑定，交给消息发送域。</p>
+  <div class="card" id="d1"></div>
+
+  <h2>2. 邮件从编辑器到发送的关键产物</h2>
+  <p class="note">编辑源 → 版本冻结 → 回显/二次编辑 → 渲染 → 发送；BYOT 指“自有模板”，不是供应商模板。</p>
+  <div class="card" id="d2"></div>
+  <table>
+    <thead><tr><th>环节</th><th>使用产物</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>产出</td><td><code>editorSchema</code>、<code>mjml</code>、<code>html_content</code>、<code>content_hash</code>、<code>variables_json</code>、<code>asset_manifest</code></td><td>一次保存生成不可变版本</td></tr>
+      <tr><td>二次编辑 / 回显</td><td><code>templateVersionId</code> + <code>editorSchema</code></td><td>重新打开编辑器还原设计源；列表/详情回显版本信息</td></tr>
+      <tr><td>渲染</td><td><code>variables_json</code> + M4 绑定 + 事件快照</td><td>把 <code>${key}</code> 替换成收件人实际值</td></tr>
+      <tr><td>发送</td><td><code>RenderedEmail</code>（<code>html + subject + headers + metadata</code>）</td><td>渲染后的 HTML 直发；供应商只做 MTA，不再渲染模板</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. 发送场景</h2>
+  <p class="note">营销邮件与事务邮件共用渲染与发送通道，但入口不同：营销由 <b>M3 圈选人群</b>驱动，事务由 <b>M4 事件触发</b>驱动。</p>
+
+  <h3>3.1 营销邮件：圈选 → 活动 → 发送</h3>
+  <p class="note">M3 从各数据源圈人并冻结成人群版本，同时维护成员的国家/时区；活动域按人群版本创建发送任务，并按此时区生成每人本地发送时间。模板支持两种来源：自有编辑器模板（token_html，经 Render Service 渲染成正式 HTML 后投递）与 Mailchimp 历史模板（templateId + merge_vars，由 MC 侧渲染）。M3 只产出人群，不依赖模板库。</p>
+  <div class="card" id="d3a"></div>
+
+  <table>
+    <thead><tr><th>环节</th><th>输入</th><th>产物 / 动作</th><th>边界</th></tr></thead>
+    <tbody>
+      <tr><td>数据源接入</td><td>CRM、订单/交付、行为埋点、会员/门店、外部名单</td><td>人群底表 / 标签与属性</td><td>只做汇聚与标准化，不在这里写发送逻辑</td></tr>
+      <tr><td>M3 圈选</td><td>圈选规则、排除条件、抑制名单、频控</td><td><code>segmentVersion</code> + 人数 + 内容 hash</td><td>人群快照不可变；重跑生成新版本，不覆盖旧版本</td></tr>
+      <tr><td>模板来源</td><td><b>自有编辑器模板</b>（M1/M2，<code>token_html</code>）或 <b>Mailchimp 历史模板</b>（<code>templateId</code> + merge tags）</td><td>模板版本 / 模板引用 + 变量定义</td><td>自有模板走统一 Render；MC 模板由 MC 侧渲染，后续可迁移到自有模板库</td></tr>
+      <tr><td>时区 / 本地时间</td><td>M3 人群版本中的国家 / IANA 时区</td><td>每人 <code>scheduled_at_utc</code> + 本地发送窗口</td><td>时区由 M3 维护；活动域负责换算与排期，发送域按计划投递</td></tr>
+      <tr><td>活动营销邮件</td><td>人群版本 + 模板来源 + 变量映射</td><td>发送任务 / 批次 / 排期</td><td>负责选模板、绑定变量、分批与发送策略</td></tr>
+      <tr><td>HTML 渲染</td><td>自有模板 <code>token_html</code> + 每个收件人的 values</td><td><code>rendered_html</code> + subject + headers</td><td>由消息发送域调用 Render Service 完成；仅自有模板需要，MC 模板由 MC 渲染</td></tr>
+      <tr><td>发送</td><td>批次 + <code>rendered_html</code>（自有）或 <code>templateId + merge_vars</code>（MC）</td><td><code>messageId</code></td><td>消息发送域调 Provider；MC 模板场景 Provider 即 Mailchimp</td></tr>
+      <tr><td>回执</td><td>delivered / open / click / bounce</td><td>活动指标 + 频控回写</td><td>按 <code>send_id / campaign_id</code> 关联，回写人群命中</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 事务邮件：Headless / BYOT 发送链路</h3>
+  <p class="note">内容、变量、渲染、编排、追踪都归自己；ESP 只做 MTA 和基础投递事件。Mailchimp 在这里是 <b>Transactional（Mandrill）</b>，不是 Marketing API。</p>
+  <div class="card" id="d3"></div>
+  <table>
+    <thead><tr><th>关键边界</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>Mailchimp 角色</td><td>只用 <code>Transactional / Mandrill</code>（<code>/messages/send.json</code>），不用 campaigns / flows；它退化成带 API 的 SMTP 通道</td></tr>
+      <tr><td>HTML 归属</td><td><code>html</code> 是 Render Service 的最终产物，供应商不再做模板渲染；每封信可不同</td></tr>
+      <tr><td>可追溯</td><td><code>metadata</code> 带 <code>send_id / template_id / journey_id</code>，webhook 回来按 <code>send_id</code> 关联</td></tr>
+      <tr><td>点击追踪</td><td>供应商 <code>track_clicks</code> 会重写链接；自建追踪时只保留一方，避免双重跳转与统计打架</td></tr>
+      <tr><td>合规</td><td>退订、抑制名单、<code>List-Unsubscribe</code> 头由自己维护（Transactional 不代做营销合规）</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>模式</th><th>内容/变量</th><th>编排</th><th>发送</th><th>适合</th></tr></thead>
+    <tbody>
+      <tr><td>A. 全用 MC</td><td>MC 模板 + merge tags</td><td>MC flows</td><td>MC</td><td>快速上线，接受 MC 约束</td></tr>
+      <tr><td>B. 全自研</td><td>自己</td><td>自己</td><td>自己 / SES</td><td>完全掌控，成本最高</td></tr>
+      <tr><td><b>C. Headless</b></td><td>自己</td><td>自己</td><td>ESP 当通道（MC Transactional 等）</td><td>要掌控模板变量，又不想自建 MTA</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:8px">Sender Adapter 统一差异：认证、限流、错误映射、幂等（<code>sendId</code>）、webhook 事件归一化、能力探测（定时/AMP/自定义头）。换 provider 不改渲染与编排，只换 Adapter 实现。</p>
+
+  <h2>4. 用户使用视角的操作流程</h2>
+  <p class="note">运营侧配置一次，业务系统运行时自动触发；颜色表示该步骤属于哪个域，箭头表示操作/执行走向。</p>
+  <div class="flow-wrap">
+    <div class="flow-legend">
+      <span class="lg"><i style="background:#2563eb"></i>模板域（M1 / M2）</span>
+      <span class="lg"><i style="background:#0891b2"></i>变量域（M5）</span>
+      <span class="lg"><i style="background:#16a34a"></i>圈选域（M3）</span>
+      <span class="lg"><i style="background:#d97706"></i>触发域（M4）</span>
+      <span class="lg"><i style="background:#7c3aed"></i>消息发送域</span>
+      <span class="lg"><i style="background:#0d9488"></i>回执 / 观测</span>
+    </div>
+
+    <div class="flow-stage">
+      <h3>阶段 A · 运营配置（一次性）<span>运营在后台完成</span></h3>
+      <div class="flow-row">
+        <div class="step var"><span class="mod">M5</span><b>定义变量</b><small>邮件变量 / 对象变量</small></div>
+        <div class="arrow">→</div>
+        <div class="step cfg"><span class="mod">M1</span><b>编辑模板</b><small>Templatical + {{key}}</small></div>
+        <div class="arrow">→</div>
+        <div class="step cfg"><span class="mod">M2</span><b>保存并发布版本</b><small>不可变版本 + 变量 schema</small></div>
+        <div class="arrow">→</div>
+        <div class="step dec"><span class="mod">场景</span><b>选择业务场景</b><small>营销 / 事务</small></div>
+      </div>
+
+      <div class="lanes">
+        <div class="lane">
+          <div class="lane-title"><b>营销场景</b>：圈选人群，不依赖模板库</div>
+          <div class="flow-row">
+            <div class="step seg"><span class="mod">M3</span><b>圈选人群</b><small>条件 / 排除</small></div>
+            <div class="arrow">→</div>
+            <div class="step seg"><span class="mod">M3</span><b>生成人群版本</b><small>人群快照</small></div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-title"><b>事务场景</b>：配置事件触发与变量绑定</div>
+          <div class="flow-row">
+            <div class="step trg"><span class="mod">M4</span><b>配置触发器</b><small>对象 + 事件 + 状态迁移</small></div>
+            <div class="arrow">→</div>
+            <div class="step trg"><span class="mod">M4</span><b>绑定模板与变量</b><small>模板版本 / 对象变量</small></div>
+            <div class="arrow">→</div>
+            <div class="step trg"><span class="mod">M4</span><b>模拟事件并启用</b><small>测试 → 启用</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-stage">
+      <h3>阶段 B · 运行时（自动）<span>业务系统只上报事件，不直接发信</span></h3>
+      <div class="flow-row">
+        <div class="step dec"><span class="mod">业务系统</span><b>上报事件</b><small>eventId + 对象状态</small></div>
+        <div class="arrow">→</div>
+        <div class="step trg"><span class="mod">M4</span><b>匹配规则</b><small>幂等 / 频控 / 优先级</small></div>
+        <div class="arrow">→</div>
+        <div class="step trg"><span class="mod">M4</span><b>调用发送服务</b><small>template_id + values</small></div>
+        <div class="arrow" style="min-width:46px">→<small>发送请求</small></div>
+        <div class="step snd"><span class="mod">消息发送域</span><b>发送服务</b><small>Send API / 幂等 / 编排</small></div>
+      </div>
+      <div class="flow-down">↓ 发送服务内部编排</div>
+      <div class="flow-row">
+        <div class="step snd"><span class="mod">消息发送域</span><b>Render Service</b><small>token_html + values → html</small></div>
+        <div class="arrow">→</div>
+        <div class="step snd"><span class="mod">消息发送域</span><b>Sender Adapter</b><small>RenderedEmail + sendId</small></div>
+        <div class="arrow">→</div>
+        <div class="step snd"><span class="mod">消息发送域</span><b>Provider / MTA</b><small>Mailchimp Transactional / SES</small></div>
+        <div class="arrow" style="min-width:34px">→<small>回执</small></div>
+        <div class="step obs"><span class="mod">回执</span><b>Webhook 归一化</b><small>delivered / open / click / bounce</small></div>
+      </div>
+      <div class="flow-down">↓ 回执处理</div>
+      <div class="flow-row">
+        <div class="step obs"><span class="mod">M4</span><b>写执行日志</b><small>按 send_id 关联回执</small></div>
+        <div class="arrow">→</div>
+        <div class="step trg"><span class="mod">M4</span><b>失败重试 / DLQ</b><small>5s→30s→2m→10m→1h ×5</small></div>
+        <div class="arrow">→</div>
+        <div class="step trg"><span class="mod">M4</span><b>重放 / 排障</b><small>日志按事件/触发器/动作筛选</small></div>
+      </div>
+      <div class="flow-foot">边界：M4 只负责“匹配 + 调用发送服务 + 记录回执”，渲染与投递由消息发送域的发送服务完成；M4 不直接调用 Provider。</div>
+    </div>
+  </div>
+
+  <h2>5. 操作流程时序（配置 → 启用 → 运行 → 回执）</h2>
+  <p class="note">时序视图对应第 4 节：上半段是运营配置，下半段是运行时自动执行；箭头方向表示调用/数据流。</p>
+  <div class="card" id="d5"></div>
+</div>
+
+<script type="module">
+  let mermaid;
+  try {
+    mermaid = (await import('https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs')).default;
+  } catch (e) {
+    document.querySelectorAll('.card').forEach(c => { c.innerHTML = '<div style="color:#334155;padding:18px;font-size:13px">Mermaid 未加载（需要联网）。图例文字见上方说明与表格。</div>'; });
+  }
+  if (mermaid) {
+  mermaid.initialize({
+    startOnLoad: false, theme: 'base',
+    themeVariables: { fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif', primaryColor:'#eef2ff', primaryBorderColor:'#6366f1', primaryTextColor:'#0f172a', lineColor:'#64748b', fontSize:'13px' },
+    flowchart:{ curve:'basis' }, sequence:{ showSequenceNumbers:false }
+  });
+
+  const d1 = `
+flowchart LR
+  subgraph BIZ["业务系统"]
+    B1["CRM 线索 / 试驾 / 合同"]
+    B2["订单 / 交付 / 其他业务"]
+  end
+  subgraph VAR["变量域"]
+    M5["M5 变量管理<br/>邮件变量 + 对象变量"]
+  end
+  subgraph TPL["模板域"]
+    M1["M1 编辑器<br/>Templatical"]
+    M2["M2 模板库<br/>版本 / 发布 / 素材"]
+  end
+  subgraph SEG["圈选域"]
+    M3["M3 Segment / 人群管理<br/>人群 / 版本 / 国家时区"]
+  end
+  subgraph TRG["触发域"]
+    M4["M4 触发器<br/>事件 / 匹配 / 绑定 / 日志"]
+  end
+  subgraph SND["消息发送域（Headless）"]
+    S["发送服务<br/>Send API / 幂等 / 发送编排"]
+    R["Render Service<br/>token_html + values → rendered_html"]
+    A["Sender Adapter<br/>EmailSender 策略"]
+    P1["Mailchimp Transactional<br/>Mandrill"]
+    P2["SES / SendGrid / Resend"]
+    W["Webhook 归一化<br/>send_id → email_event"]
+  end
+  B1 -->|事件上报| M4
+  B2 -->|事件上报| M4
+  M5 -->|变量字典 / mergeTags| M1
+  M5 -->|对象变量绑定| M4
+  M1 -->|保存版本| M2
+  M2 -->|发布版本| M4
+  M3 -->|人群| M4
+  M4 -->|发送请求<br/>template_id + values| S
+  S -->|token_html + values| R
+  R -->|RenderedEmail| A
+  A --> P1
+  A --> P2
+  P1 --> W
+  P2 --> W
+  W -->|delivered / open / click / bounce| M4
+  classDef cfg fill:#dbeafe,stroke:#2563eb,color:#0f172a;
+  classDef var fill:#cffafe,stroke:#0891b2,color:#0f172a;
+  classDef seg fill:#dcfce7,stroke:#16a34a,color:#052e16;
+  classDef trg fill:#fef3c7,stroke:#d97706,color:#78350f;
+  classDef snd fill:#ede9fe,stroke:#7c3aed,color:#1e1b4b;
+  classDef biz fill:#f1f5f9,stroke:#64748b,color:#0f172a;
+  class M1,M2 cfg; class M5 var; class M3 seg; class M4 trg; class S,R,A,P1,P2,W snd; class B1,B2 biz;
+`;
+
+  const d2 = `
+flowchart LR
+  A["Templatical 设计源<br/>editorSchema + {{key}}"] --> B["MJML 源<br/>mjml"]
+  B --> C["HTML 内容<br/>html_content + contentHash + sizeKb"]
+  C --> D["不可变版本<br/>templateVersionId<br/>+ variables_json + asset_manifest"]
+  D -->|回显 / 二次编辑| A
+  D -->|发布| E["发布快照<br/>{{key}} → \${key}<br/>providerTemplateId"]
+  E -->|运行时渲染| F["最终 HTML<br/>\${key} → 实际值"]
+  F -->|封装 RenderedEmail| G["Sender Adapter<br/>html + subject + headers + metadata"]
+  E -.providerTemplateId 仅作参考.-> G
+  classDef src fill:#dbeafe,stroke:#2563eb,color:#0f172a;
+  classDef ver fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e;
+  classDef pub fill:#fef3c7,stroke:#d97706,color:#78350f;
+  classDef out fill:#dcfce7,stroke:#16a34a,color:#052e16;
+  class A src; class C,D ver; class E pub; class F,G out;
+`;
+
+  const d3a = `
+sequenceDiagram
+  autonumber
+  participant DS as 数据源
+  participant M3 as 圈选域 M3
+  participant CAMP as 活动营销邮件（现有）
+  participant OWN as 自有编辑器模板（M1/M2）
+  participant MC as Mailchimp 模板（历史）
+  participant SND as 消息发送域
+  participant R as Render Service（HTML 渲染）
+  participant P as Provider
+  participant U as 用户
+  participant WH as 回执归一化
+
+  Note over DS,M3: ① 圈选：多数据源 → 人群版本
+  DS->>M3: CRM / 订单 / 行为 / 会员 / 外部名单
+  Note over M3: 圈选计算：规则求交 / 去重 / 频控<br/>输出人群快照 + 人数 + hash
+  M3->>CAMP: 人群版本（预览 / 明细分页拉取）
+
+  Note over CAMP,MC: ② 模板来源：自有编辑器 / Mailchimp 历史模板
+  CAMP->>OWN: 已发布版本 token_html + variables schema
+  OWN-->>CAMP: token_html + schema
+  CAMP->>MC: templateId / merge tags
+  MC-->>CAMP: 模板标识 + 变量定义
+
+  Note over CAMP: ③ 创建发送任务（分批 / 排期 / 去重）
+  CAMP->>SND: 提交批次（segmentVersion + 模板来源）
+  loop 逐收件人
+    alt 自有编辑器模板
+      SND->>R: token_html + values
+      Note over R: 解析/替换/转义/补退订头<br/>→ 正式邮件 HTML
+      R-->>SND: rendered_html + subject + headers
+      SND->>P: 投递 RenderedEmail
+    else Mailchimp 模板
+      SND->>P: templateId + merge_vars（MC 侧渲染）
+    end
+    P-->>U: 收到邮件
+  end
+  P->>WH: delivered / open / click / bounce
+  WH->>CAMP: 指标回写（send_id）
+  CAMP-->>M3: 回写命中与频控
+`;
+
+  const d3 = `
+sequenceDiagram
+  participant BIZ as 业务系统
+  participant O as M4 触发器
+  participant TC as Template Core (M2)
+  participant S as 发送服务（消息发送域）
+  participant R as Render Service
+  participant A as Sender Adapter
+  participant P as MC Transactional / SES
+  participant W as Webhook 归一化
+  BIZ->>O: 事件 {eventId, objectType, objectId, payload.objectVariables}
+  O->>O: 幂等 / 频控 / 规则匹配
+  O->>TC: 取已发布版本 token_html + variables schema
+  TC-->>O: token_html + schema
+  O->>S: 发送请求 {sendId, templateVersionId, token_html, values}
+  S->>R: token_html + values
+  R-->>S: rendered_html + subject + preheader + text
+  S->>A: send(RenderedEmail {sendId, html, headers, metadata})
+  A->>P: POST /messages/send.json
+  P-->>A: messageId / status
+  S-->>O: 受理结果（sendId / messageId）
+  P->>W: delivered / open / click / bounce
+  W->>O: 归一化事件（按 send_id 关联）
+  Note over O,W: 失败重试 5s→30s→2m→10m→1h ×5；最终进 DLQ
+`;
+
+
+  const d5 = `
+sequenceDiagram
+  autonumber
+  participant OP as 运营
+  participant VAR as 变量域 M5
+  participant TPL as 模板域 M1/M2
+  participant M3 as 圈选域 M3
+  participant M4 as 触发域 M4
+  participant BIZ as 业务系统
+  participant SND as 消息发送域
+  participant P as Provider
+  participant WH as 回执归一化
+  OP->>VAR: 定义邮件变量 / 对象变量
+  OP->>TPL: 编辑模板 → 保存并发布版本
+  OP->>M3: 营销：圈选人群并生成人群版本
+  OP->>M4: 事务：配置触发器 + 绑定模板变量
+  OP->>M4: 模拟事件 → 启用触发器
+  Note over OP,M4: 阶段 A：运营配置（一次性）
+  BIZ->>M4: 上报事件 {eventId, objectType, status}
+  M4->>M4: 幂等 / 频控 / 规则匹配
+  M4->>SND: 发送请求 {template_id, values, sendId}
+  SND->>SND: 发送服务编排：Render → Sender
+  SND->>P: 投递 RenderedEmail
+  P-->>SND: messageId / status
+  SND-->>M4: 受理结果
+  P->>WH: delivered / open / click / bounce
+  WH->>M4: 归一化回执（按 send_id 关联）
+  M4->>M4: 写日志 / 重试 / DLQ / 重放
+  Note over BIZ,M4: 阶段 B：运行时自动
+`;
+
+  async function render(id, src, kind){
+    const { svg } = await mermaid.render(id+'Svg', src);
+    document.getElementById(id).innerHTML = svg;
+  }
+  await render('d1', d1);
+  await render('d2', d2);
+  await render('d3a', d3a);
+  await render('d3', d3);
+  await render('d5', d5);
+  }
+</script>
+</body>
+</html>

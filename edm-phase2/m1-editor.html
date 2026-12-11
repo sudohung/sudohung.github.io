@@ -170,6 +170,7 @@
       <button class="btn ghost" id="btnUndo" title="撤销">↶</button>
       <button class="btn ghost" id="btnRedo" title="重做">↷</button>
       <button class="btn" id="btnVar">插入变量</button>
+      <button class="btn" id="btnImportHtml">导入 HTML</button>
       <span class="chip" id="varSetChip">营销变量</span>
       <a class="btn ghost" id="btnVarAdmin" href="variable-admin.html">管理变量</a>
       <button class="btn" id="btnAsset">素材库</button>
@@ -260,7 +261,7 @@
       </div>
       <input id="varSearch" placeholder="搜索 key / 名称" style="width:100%;height:30px;border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-bottom:8px" />
       <div class="vlist" id="varListModal"></div>
-      <div class="hint" id="varEmpty" style="display:none;padding:12px;color:#64748b">当前变量集暂无启用变量</div>
+      <div class="hint" id="varEmpty" style="display:none;padding:12px;color:#64748b">当前变量集暂无启用变量；请打开「管理变量」添加，保存后本面板会自动同步</div>
     </div>
   </div>
 </div>
@@ -277,7 +278,7 @@
   const RESUME_ID = varParams.get('resume');
   let varSet = varParams.get('templateType') === 'TRANSACTIONAL' ? 'TRANSACTIONAL' : 'MARKETING';
   // M1 默认编辑器统一为 Templatical（与 M2 预览同一编辑器）
-  frame.src = './editors/templatical/index.html?embed=1&templateType=' + varSet;
+  frame.src = './editors/templatical/index.html?embed=1&templateType=' + varSet + '&v=20261210c';
 
   function toast(text, kind) {
     const box = document.getElementById('toast');
@@ -568,9 +569,30 @@
     }
   }
   document.getElementById('btnVar').addEventListener('click', openVarModal);
+  document.getElementById('btnImportHtml').addEventListener('click', function () {
+    var tries = 0;
+    (function tick(){
+      var win = null, btn = null;
+      try {
+        win = frame.contentWindow;
+        btn = win && win.document && win.document.getElementById('mc-import-open');
+      } catch (e) {}
+      if (btn && win.__mcImportReady) { btn.click(); return; }
+      if (++tries > 40) { toast('HTML 导入入口未就绪，请刷新页面后重试', 'warn'); return; }
+      setTimeout(tick, 150);
+    })();
+  });
   document.getElementById('btnCloseVar').addEventListener('click', closeVarModal);
   document.getElementById('varModal').addEventListener('click', function (e) { if (e.target.id === 'varModal') closeVarModal(); });
   document.getElementById('varSearch').addEventListener('input', renderVarList);
+  // 变量管理在另一个标签页保存后，插入变量面板实时同步
+  function syncVarsIfOpen(){
+    const m=document.getElementById('varModal');
+    if(m && m.classList.contains('open')) renderVarList();
+  }
+  window.addEventListener('storage', function(e){ if(e.key===VAR_KEY) syncVarsIfOpen(); });
+  window.addEventListener('focus', syncVarsIfOpen);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) syncVarsIfOpen(); });
   document.querySelectorAll('#varModal [data-vset]').forEach(function (b) {
     b.addEventListener('click', function () { varSet = b.dataset.vset; renderVarSet(); renderVarList(); });
   });

@@ -1,10 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<base href="/edm-phase2/">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>M6 · 分人分时区发送（PRD 原型）</title>
+<title>M3 · 人群时区与本地时间发送（原型）</title>
 <link rel="icon" href="data:," />
 <style>
   :root{--bg:#f1f5f9;--panel:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand-weak:#eff6ff;--ok:#16a34a;--warn:#d97706;--danger:#dc2626;--nav:#0b1220}
@@ -261,10 +260,10 @@
     <!-- 4. 规则与契约 -->
     <div id="view-contract" class="content" style="display:none">
       <div class="flow" style="margin-bottom:12px">
-        <div class="fbox"><span class="tag">1</span><b>人群快照</b>冻结成员、时区、locale、同意状态；重放不重算</div>
-        <div class="fbox"><span class="tag">2</span><b>时区计划</b>IANA + DST，本地时刻 → UTC，分人去重</div>
-        <div class="fbox"><span class="tag">3</span><b>计划落库</b>每人一行 dispatch；幂等键防重复</div>
-        <div class="fbox"><span class="tag">4</span><b>调度执行</b>按 UTC 时刻合批；CAS 领取；限流重试</div>
+        <div class="fbox"><span class="tag">1</span><b>M3 人群快照</b>冻结成员、时区、locale、同意状态；重放不重算</div>
+        <div class="fbox"><span class="tag">2</span><b>M3 时区计划</b>IANA + DST，本地时刻 → UTC，分人去重</div>
+        <div class="fbox"><span class="tag">3</span><b>M3 每人计划落库</b>每人一行 dispatch；幂等键防重复</div>
+        <div class="fbox"><span class="tag">4</span><b>活动域调度执行</b>按 UTC 时刻合批；CAS 领取；限流重试</div>
         <div class="fbox"><span class="tag">5</span><b>结果回写</b>供应商回执/报表；父活动聚合；DLQ 重放</div>
       </div>
 
