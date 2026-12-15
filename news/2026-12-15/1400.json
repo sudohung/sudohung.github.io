@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-15",
+  "time": "1400",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "GPT-6.3 Astra 有多「惨绝人寰」，让《黑神话》制作人都「怀疑人生」？",
+      "link": "https://www.ifanr.com/1701500?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "这个跨年夜，来贵阳和科技一起过节",
+      "link": "https://sspai.com/post/120730",
+      "source": "少数派"
+    },
+    {
+      "title": "迎广推出 M-ATX 机箱 W21：全景设计，中部内凹结构结合光效与通风",
+      "link": "https://www.ithome.com/1/041/993.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "2万+大学生涌入CANN开源社区搞开发",
+      "link": "https://www.qbitai.com/2026/12/517230.html",
+      "source": "量子位"
+    },
+    {
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "State AGs sue to block federal rule governing sports betting on prediction markets",
+      "link": "https://www.theverge.com/policy/1056094/states-sue-cftc-block-federal-rule",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "GPT-6.3 Astra 有多「惨绝人寰」，让《黑神话》制作人都「怀疑人生」？",
+          "link": "https://www.ifanr.com/1701500?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "小作坊借 AI 爆改米其林，「外卖刺客」你防得住吗？",
+          "link": "https://www.ifanr.com/1701474?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "一瓶水能聊 23 年，为啥他们都说 AI 费水？",
+          "link": "https://www.ifanr.com/1701436?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "为什么苹果搞 AI 不积极？苹果 CEO 特努斯回应一切",
+          "link": "https://www.ifanr.com/1701040?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "生成时长卷到 45 秒后，可灵 4.5 Preview 决定先拼「真演技」和「大场面」",
+          "link": "https://www.ifanr.com/1701381?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "《时代》年度人物的事，能叫偷书吗？",
+          "link": "https://www.ifanr.com/1700594?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "这个跨年夜，来贵阳和科技一起过节",
+          "link": "https://sspai.com/post/120730"
+        },
+        {
+          "title": "国行 Apple 智能正式发布：这些功能已经准备好",
+          "link": "https://sspai.com/post/118404"
+        },
+        {
+          "title": "派早报：vivo 发布 vivo S70 系列新机等",
+          "link": "https://sspai.com/post/120722"
+        },
+        {
+          "title": "派评 | 近期值得关注的 App",
+          "link": "https://sspai.com/post/120675"
+        },
+        {
+          "title": "从 iPhone Duo 到触摸屏 Mac，听开发者聊 Apple 游戏体验",
+          "link": "https://sspai.com/post/120661"
+        },
+        {
+          "title": "不靠摆拍留住氛围，vivo S70 旗舰版用「光」重塑人像质感",
+          "link": "https://sspai.com/post/120610"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "迎广推出 M-ATX 机箱 W21：全景设计，中部内凹结构结合光效与通风",
+          "link": "https://www.ithome.com/1/041/993.htm"
+        },
+        {
+          "title": "万代 CEO 首谈《艾尔登法环》真人电影，探班片场布景规模远超想象",
+          "link": "https://www.ithome.com/1/041/992.htm"
+        },
+        {
+          "title": "中国候选人刘子平成功当选亚太电信组织秘书长",
+          "link": "https://www.ithome.com/1/041/990.htm"
+        },
+        {
+          "title": "“广告肉夹馍”：微软 Win11 版天气应用反馈植入广告，滚屏也甩不掉",
+          "link": "https://www.ithome.com/1/041/989.htm"
+        },
+        {
+          "title": "曝英伟达罕见允许亚马逊采购 AI 芯片推迟一年付款，允许 Meta 公司推迟 90 天付款",
+          "link": "https://www.ithome.com/1/041/988.htm"
+        },
+        {
+          "title": "微软发布 Win11 宣传片：苹果 Apple Music 成 WinUI 原生体验最佳代言",
+          "link": "https://www.ithome.com/1/041/987.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "2万+大学生涌入CANN开源社区搞开发",
+          "link": "https://www.qbitai.com/2026/12/517230.html"
+        },
+        {
+          "title": "00后占比过半，近九成参赛者是新面孔，B站AI创造公开赛第二赛季涌现年轻创造力",
+          "link": "https://www.qbitai.com/2026/12/517224.html"
+        },
+        {
+          "title": "蚂蚁顾进杰：医疗模型的真正考场不在榜单｜MEET2027",
+          "link": "https://www.qbitai.com/2026/12/517194.html"
+        },
+        {
+          "title": "百曜科技半年内完成四轮融资，启动“登月计划”攻克虚拟细胞三座大山",
+          "link": "https://www.qbitai.com/2026/12/517193.html"
+        },
+        {
+          "title": "全球最小量产全彩光引擎仅 0.15 cm³，雷鸟创新发布第四代彩色光学系统",
+          "link": "https://www.qbitai.com/2026/12/517161.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+          "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        },
+        {
+          "title": "Skydive",
+          "link": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "link": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "title": "How to get P-384 certificates from Let's Encrypt",
+          "link": "https://sslboard.com/blog/p384-certificates-lets-encrypt.md/"
+        },
+        {
+          "title": "Technical Review at Oxide",
+          "link": "https://rfd.shared.oxide.computer/rfd/0801"
+        },
+        {
+          "title": "Qualcomm builds its next flagship phone chip like a laptop processor",
+          "link": "https://www.notebookcheck.net/Exclusive-Qualcomm-builds-its-next-flagship-phone-chip-like-a-laptop-processor-and-that-is-concerning.1475714.0.html"
+        },
+        {
+          "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+          "link": "https://github.com/ds-kimi/keytremor"
+        },
+        {
+          "title": "Haiku Activity and Contract Report, November 2026",
+          "link": "https://www.haiku-os.org/blog/waddlesplash/2026-12-14-haiku_activity_contract_report_november_2026"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "State AGs sue to block federal rule governing sports betting on prediction markets",
+          "link": "https://www.theverge.com/policy/1056094/states-sue-cftc-block-federal-rule"
+        },
+        {
+          "title": "Kodiak launches daily driverless freight runs in Texas",
+          "link": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas"
+        },
+        {
+          "title": "The EPA is about to pull the plug on 30 years of environmental records",
+          "link": "https://www.theverge.com/policy/1055987/epa-archive-deadline-protest-letters"
+        },
+        {
+          "title": "One label is about to change how you shop online",
+          "link": "https://www.theverge.com/policy/1055178/fcc-id-required-online-marketplaces-amazon-ebay-aliexpress-temu-etsy-tiktok"
+        },
+        {
+          "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Oracle said it immediately sold Microsoft’s abandoned GPUs",
+          "link": "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/"
+        },
+        {
+          "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build out",
+          "link": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/"
+        },
+        {
+          "title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
+          "link": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/"
+        },
+        {
+          "title": "Perplexity raises at $35B valuation with participation from Nvidia",
+          "link": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/"
+        },
+        {
+          "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+          "link": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+        }
+      ]
+    }
+  ]
+}
