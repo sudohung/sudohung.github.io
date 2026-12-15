@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-16",
+  "time": "0300",
+  "label": "海外科技资讯快报",
+  "total": 43,
+  "sources": [
+    "Hacker News",
+    "The Verge",
+    "Ars Technica",
+    "Engadget",
+    "InfoQ",
+    "MIT Technology Review",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "Researcher releases iOS zero-day after no response from Apple",
+      "link": "https://github.com/lostfnm/hotd0g",
+      "source": "Hacker News"
+    },
+    {
+      "title": "Muse AI now has a Windows app",
+      "link": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+      "source": "The Verge"
+    },
+    {
+      "title": "Wikipedia publisher’s hardware costs tripled as AI data centers drive up prices",
+      "link": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
+      "source": "Ars Technica"
+    },
+    {
+      "title": "Why you should never ignore updates on your iOS device",
+      "link": "https://www.engadget.com/2340330/why-you-should-never-ignore-updates-ios-devices/",
+      "source": "Engadget"
+    },
+    {
+      "title": "AWS Previews Aurora PostgreSQL Integration with S3 Tables",
+      "link": "https://www.infoq.com/news/2026/12/postgresql-s3-tables-integration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ"
+    },
+    {
+      "title": "The Download: Teaching robots to move and the AI clone economy",
+      "link": "https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones/",
+      "source": "MIT Technology Review"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "Researcher releases iOS zero-day after no response from Apple",
+          "link": "https://github.com/lostfnm/hotd0g"
+        },
+        {
+          "title": "Fibmalloc, the new fastest general-purpose memory allocator",
+          "link": "https://github.com/rfgplk/fibmalloc"
+        },
+        {
+          "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+          "link": "https://jo3-l.dev/posts/chonky-sdk/"
+        },
+        {
+          "title": "Ask HN: How do I stop getting dumber",
+          "link": "https://news.ycombinator.com/item?id=50906074"
+        },
+        {
+          "title": "Go Contributions in the LLM Era",
+          "link": "https://go.dev/blog/llm-era"
+        },
+        {
+          "title": "ZRuby: A Ruby Implementation in Zig",
+          "link": "https://github.com/tenderlove/zruby"
+        },
+        {
+          "title": "Principles of Loop Engineering",
+          "link": "https://jonathannen.com/principles-of-loop-engineering/"
+        },
+        {
+          "title": "Owl Attacks Persist Outside Boston, Despite Capture of Top Suspect",
+          "link": "https://www.nytimes.com/2026/12/10/us/owl-attacks-brookline-massachusetts.html"
+        },
+        {
+          "title": "Sprites 2",
+          "link": "https://docs.fly.io/sprites/sprites-2/overview"
+        },
+        {
+          "title": "This Weight Does Not Spark Joy",
+          "link": "https://ianbarber.blog/2026/11/18/this-weight-does-not-spark-joy/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "Muse AI now has a Windows app",
+          "link": "https://www.theverge.com/games/1056824/meta-muse-windows-app"
+        },
+        {
+          "title": "Google’s Lyria 4 lays out a song’s structure before generating it",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music"
+        },
+        {
+          "title": "Nintendo’s Switch 2 Pro Controller is receiving a rare discount right now",
+          "link": "https://www.theverge.com/gadgets/1050034/nintendo-switch-2-pro-controller-deal-woot-holiday-sale-2026"
+        },
+        {
+          "title": "I tried Apple’s new indoor security camera",
+          "link": "https://www.theverge.com/tech/1056241/apple-home-collection-lg-indoor-camera-hands-on"
+        },
+        {
+          "title": "Wikimedia says its hardware costs have ‘tripled,’ and AI bot traffic isn’t helping",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots"
+        },
+        {
+          "title": "Former Microsoft exec Joe Belfiore is back with a new AI app",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1056001/joe-belfiore-galileo-ai-chat-launch"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "items": [
+        {
+          "title": "Wikipedia publisher’s hardware costs tripled as AI data centers drive up prices",
+          "link": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/"
+        },
+        {
+          "title": "Google announces Lyria 4 music AI with more \"creative control\"",
+          "link": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
+        },
+        {
+          "title": "24 states challenge Trump admin's \"unlawful power grab\" over sports gambling",
+          "link": "https://arstechnica.com/tech-policy/2026/12/24-states-sue-trump-admin-to-stop-sports-gambling-on-prediction-markets/"
+        },
+        {
+          "title": "Neanderthals used ocher to work reindeer hides during the last Ice Age",
+          "link": "https://arstechnica.com/science/2026/12/neanderthals-used-ocher-to-work-reindeer-hides-during-the-last-ice-age/"
+        },
+        {
+          "title": "Arctic saw record greening, worsening ocean acidification in 2026",
+          "link": "https://arstechnica.com/science/2026/12/arctic-saw-record-greening-worsening-ocean-acidification-in-2026/"
+        },
+        {
+          "title": "The satellite launch market is broken—how might we fix it?",
+          "link": "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "items": [
+        {
+          "title": "Why you should never ignore updates on your iOS device",
+          "link": "https://www.engadget.com/2340330/why-you-should-never-ignore-updates-ios-devices/"
+        },
+        {
+          "title": "3 useful apps that can assist you during a power outage",
+          "link": "https://www.engadget.com/2340301/apps-that-assist-during-power-outage/"
+        },
+        {
+          "title": "Tesla wins preliminary approval to deploy assisted driving in the EU",
+          "link": "https://www.engadget.com/2346897/tesla-wins-preliminary-approval-to-deploy-assisted-driving-in-the-eu/"
+        },
+        {
+          "title": "Here's how you can give your old Mac mini a new purpose as a home server",
+          "link": "https://www.engadget.com/2340276/mac-new-purpose-as-home-server/"
+        },
+        {
+          "title": "Why you should never point a laser pointer at a smartphone camera",
+          "link": "https://www.engadget.com/2339734/why-you-should-never-point-laser-pointer-at-smartphone-camera/"
+        },
+        {
+          "title": "This Android 17 privacy feature protects your AI activity, but only for some users",
+          "link": "https://www.engadget.com/2340242/android-17-privacy-feature-only-for-some-users-ai-seal/"
+        }
+      ]
+    },
+    {
+      "name": "InfoQ",
+      "items": [
+        {
+          "title": "AWS Previews Aurora PostgreSQL Integration with S3 Tables",
+          "link": "https://www.infoq.com/news/2026/12/postgresql-s3-tables-integration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Article: Building a Mobile Testing Automation Framework with Maestro and MCP",
+          "link": "https://www.infoq.com/articles/building-mobile-test-automation-maestro/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Azure DevOps Integration Arrives in the GitHub Copilot App",
+          "link": "https://www.infoq.com/news/2026/12/azure-devops-copilot/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "Cloudflare Cuts DNS Build Delay and Memory Use with Targeted Zone Builds",
+          "link": "https://www.infoq.com/news/2026/12/cloudflare-targeted-dns-builds/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "title": "AWS Open-Sources Tokenomics Framework to Control AI Agent Costs",
+          "link": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ]
+    },
+    {
+      "name": "MIT Technology Review",
+      "items": [
+        {
+          "title": "The Download: Teaching robots to move and the AI clone economy",
+          "link": "https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones/"
+        },
+        {
+          "title": "AI taught robots to think. Now they need to learn to move.",
+          "link": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/"
+        },
+        {
+          "title": "We might be easier to clone than we think",
+          "link": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/"
+        },
+        {
+          "title": "The Download: AI clones of doctors and not-quite-breakthroughs",
+          "link": "https://www.technologyreview.com/2026/12/14/1152778/the-download-the-download-ai-doctor-clones-not-quite-breakthroughs/"
+        },
+        {
+          "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+          "link": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Spotify expands audiobook offerings with 30-hour add-on and unlimited listening catalog",
+          "link": "https://techcrunch.com/2026/12/15/spotify-expands-audiobook-offerings-with-30-hour-add-on-and-unlimited-listening-catalog/"
+        },
+        {
+          "title": "As Stripe shows no signs of an IPO, Sequoia raises massive new Stripe-only fund",
+          "link": "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/"
+        },
+        {
+          "title": "Tesla gets green light to sell its assisted driving software across the EU",
+          "link": "https://techcrunch.com/2026/12/15/tesla-gets-green-light-to-sell-its-assisted-driving-software-across-the-eu/"
+        },
+        {
+          "title": "GM’s CEO succession plans are being shaped by AI, autonomy, and robotics",
+          "link": "https://techcrunch.com/2026/12/15/gms-ceo-succession-plans-are-being-shaped-by-ai-autonomy-and-robotics/"
+        },
+        {
+          "title": "Apple expands the App Store’s business model by letting devs offer group subscriptions",
+          "link": "https://techcrunch.com/2026/12/15/apple-expands-the-app-stores-business-model-by-letting-devs-offer-group-subscriptions/"
+        }
+      ]
+    }
+  ]
+}
