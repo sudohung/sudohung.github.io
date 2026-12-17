@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-17",
+  "time": "1000",
+  "label": "资讯快报",
+  "total": 41,
+  "sources": [
+    "爱范儿",
+    "少数派",
+    "IT之家",
+    "量子位",
+    "Hacker News",
+    "The Verge",
+    "TechCrunch"
+  ],
+  "highlights": [
+    {
+      "title": "早报｜国行iPhone可接收地震预警/民航局回应充电宝新规/汽车新国标要求保留实体按键",
+      "link": "https://www.ifanr.com/1702057?utm_source=rss&utm_medium=rss&utm_campaign",
+      "source": "爱范儿"
+    },
+    {
+      "title": "派早报：Google 发布决策模型 Gemini Decision 2 等",
+      "link": "https://sspai.com/post/120876",
+      "source": "少数派"
+    },
+    {
+      "title": "微软：Edge 浏览器标签页现在闲置 15 分钟便“休眠”，一年为用户节省 17.5 万亿 MB 内存",
+      "link": "https://www.ithome.com/1/043/227.htm",
+      "source": "IT之家"
+    },
+    {
+      "title": "李连杰，已经在用Seedance 2.6了！",
+      "link": "https://www.qbitai.com/2026/12/517567.html",
+      "source": "量子位"
+    },
+    {
+      "title": "The end of Anna's Archive",
+      "link": "https://annas-archive.gl/",
+      "source": "Hacker News"
+    },
+    {
+      "title": "This compact 45W power bank with two built-in cables is down to $30",
+      "link": "https://www.theverge.com/gadgets/1057643/baseus-picogo-ar11-power-bank-two-usb-c-cablesdeal-sale",
+      "source": "The Verge"
+    }
+  ],
+  "sections": [
+    {
+      "name": "爱范儿",
+      "items": [
+        {
+          "title": "早报｜国行iPhone可接收地震预警/民航局回应充电宝新规/汽车新国标要求保留实体按键",
+          "link": "https://www.ifanr.com/1702057?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "刚刚，Gemini 又发新模型，但这次不敢给你用",
+          "link": "https://www.ifanr.com/1702019?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "《复联 5》口碑出炉，看电影前你需要知道这些｜附影院指南",
+          "link": "https://www.ifanr.com/1701988?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "Agent 太闹腾，亚马逊云科技「用 AI 管 AI」立规矩了",
+          "link": "https://www.ifanr.com/1701064?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "刚刚，Seedance2.6正式发布！视频模型史上最卷一周，3.0已在路上",
+          "link": "https://www.ifanr.com/1701883?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "title": "早报｜iPhone Duo壁纸将支持动态变色/iOS 27.4 Beta推送/高通联发科旗舰芯片再涨价",
+          "link": "https://www.ifanr.com/1701805?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "items": [
+        {
+          "title": "派早报：Google 发布决策模型 Gemini Decision 2 等",
+          "link": "https://sspai.com/post/120876"
+        },
+        {
+          "title": "有关后量子加密，你值得了解的这些事",
+          "link": "https://sspai.com/prime/story/post-quantum-migration-under-the-hood"
+        },
+        {
+          "title": "在寒冷的冬天，来一碗热乎乎的汤面吧",
+          "link": "https://sspai.com/post/94969"
+        },
+        {
+          "title": "用好 AI 的第一步：折腾提示词之前，先搞懂数据安全",
+          "link": "https://sspai.com/post/118379"
+        },
+        {
+          "title": "派早报：问界新 M7 上市、DeepSeek V4.1 Flash-1214 发布等",
+          "link": "https://sspai.com/post/120800"
+        },
+        {
+          "title": "社区速递 170｜雅西卡旁轴相机、米奇胶卷抱枕毯与入冬宅家好物",
+          "link": "https://sspai.com/post/120727"
+        }
+      ]
+    },
+    {
+      "name": "IT之家",
+      "items": [
+        {
+          "title": "微软：Edge 浏览器标签页现在闲置 15 分钟便“休眠”，一年为用户节省 17.5 万亿 MB 内存",
+          "link": "https://www.ithome.com/1/043/227.htm"
+        },
+        {
+          "title": "台积电 226 亿美元得州晶圆厂锁定 2nm 先进制程，AMD、苹果、博通、高通齐祝贺",
+          "link": "https://www.ithome.com/1/043/226.htm"
+        },
+        {
+          "title": "OpenAI Skydive 刚发就被逆向：自己破解自己，30 分钟搓出“开源平替”",
+          "link": "https://www.ithome.com/1/043/225.htm"
+        },
+        {
+          "title": "全球首款达成 40 万辆销量新能源 MPV，第 40 万辆比亚迪腾势 D9 下线",
+          "link": "https://www.ithome.com/1/043/224.htm"
+        },
+        {
+          "title": "新增 3 座先进制程逻辑晶圆厂：三星电子追加 960 亿美元得州半导体投资",
+          "link": "https://www.ithome.com/1/043/223.htm"
+        },
+        {
+          "title": "AI 接管电脑遇“硬茬”：多名网友实测 OpenAI Skydive，微信 Mac 版会强制登出",
+          "link": "https://www.ithome.com/1/043/221.htm"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "items": [
+        {
+          "title": "李连杰，已经在用Seedance 2.6了！",
+          "link": "https://www.qbitai.com/2026/12/517567.html"
+        },
+        {
+          "title": "花钱实测完谷歌Nano Banana 3拆图层：抱歉，这次还是国产更能打",
+          "link": "https://www.qbitai.com/2026/12/517585.html"
+        },
+        {
+          "title": "百曜科技亮出AI虚拟细胞“登月”计划：打造生命科学版EDA",
+          "link": "https://www.qbitai.com/2026/12/517538.html"
+        },
+        {
+          "title": "AI迈向持续在线，模思智能发布MOSS-Live 1.1",
+          "link": "https://www.qbitai.com/2026/12/517531.html"
+        },
+        {
+          "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案",
+          "link": "https://www.qbitai.com/2026/12/517527.html"
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "items": [
+        {
+          "title": "The end of Anna's Archive",
+          "link": "https://annas-archive.gl/"
+        },
+        {
+          "title": "Own Your Phone Initiative",
+          "link": "https://www.ownyourphone.org/"
+        },
+        {
+          "title": "Canada just passed privacy destroying Bill C-22, and companies are leaving",
+          "link": "https://news.ycombinator.com/item?id=50927980"
+        },
+        {
+          "title": "Linux privilege escalation on every kernel from v4.20",
+          "link": "https://seclists.org/oss-sec/2026/q4/1214"
+        },
+        {
+          "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
+          "link": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/"
+        },
+        {
+          "title": "Gemini Live 1 and Gemini Live Duplex 1",
+          "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "title": "Upcoming Critical PHP Security Release",
+          "link": "https://www.php.net/archive/2026.php"
+        },
+        {
+          "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+          "link": "https://wisdomtable.ai/"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "items": [
+        {
+          "title": "This compact 45W power bank with two built-in cables is down to $30",
+          "link": "https://www.theverge.com/gadgets/1057643/baseus-picogo-ar11-power-bank-two-usb-c-cablesdeal-sale"
+        },
+        {
+          "title": "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores",
+          "link": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply"
+        },
+        {
+          "title": "Alexa is coming to the Amazon Photos app",
+          "link": "https://www.theverge.com/tech/1057600/amazon-alexa-smart-assistant-photos-mobile-app-search"
+        },
+        {
+          "title": "Avengers: Doomsday is the quintessential Marvel disappointment",
+          "link": "https://www.theverge.com/entertainment/1057402/avengers-doomsday-review"
+        },
+        {
+          "title": "I tested several cases for the Switch 2 and these are the best",
+          "link": "https://www.theverge.com/reviews/691319/best-switch-2-cases"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "items": [
+        {
+          "title": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
+          "link": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/"
+        },
+        {
+          "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+          "link": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
+        },
+        {
+          "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+          "link": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
+        },
+        {
+          "title": "Fintech VC Ribbit Capital eyes $1.5B across three new funds",
+          "link": "https://techcrunch.com/2026/12/16/fintech-vc-ribbit-capital-eyes-1-5b-across-three-new-funds/"
+        },
+        {
+          "title": "Tesla kicks off regulatory push to bring robotaxi service to California",
+          "link": "https://techcrunch.com/2026/12/16/tesla-kicks-off-regulatory-push-to-bring-robotaxi-service-to-california/"
+        }
+      ]
+    }
+  ]
+}
