@@ -96,18 +96,65 @@
   .a5note{background:#fff;border:1px dashed #cbd5e1;border-radius:9px;padding:9px 11px;margin-top:10px;font-size:11.5px;color:#475569;line-height:1.75}
   .a5note b{color:#0f172a}
   .a5note code{background:#f1f5f9;color:#1d4ed8}
+
+  /* ---- 左侧快速导航 ---- */
+  html{scroll-behavior:smooth}
+  .layout{max-width:1480px;margin:0 auto;padding:26px 20px 50px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+  .wrap{max-width:none;margin:0;padding:0}
+  .toc{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 4px 14px rgba(15,23,42,.04);font-size:12px}
+  .toc .toc-title{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:2px 6px 8px}
+  .toc a{display:block;padding:6px 9px;border-radius:7px;color:#475569;text-decoration:none;border-left:2px solid transparent;line-height:1.4;margin:2px 0;transition:background .15s,color .15s,border-color .15s}
+  .toc a:hover{background:#f1f5f9;color:#0f172a}
+  .toc a.active{background:#eff6ff;color:#1d4ed8;border-left-color:#2563eb;font-weight:600}
+  .toc a.sub{padding-left:20px;font-size:11.5px}
+  .toc .toc-foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+  .toc .toc-foot a{padding:3px 6px;font-size:10.5px}
+  h2,h3{scroll-margin-top:20px}
+  @media(max-width:1000px){
+    .layout{grid-template-columns:1fr;padding:16px}
+    .toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+    .toc .toc-title{width:100%;margin-bottom:2px}
+    .toc a{margin:0;border:1px solid var(--line);border-left-width:1px}
+    .toc a.active{border-color:#93c5fd}
+    .toc .toc-foot{width:100%;margin-top:4px}
+  }
+
+  /* ---- 图表缩放 ---- */
+  .diagram-shell{margin-top:10px}
+  .diagram-toolbar{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px 10px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+  .diagram-toolbar .dz-title{font-weight:600;color:#334155;margin-right:4px}
+  .diagram-toolbar button{height:24px;padding:0 8px;border:1px solid var(--line);background:#f8fafc;color:#334155;border-radius:6px;font-size:11px;cursor:pointer}
+  .diagram-toolbar button:hover{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+  .diagram-toolbar .dz-val{min-width:48px;text-align:center;font-weight:600;color:#334155}
+  .diagram-toolbar .dz-hint{margin-left:auto;font-size:10px;color:#94a3b8}
+  .diagram-shell>.card{margin-top:0;border-radius:0 0 12px 12px;border-top:0;max-height:72vh;overflow:auto;cursor:grab;user-select:none}
+  .diagram-shell>.card.dragging{cursor:grabbing}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body id="top">
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="本页导航">
+    <div class="toc-title">本页导航</div>
+    <a href="#sec1">1. 模块架构与交互关系</a>
+    <a class="sub" href="#sec1-1">1.1 人群圈选与邮件系统</a>
+    <a class="sub" href="#sec1-2">1.2 五层架构</a>
+    <a href="#sec2">2. 邮件关键产物</a>
+    <a href="#sec3">3. 发送场景</a>
+    <a class="sub" href="#sec3-1">3.1 营销邮件</a>
+    <a class="sub" href="#sec3-2">3.2 事务邮件</a>
+    <a href="#sec4">4. 用户操作流程</a>
+    <a href="#sec5">5. 操作流程时序</a>
+    <div class="toc-foot"><a href="#top">↑ 回到顶部</a></div>
+  </nav>
+  <div class="wrap">
   <h1>营销二期 M1–M5 · 模块关系与邮件链路示意</h1>
   <p class="sub">5 张 Mermaid 图（模块架构 / 邮件产物 / 营销发送 / 事务发送 / 操作时序）+ M3 与邮件关系 + 五层架构 + 1 个 HTML 操作流程</p>
 
-  <h2>1. 模块架构与交互关系</h2>
+  <h2 id="sec1">1. 模块架构与交互关系</h2>
   <p class="note">模板域（M1/M2）产出模板与版本；变量域（M5）产出变量字典；圈选域（M3）是独立基础能力域，只产出人群版本（含成员/时区/同意状态）给活动域（营销邮件/短信/外呼），不依赖模板库；事务触发域（M4）按事件收件人发送，不消费 M3 人群。</p>
   <div class="card" id="d1"></div>
 
-  <h3>1.1 人群圈选系统（M3）与邮件系统的关系</h3>
+  <h3 id="sec1-1">1.1 人群圈选系统（M3）与邮件系统的关系</h3>
   <p class="note">M3 是独立的基础能力域（不归属 CRM，也不归属邮件），渠道无关；它只产出人群版本与成员属性（含时区 / 同意状态），由<b>活动邮件</b>链路消费；<b>事务邮件</b>按事件收件人发送，<b>不经过 M3</b>。</p>
 
   <div class="flow-wrap">
@@ -163,7 +210,7 @@
   </table>
 
 
-  <h3>1.2 五层架构：资源层 → 内容创作层 → 内容层 → 编排层 → 消息渠道</h3>
+  <h3 id="sec1-2">1.2 五层架构：资源层 → 内容创作层 → 内容层 → 编排层 → 消息渠道</h3>
   <p class="note">与独立页 <a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/sudohung/sudohung.github.io/main/edm-phase2/edm-architecture-5layer.html" target="_blank" style="color:#93c5fd">edm-architecture-5layer.html</a> 同源：左侧为自建 / 平台能力，右侧为 Mailchimp（mc）能力；编排层与消息渠道层横跨整层。</p>
 
   <div class="arch5">
@@ -252,7 +299,7 @@
     </div>
   </div>
 
-  <h2>2. 邮件从编辑器到发送的关键产物</h2>
+  <h2 id="sec2">2. 邮件从编辑器到发送的关键产物</h2>
   <p class="note">编辑源 → 版本冻结 → 回显/二次编辑 → 渲染 → 发送；BYOT 指“自有模板”，不是供应商模板。</p>
   <div class="card" id="d2"></div>
   <table>
@@ -265,10 +312,10 @@
     </tbody>
   </table>
 
-  <h2>3. 发送场景</h2>
+  <h2 id="sec3">3. 发送场景</h2>
   <p class="note">营销邮件与事务邮件共用渲染与发送通道，但入口不同：营销由 <b>M3 圈选人群</b>驱动，事务由 <b>M4 事件触发</b>驱动。</p>
 
-  <h3>3.1 营销邮件：圈选 → 活动 → 发送</h3>
+  <h3 id="sec3-1">3.1 营销邮件：圈选 → 活动 → 发送</h3>
   <p class="note">M3 从各数据源圈人并冻结成人群版本，同时维护成员的国家/时区；活动域按人群版本创建发送任务，并按此时区生成每人本地发送时间。模板支持两种来源：自有编辑器模板（token_html，经 Render Service 渲染成正式 HTML 后投递）与 Mailchimp 历史模板（templateId + merge_vars，由 MC 侧渲染）。M3 只产出人群，不依赖模板库。</p>
   <div class="card" id="d3a"></div>
 
@@ -286,7 +333,7 @@
     </tbody>
   </table>
 
-  <h3>3.2 事务邮件：Headless / BYOT 发送链路</h3>
+  <h3 id="sec3-2">3.2 事务邮件：Headless / BYOT 发送链路</h3>
   <p class="note">内容、变量、渲染、编排、追踪都归自己；ESP 只做 MTA 和基础投递事件。Mailchimp 在这里是 <b>Transactional（Mandrill）</b>，不是 Marketing API。</p>
   <div class="card" id="d3"></div>
   <table>
@@ -309,7 +356,7 @@
   </table>
   <p class="note" style="margin-top:8px">Sender Adapter 统一差异：认证、限流、错误映射、幂等（<code>sendId</code>）、webhook 事件归一化、能力探测（定时/AMP/自定义头）。换 provider 不改渲染与编排，只换 Adapter 实现。</p>
 
-  <h2>4. 用户使用视角的操作流程</h2>
+  <h2 id="sec4">4. 用户使用视角的操作流程</h2>
   <p class="note">运营侧配置一次，业务系统运行时自动触发；颜色表示该步骤属于哪个域，箭头表示操作/执行走向。</p>
   <div class="flow-wrap">
     <div class="flow-legend">
@@ -388,9 +435,10 @@
     </div>
   </div>
 
-  <h2>5. 操作流程时序（配置 → 启用 → 运行 → 回执）</h2>
+  <h2 id="sec5">5. 操作流程时序（配置 → 启用 → 运行 → 回执）</h2>
   <p class="note">时序视图对应第 4 节：上半段是运营配置，下半段是运行时自动执行；箭头方向表示调用/数据流。</p>
   <div class="card" id="d5"></div>
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
@@ -580,6 +628,83 @@ sequenceDiagram
   Note over BIZ,M4: 阶段 B：运行时自动
 `;
 
+
+  function setupDiagramZoom(){
+    document.querySelectorAll('.card').forEach(function(card){
+      if (card.closest('.diagram-shell')) return;
+      var svg = card.querySelector('svg');
+      if (!svg) return;
+      var vb = svg.viewBox && svg.viewBox.baseVal;
+      var nw = (vb && vb.width) || svg.getBoundingClientRect().width;
+      var nh = (vb && vb.height) || svg.getBoundingClientRect().height;
+      if (!nw || !nh) return;
+
+      var shell = document.createElement('div');
+      shell.className = 'diagram-shell';
+      var toolbar = document.createElement('div');
+      toolbar.className = 'diagram-toolbar';
+      toolbar.innerHTML = '<span class="dz-title">图表缩放</span>' +
+        '<button data-z="out">－</button>' +
+        '<span class="dz-val">100%</span>' +
+        '<button data-z="in">＋</button>' +
+        '<button data-z="fit">适应宽度</button>' +
+        '<button data-z="reset">重置</button>' +
+        '<span class="dz-hint">Ctrl / ⌘ + 滚轮缩放 · 拖动平移 · 双击切换</span>';
+      card.parentNode.insertBefore(shell, card);
+      shell.appendChild(toolbar);
+      shell.appendChild(card);
+
+      var val = toolbar.querySelector('.dz-val');
+      var scale = 1;
+      function apply(){
+        scale = Math.max(0.25, Math.min(4, scale));
+        svg.style.maxWidth = 'none';
+        svg.style.width = Math.round(nw * scale) + 'px';
+        svg.style.height = Math.round(nh * scale) + 'px';
+        val.textContent = Math.round(scale * 100) + '%';
+      }
+      function fit(){
+        scale = (card.clientWidth - 28) / nw;
+      }
+      toolbar.addEventListener('click', function(e){
+        var b = e.target.closest('button'); if (!b) return;
+        var z = b.getAttribute('data-z');
+        if (z === 'in') scale *= 1.2;
+        if (z === 'out') scale /= 1.2;
+        if (z === 'fit') fit();
+        if (z === 'reset') scale = 1;
+        apply();
+      });
+      card.addEventListener('wheel', function(e){
+        if (!(e.ctrlKey || e.metaKey)) return;
+        e.preventDefault();
+        scale *= (e.deltaY < 0 ? 1.1 : 1 / 1.1);
+        apply();
+      }, {passive:false});
+      card.addEventListener('dblclick', function(){
+        if (Math.abs(scale - 1) < 0.02) fit(); else scale = 1;
+        apply();
+      });
+
+      var down = false, sx = 0, sy = 0, sl = 0, st = 0;
+      card.addEventListener('pointerdown', function(e){
+        if (e.button !== 0) return;
+        down = true; sx = e.clientX; sy = e.clientY; sl = card.scrollLeft; st = card.scrollTop;
+        card.classList.add('dragging');
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      card.addEventListener('pointermove', function(e){
+        if (!down) return;
+        card.scrollLeft = sl - (e.clientX - sx);
+        card.scrollTop = st - (e.clientY - sy);
+      });
+      function endDrag(){ down = false; card.classList.remove('dragging'); }
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', endDrag);
+      apply();
+    });
+  }
+
   async function render(id, src, kind){
     const { svg } = await mermaid.render(id+'Svg', src);
     document.getElementById(id).innerHTML = svg;
@@ -589,6 +714,37 @@ sequenceDiagram
   await render('d3a', d3a);
   await render('d3', d3);
   await render('d5', d5);
+  setupDiagramZoom();
+})();
+</script>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function setActive(id){
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+  }
+  function onScroll(){
+    var cur = targets[0];
+    var offset = 140;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i].getBoundingClientRect().top <= offset) cur = targets[i]; else break;
+    }
+    if (cur) setActive(cur.id);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = document.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+  onScroll();
 })();
 </script>
 </body>
