@@ -81,6 +81,11 @@
   .connector .txt:before{content:'';width:1px;height:20px;background:#cbd5e1}
   .connector b{color:#64748b;font-weight:600}
 
+
+  .cell.full{background:#f8fbff;border:1px solid #bfdbfe;padding:12px 14px}
+  .cell.full.mcspan{background:#fffdf6;border:1px dashed #fcd34d}
+  .cell.full .spanhead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:10.5px;color:#64748b;line-height:1.5}
+  .cell.full .spanhead .badge{margin-top:0}
   .note{
     max-width:1480px;margin:16px auto 0;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;
     padding:10px 14px;color:#475569;font-size:11.5px;line-height:1.75;
@@ -184,47 +189,49 @@
 
     <div class="connector">
       <div class="arrow">▼</div>
-      <div class="txt"><b>内容 / 活动</b> 被编排层引用与调度</div>
+      <div class="txt"><b>内容（自建 / mc）</b> 均可被编排层引用与调度</div>
     </div>
 
-    <!-- 04 编排层 -->
+    <!-- 04 编排层（横跨整层） -->
     <section class="layer">
       <div class="lbl">
         <span class="no">04</span>
         <b>编排层</b>
         <small>Orchestration</small>
       </div>
-      <div class="cols2">
-        <div class="cell self">
-          <div class="cards">
-            <div class="card"><b>排期</b><small>发送时间、时区、窗口</small></div>
-            <div class="card"><b>事件触发</b><small>状态流转事件 → 触发器</small></div>
-            <div class="card"><b>任务流</b><small>多动作编排 / 延迟 / 重试</small></div>
-          </div>
+      <div class="cell full">
+        <div class="spanhead">
+          <span class="badge self">自建 / 平台能力</span>
+          <span class="spannote">横跨整层：可引用内容层自建模板与 mc 模板进行排期 / 事件触发 / 任务流</span>
         </div>
-        <div class="cell empty">— 无对应 mc 编排<br>（由自建 / 平台能力承担）</div>
+        <div class="cards">
+          <div class="card"><b>排期</b><small>发送时间、时区、窗口</small></div>
+          <div class="card"><b>事件触发</b><small>状态流转事件 → 触发器</small></div>
+          <div class="card"><b>任务流</b><small>多动作编排 / 延迟 / 重试</small></div>
+        </div>
       </div>
     </section>
 
     <div class="connector">
       <div class="arrow">▼</div>
-      <div class="txt"><b>编排结果</b> 触发消息渠道发送</div>
+      <div class="txt"><b>编排结果</b> 触发基础发送渠道</div>
     </div>
 
-    <!-- 05 消息渠道 -->
+    <!-- 05 消息渠道（横跨整层） -->
     <section class="layer">
       <div class="lbl">
         <span class="no">05</span>
         <b>消息渠道</b>
         <small>Delivery</small>
       </div>
-      <div class="cols2">
-        <div class="cell empty">— 自建不直接提供消息渠道<br>（渠道能力由 mc 提供）</div>
-        <div class="cell mc">
-          <div class="cards">
-            <div class="card"><b>事务邮件</b><span class="tag-mc">MC</span><small>事件触发的事务型邮件</small></div>
-            <div class="card"><b>活动邮件</b><span class="tag-mc">MC</span><small>营销活动 / 排期发送</small></div>
-          </div>
+      <div class="cell full mcspan">
+        <div class="spanhead">
+          <span class="badge">mc 能力</span>
+          <span class="spannote">横跨整层：事务邮件 / 活动邮件均可作为基础发送渠道</span>
+        </div>
+        <div class="cards">
+          <div class="card"><b>事务邮件</b><span class="tag-mc">MC</span><small>事件触发的事务型邮件</small></div>
+          <div class="card"><b>活动邮件</b><span class="tag-mc">MC</span><small>营销活动 / 排期发送</small></div>
         </div>
       </div>
     </section>
@@ -232,8 +239,8 @@
 
   <div class="note">
     <b>边界说明：</b>资源层（素材库、变量管理）为自建能力，mc 无对应资源定义；
-    内容创作层与内容层同时支持自建与 mc 两套能力；<b>编排层（排期、事件触发、任务流）基于自建 / 平台能力</b>；
-    <b>消息渠道（事务邮件、活动邮件）为 mc 能力</b>。
+    内容创作层与内容层同时支持自建与 mc 两套能力；<b>编排层（排期、事件触发、任务流）基于自建 / 平台能力，横跨整层并可引用 mc 模板</b>；
+    <b>消息渠道（事务邮件、活动邮件）为 mc 能力，作为基础发送渠道横跨整层</b>。
   </div>
   <div class="foot">EDM Phase 2 · 5-Layer Architecture · 2026-12-21</div>
 </body>
