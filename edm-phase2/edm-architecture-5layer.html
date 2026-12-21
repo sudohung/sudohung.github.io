@@ -52,13 +52,13 @@
   .lbl .no{font-size:10.5px;color:var(--self);font-weight:800;letter-spacing:.08em}
   .lbl b{font-size:15px}
   .lbl small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em}
-  .cell{border-radius:10px;padding:10px;min-height:80px}
+  .cell{border-radius:10px;padding:10px;min-height:80px;height:auto;overflow:visible}
   .cell.self{background:#f8fbff;border:1px solid #dbeafe}
   .cell.mc{background:#fffdf6;border:1px dashed #fde68a}
   .cell.empty{background:#f8fafc;border:1px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;text-align:center;line-height:1.5}
-  .cards{display:flex;gap:10px;flex-wrap:wrap;height:100%}
+  .cards{display:flex;gap:10px;flex-wrap:wrap;height:auto;align-items:stretch}
   .card{
-    flex:1 1 150px;min-width:140px;
+    flex:1 1 150px;min-width:140px;height:auto;
     background:#fff;border:1px solid var(--line);border-radius:9px;
     padding:10px 12px;position:relative;
   }
