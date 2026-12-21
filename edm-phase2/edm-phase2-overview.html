@@ -393,14 +393,14 @@
   <div class="card" id="d5"></div>
 </div>
 
-<script type="module">
-  let mermaid;
-  try {
-    mermaid = (await import('https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs')).default;
-  } catch (e) {
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+(async function(){
+  const mermaid = window.mermaid;
+  if (!mermaid) {
     document.querySelectorAll('.card').forEach(c => { c.innerHTML = '<div style="color:#334155;padding:18px;font-size:13px">Mermaid 未加载（需要联网）。图例文字见上方说明与表格。</div>'; });
+    return;
   }
-  if (mermaid) {
   mermaid.initialize({
     startOnLoad: false, theme: 'base',
     themeVariables: { fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif', primaryColor:'#eef2ff', primaryBorderColor:'#6366f1', primaryTextColor:'#0f172a', lineColor:'#64748b', fontSize:'13px' },
@@ -589,7 +589,7 @@ sequenceDiagram
   await render('d3a', d3a);
   await render('d3', d3);
   await render('d5', d5);
-  }
+})();
 </script>
 </body>
 </html>
