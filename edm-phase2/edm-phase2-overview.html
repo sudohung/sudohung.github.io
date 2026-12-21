@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<base href="/edm-phase2/">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>营销二期 M1–M5 · 模块关系与邮件链路示意</title>
@@ -62,16 +63,194 @@
   .lane-title{font-size:11px;color:#cbd5e1;margin-bottom:6px}
   .lane-title b{color:#e5e7eb}
   .flow-foot{font-size:10.5px;color:var(--muted);margin-top:8px}
+
+  /* ---- 五层架构（1.2） ---- */
+  .arch5{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+  .a5head{display:grid;grid-template-columns:112px 1fr;gap:10px;margin-bottom:4px}
+  .a5head .a5cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .a5head .ch{text-align:center;font-size:10.5px;font-weight:600;border-radius:6px;padding:4px 0}
+  .a5head .ch.self{background:rgba(37,99,235,.18);color:#93c5fd;border:1px solid #2563eb}
+  .a5head .ch.mc{background:rgba(217,119,6,.18);color:#fcd34d;border:1px dashed #d97706}
+  .a5layer{display:grid;grid-template-columns:112px 1fr;gap:10px;background:#0a1322;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+  .a5lbl{display:flex;flex-direction:column;justify-content:center;gap:2px;border-right:1px solid var(--line);padding-right:8px}
+  .a5lbl .no{font-size:9.5px;color:#60a5fa;font-weight:700;letter-spacing:.06em}
+  .a5lbl b{font-size:13px}
+  .a5lbl small{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .a5cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .a5cell{border-radius:8px;padding:8px;min-height:58px}
+  .a5cell.self{background:rgba(37,99,235,.10);border:1px solid #2563eb}
+  .a5cell.mc{background:rgba(217,119,6,.10);border:1px dashed #d97706}
+  .a5cell.empty{background:#0a1322;border:1px dashed var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center;line-height:1.5}
+  .a5cell.full{grid-column:1/3}
+  .a5cards{display:flex;gap:8px;flex-wrap:wrap}
+  .a5card{flex:1 1 150px;background:#111a2e;border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+  .a5card b{display:block;font-size:12px;color:var(--text)}
+  .a5card small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:2px}
+  .a5conn{display:grid;grid-template-columns:112px 1fr;gap:10px;color:var(--muted);font-size:10.5px;margin:4px 0}
+  .a5conn .ar{text-align:center;color:#64748b}
+  .a5conn .tx{padding-left:10px;display:flex;align-items:center;gap:8px}
+  .a5conn .tx:before{content:'';width:1px;height:14px;background:var(--line)}
+  .a5headline{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted);margin:0 0 7px;line-height:1.5}
+  .a5badge{font-size:9.5px;padding:1px 6px;border-radius:999px;background:rgba(37,99,235,.2);color:#93c5fd;border:1px solid #2563eb;white-space:nowrap}
+  .a5badge.mc{background:rgba(217,119,6,.2);color:#fcd34d;border:1px dashed #d97706}
+  .a5note{background:#0a1322;border:1px dashed var(--line);border-radius:9px;padding:9px 11px;margin-top:10px;font-size:11.5px;color:#cbd5e1;line-height:1.75}
+  .a5note b{color:#e5e7eb}
+  .a5note code{background:#111a2e}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>营销二期 M1–M5 · 模块关系与邮件链路示意</h1>
-  <p class="sub">5 张 Mermaid 图（模块架构 / 邮件产物 / 营销发送 / 事务发送 / 操作时序）+ 1 个 HTML 操作流程</p>
+  <p class="sub">5 张 Mermaid 图（模块架构 / 邮件产物 / 营销发送 / 事务发送 / 操作时序）+ M3 与邮件关系 + 五层架构 + 1 个 HTML 操作流程</p>
 
   <h2>1. 模块架构与交互关系</h2>
-  <p class="note">模板域（M1/M2）产出模板与版本；变量域（M5）产出变量字典；圈选域（M3）只产出人群给活动域/触发域，不依赖模板库；触发域（M4）在运行时取模板与绑定，交给消息发送域。</p>
+  <p class="note">模板域（M1/M2）产出模板与版本；变量域（M5）产出变量字典；圈选域（M3）是独立基础能力域，只产出人群版本（含成员/时区/同意状态）给活动域（营销邮件/短信/外呼），不依赖模板库；事务触发域（M4）按事件收件人发送，不消费 M3 人群。</p>
   <div class="card" id="d1"></div>
+
+  <h3>1.1 人群圈选系统（M3）与邮件系统的关系</h3>
+  <p class="note">M3 是独立的基础能力域（不归属 CRM，也不归属邮件），渠道无关；它只产出人群版本与成员属性（含时区 / 同意状态），由<b>活动邮件</b>链路消费；<b>事务邮件</b>按事件收件人发送，<b>不经过 M3</b>。</p>
+
+  <div class="flow-wrap">
+    <div class="flow-legend">
+      <span class="lg"><i style="background:#16a34a"></i>M3 圈选域</span>
+      <span class="lg"><i style="background:#2563eb"></i>活动域 / 编排</span>
+      <span class="lg"><i style="background:#d97706"></i>事务触发域 M4</span>
+      <span class="lg"><i style="background:#7c3aed"></i>消息发送域</span>
+      <span class="lg"><i style="background:#64748b"></i>业务数据源</span>
+    </div>
+
+    <div class="flow-stage">
+      <h3>活动邮件（营销）：由 M3 人群驱动 <span>唯一消费 M3 人群的邮件链路</span></h3>
+      <div class="flow-row">
+        <div class="step dec"><span class="mod">数据源</span><b>CRM / 猎豹 / DMP</b><small>线索 / 客户 / 联系人 / 行为</small></div>
+        <div class="arrow">→</div>
+        <div class="step seg"><span class="mod">M3</span><b>人群定义</b><small>条件 / 排除 / 渠道无关</small></div>
+        <div class="arrow">→</div>
+        <div class="step seg"><span class="mod">M3</span><b>人群版本</b><small>成员快照 + 时区 + consent</small></div>
+        <div class="arrow"><small>segmentVersion</small>→</div>
+        <div class="step cfg"><span class="mod">活动域 / 编排</span><b>活动人群快照</b><small>继承 version / 时区 / 同意</small></div>
+        <div class="arrow">→</div>
+        <div class="step snd"><span class="mod">M6 / 发送</span><b>排期 / 分桶 / 投递</b><small>活动邮件</small></div>
+      </div>
+      <div class="flow-foot">M3 只打时区标签，不分桶；活动编排（M6）按 UTC / 时区分桶并生成每人计划。</div>
+    </div>
+
+    <div class="flow-stage">
+      <h3>事务邮件：由事件触发驱动 <span>不消费 M3 人群</span></h3>
+      <div class="flow-row">
+        <div class="step dec"><span class="mod">业务系统</span><b>状态事件上报</b><small>试驾完成 / 阶段变更</small></div>
+        <div class="arrow">→</div>
+        <div class="step trg"><span class="mod">M4</span><b>触发器匹配</b><small>事件 + 过滤 + 动作</small></div>
+        <div class="arrow">→</div>
+        <div class="step snd"><span class="mod">M6 / 发送</span><b>模板渲染 / 投递</b><small>事务邮件</small></div>
+      </div>
+      <div class="flow-foot">收件人来自事件快照（recipient）；不查询 Segment、不依赖人群版本。</div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>维度</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>M3 定位</td><td>独立基础能力域（不归属 CRM、不归属邮件），渠道无关；可同时服务 Email / 短信 / 外呼</td></tr>
+      <tr><td>输入</td><td>CRM 线索 / 客户 / 联系人 / 试驾 / 行为，猎豹、DMP（P1）</td></tr>
+      <tr><td>输出</td><td><code>segmentId</code> + <code>versionId</code> + 成员身份（email / phone / hash）+ <code>timezone</code> + <code>consent</code></td></tr>
+      <tr><td>邮件消费方</td><td><b>活动邮件</b>：活动域按人群版本创建发送任务，M6 按本地时区分桶；短信 / 外呼同理</td></tr>
+      <tr><td>邮件不消费方</td><td><b>事务邮件</b>：M4 按事件收件人发送，不消费 M3 人群</td></tr>
+      <tr><td>依赖方向</td><td>单向：邮件系统消费 M3 版本；M3 不依赖模板库 / 发送域，不回写邮件系统</td></tr>
+      <tr><td>时区 / 分桶</td><td>M3 在版本刷新时解析并冻结时区；M6 负责本地时刻 → UTC 与分桶；发送时不再回查 CRM</td></tr>
+      <tr><td>版本语义</td><td>人群重跑生成新 <code>version</code>，不覆盖旧版本；已排期活动继续引用旧 version</td></tr>
+    </tbody>
+  </table>
+
+
+  <h3>1.2 五层架构：资源层 → 内容创作层 → 内容层 → 编排层 → 消息渠道</h3>
+  <p class="note">与独立页 <a href="edm-architecture-5layer.html" target="_blank" style="color:#93c5fd">edm-architecture-5layer.html</a> 同源：左侧为自建 / 平台能力，右侧为 Mailchimp（mc）能力；编排层与消息渠道层横跨整层。</p>
+
+  <div class="arch5">
+    <div class="a5head">
+      <div></div>
+      <div class="a5cols">
+        <div class="ch self">自建 / 平台能力</div>
+        <div class="ch mc">Mailchimp（mc）能力</div>
+      </div>
+    </div>
+
+    <div class="a5layer">
+      <div class="a5lbl"><span class="no">01</span><b>资源层</b><small>Resource</small></div>
+      <div class="a5cols">
+        <div class="a5cell self">
+          <div class="a5cards">
+            <div class="a5card"><b>素材库</b><small>图片 / 视频 / Icon 等素材管理与引用</small></div>
+            <div class="a5card"><b>变量管理</b><small>变量定义、取值来源、模板变量绑定</small></div>
+          </div>
+        </div>
+        <div class="a5cell empty">— 无定义 mc 的资源</div>
+      </div>
+    </div>
+
+    <div class="a5conn"><div class="ar">▼</div><div class="tx">素材 / 变量 被内容创作层引用</div></div>
+
+    <div class="a5layer">
+      <div class="a5lbl"><span class="no">02</span><b>内容创作层</b><small>Authoring</small></div>
+      <div class="a5cols">
+        <div class="a5cell self"><div class="a5cards"><div class="a5card"><b>编辑器</b><small>自建拖拽式邮件编辑器，产出模板内容</small></div></div></div>
+        <div class="a5cell mc"><div class="a5cards"><div class="a5card"><b>mc 编辑器</b><small>Mailchimp 侧邮件编辑器</small></div></div></div>
+      </div>
+    </div>
+
+    <div class="a5conn"><div class="ar">▼</div><div class="tx">编辑产出 进入内容层（模板 / 模块 / 活动）</div></div>
+
+    <div class="a5layer">
+      <div class="a5lbl"><span class="no">03</span><b>内容层</b><small>Content</small></div>
+      <div class="a5cols">
+        <div class="a5cell self"><div class="a5cards"><div class="a5card"><b>自定义模板库</b><small>自定义邮件模板资产</small></div></div></div>
+        <div class="a5cell mc">
+          <div class="a5cards">
+            <div class="a5card"><b>mc 模板库</b><small>Mailchimp 侧模板资产</small></div>
+            <div class="a5card"><b>mc 活动管理</b><small>Mailchimp 侧活动创建与配置</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="a5conn"><div class="ar">▼</div><div class="tx">内容（自建 / mc）均可被编排层引用与调度</div></div>
+
+    <div class="a5layer">
+      <div class="a5lbl"><span class="no">04</span><b>编排层</b><small>Orchestration</small></div>
+      <div class="a5cols">
+        <div class="a5cell full self">
+          <div class="a5headline"><span class="a5badge">自建 / 平台能力</span>横跨整层：可引用内容层自建模板与 mc 模板进行排期 / 事件触发 / 任务流</div>
+          <div class="a5cards">
+            <div class="a5card"><b>排期</b><small>发送时间、时区、窗口</small></div>
+            <div class="a5card"><b>事件触发</b><small>状态流转事件 → 触发器</small></div>
+            <div class="a5card"><b>任务流</b><small>多动作编排 / 延迟 / 重试</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="a5conn"><div class="ar">▼</div><div class="tx">编排结果 触发基础发送渠道</div></div>
+
+    <div class="a5layer">
+      <div class="a5lbl"><span class="no">05</span><b>消息渠道</b><small>Delivery</small></div>
+      <div class="a5cols">
+        <div class="a5cell full mc">
+          <div class="a5headline"><span class="a5badge mc">mc 能力</span>横跨整层：事务邮件 / 活动邮件均可作为基础发送渠道</div>
+          <div class="a5cards">
+            <div class="a5card"><b>事务邮件</b><small>事件触发的事务型邮件</small></div>
+            <div class="a5card"><b>活动邮件</b><small>营销活动 / 排期发送</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="a5note">
+      <b>边界说明：</b>资源层（素材库、变量管理）为自建能力，mc 无对应资源定义；内容创作层与内容层同时支持自建与 mc 两套能力；编排层（排期、事件触发、任务流）基于自建 / 平台能力，横跨整层并可引用 mc 模板；消息渠道（事务邮件、活动邮件）为 mc 能力，作为基础发送渠道横跨整层。
+    </div>
+    <div class="a5note">
+      <b>Headless Email：</b>模板、变量、渲染由业务侧维护，ESP 只作为发信通道（MTA）完成投递与回执；接口形态为 <code>Raw HTML / Raw Email</code> 发送，对应供应商的 <code>messages/send</code>、<code>SendRawEmail</code> 等，而不是托管模板（<code>Managed Templates / Dynamic Templates</code>）。
+    </div>
+  </div>
 
   <h2>2. 邮件从编辑器到发送的关键产物</h2>
   <p class="note">编辑源 → 版本冻结 → 回显/二次编辑 → 渲染 → 发送；BYOT 指“自有模板”，不是供应商模板。</p>
@@ -244,6 +423,9 @@ flowchart LR
   subgraph SEG["圈选域"]
     M3["M3 Segment / 人群管理<br/>人群 / 版本 / 国家时区"]
   end
+  subgraph CAMP["活动域 / 编排"]
+    C["活动编排<br/>活动 / 排期 / 时区分桶"]
+  end
   subgraph TRG["触发域"]
     M4["M4 触发器<br/>事件 / 匹配 / 绑定 / 日志"]
   end
@@ -261,8 +443,9 @@ flowchart LR
   M5 -->|对象变量绑定| M4
   M1 -->|保存版本| M2
   M2 -->|发布版本| M4
-  M3 -->|人群| M4
-  M4 -->|发送请求<br/>template_id + values| S
+  M3 -->|人群版本<br/>segmentVersion + 时区| C
+  C -->|发送请求<br/>template_id + values| S
+  M4 -->|事务发送请求<br/>template_id + values| S
   S -->|token_html + values| R
   R -->|RenderedEmail| A
   A --> P1
@@ -276,7 +459,7 @@ flowchart LR
   classDef trg fill:#fef3c7,stroke:#d97706,color:#78350f;
   classDef snd fill:#ede9fe,stroke:#7c3aed,color:#1e1b4b;
   classDef biz fill:#f1f5f9,stroke:#64748b,color:#0f172a;
-  class M1,M2 cfg; class M5 var; class M3 seg; class M4 trg; class S,R,A,P1,P2,W snd; class B1,B2 biz;
+  class M1,M2 cfg; class M5 var; class M3 seg; class M4 trg; class C cfg; class S,R,A,P1,P2,W snd; class B1,B2 biz;
 `;
 
   const d2 = `
