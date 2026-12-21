@@ -86,6 +86,20 @@
   .cell.full.mcspan{background:#fffdf6;border:1px dashed #fcd34d}
   .cell.full .spanhead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:10.5px;color:#64748b;line-height:1.5}
   .cell.full .spanhead .badge{margin-top:0}
+
+  .headless{
+    max-width:1480px;margin:16px auto 0;background:#0f172a;color:#e2e8f0;border-radius:12px;
+    padding:16px 18px;display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center;
+    box-shadow:0 6px 20px rgba(15,23,42,.12);
+  }
+  .headless .hl-title .k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#60a5fa;font-weight:700}
+  .headless .hl-title b{display:block;font-size:15px;margin-top:4px;color:#f8fafc}
+  .headless .hl-title small{display:block;font-size:10.5px;color:#94a3b8;margin-top:4px}
+  .headless p{margin:0;font-size:12px;line-height:1.85;color:#cbd5e1}
+  .headless code{background:#1e293b;color:#93c5fd;padding:1px 5px;border-radius:4px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .headless .hl-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .headless .hl-tag{font-size:10px;padding:2px 8px;border-radius:999px;background:#1e293b;color:#93c5fd}
+  .headless .hl-tag.no{background:#3f1d1d;color:#fca5a5}
   .note{
     max-width:1480px;margin:16px auto 0;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;
     padding:10px 14px;color:#475569;font-size:11.5px;line-height:1.75;
@@ -241,6 +255,26 @@
     <b>边界说明：</b>资源层（素材库、变量管理）为自建能力，mc 无对应资源定义；
     内容创作层与内容层同时支持自建与 mc 两套能力；<b>编排层（排期、事件触发、任务流）基于自建 / 平台能力，横跨整层并可引用 mc 模板</b>；
     <b>消息渠道（事务邮件、活动邮件）为 mc 能力，作为基础发送渠道横跨整层</b>。
+  </div>
+  <div class="headless">
+    <div class="hl-title">
+      <div class="k">Delivery Mode</div>
+      <b>Headless Email</b>
+      <small>无头邮件模式 · 对应第 05 层消息渠道</small>
+    </div>
+    <div>
+      <p>
+        <b style="color:#f8fafc">Headless Email：</b>模板、变量、渲染由业务侧维护，ESP 只作为发信通道（MTA）完成投递与回执；
+        接口形态为 <code>Raw HTML / Raw Email</code> 发送，对应供应商的 <code>messages/send</code>、<code>SendRawEmail</code> 等，
+        而不是托管模板（<code>Managed Templates / Dynamic Templates</code>）。
+      </p>
+      <div class="hl-tags">
+        <span class="hl-tag">业务侧：模板 / 变量 / 渲染</span>
+        <span class="hl-tag">ESP：仅 MTA 投递 + 回执</span>
+        <span class="hl-tag">接口：Raw HTML / Raw Email</span>
+        <span class="hl-tag no">不是：Managed Templates / Dynamic Templates</span>
+      </div>
+    </div>
   </div>
   <div class="foot">EDM Phase 2 · 5-Layer Architecture · 2026-12-21</div>
 </body>
