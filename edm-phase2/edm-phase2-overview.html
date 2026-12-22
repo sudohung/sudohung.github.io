@@ -93,6 +93,15 @@
   .a5headline{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted);margin:0 0 7px;line-height:1.5}
   .a5badge{font-size:9.5px;padding:1px 6px;border-radius:999px;background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;white-space:nowrap}
   .a5badge.mc{background:#fef3c7;color:#92400e;border:1px dashed #fcd34d}
+
+  .a5card.ch-txn{border-color:#93c5fd;background:#eff6ff;border-left:4px solid #2563eb}
+  .a5card.ch-txn b{color:#1d4ed8}
+  .a5card.ch-camp{border-color:#c4b5fd;background:#f5f3ff;border-left:4px solid #7c3aed}
+  .a5card.ch-camp b{color:#6d28d9}
+  .a5card.ch-sms{border:1px dashed #fcd34d;border-left:4px solid #d97706;background:#fffbeb}
+  .a5card.ch-sms b{color:#92400e}
+  .a5card.ch-sms .a5badge{margin-left:5px;font-size:9px;padding:0 5px;vertical-align:1px}
+  .a5card.ch-sms .a5badge.future{background:#fef3c7;color:#92400e;border:1px dashed #fcd34d}
   .a5note{background:#fff;border:1px dashed #cbd5e1;border-radius:9px;padding:9px 11px;margin-top:10px;font-size:11.5px;color:#475569;line-height:1.75}
   .a5note b{color:#0f172a}
   .a5note code{background:#f1f5f9;color:#1d4ed8}
@@ -282,17 +291,18 @@
       <div class="a5lbl"><span class="no">05</span><b>消息渠道</b><small>Delivery</small></div>
       <div class="a5cols">
         <div class="a5cell full mc">
-          <div class="a5headline"><span class="a5badge mc">mc 能力</span>横跨整层：事务邮件 / 活动邮件均可作为基础发送渠道</div>
+          <div class="a5headline"><span class="a5badge mc">mc 能力</span>横跨整层：事务邮件 / 活动邮件为基础发送渠道；短信为未来支持</div>
           <div class="a5cards">
-            <div class="a5card"><b>事务邮件</b><small>事件触发的事务型邮件</small></div>
-            <div class="a5card"><b>活动邮件</b><small>营销活动 / 排期发送</small></div>
+            <div class="a5card ch-txn"><b>事务邮件</b><small>事件触发的事务型邮件</small></div>
+            <div class="a5card ch-camp"><b>活动邮件</b><small>营销活动 / 排期发送</small></div>
+            <div class="a5card ch-sms"><b>短信 <span class="a5badge future">未来支持</span></b><small>短信通知 / 营销短信（后续接入）</small></div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="a5note">
-      <b>边界说明：</b>资源层（素材库、变量管理）为自建能力，mc 无对应资源定义；内容创作层与内容层同时支持自建与 mc 两套能力；编排层（排期、事件触发、任务流）基于自建 / 平台能力，横跨整层并可引用 mc 模板；消息渠道（事务邮件、活动邮件）为 mc 能力，作为基础发送渠道横跨整层。
+      <b>边界说明：</b>资源层（素材库、变量管理）为自建能力，mc 无对应资源定义；内容创作层与内容层同时支持自建与 mc 两套能力；编排层（排期、事件触发、任务流）基于自建 / 平台能力，横跨整层并可引用 mc 模板；消息渠道（事务邮件、活动邮件；短信为未来支持）作为基础发送渠道横跨整层。
     </div>
     <div class="a5note">
       <b>Headless Email：</b>模板、变量、渲染由业务侧维护，ESP 只作为发信通道（MTA）完成投递与回执；接口形态为 <code>Raw HTML / Raw Email</code> 发送，对应供应商的 <code>messages/send</code>、<code>SendRawEmail</code> 等，而不是托管模板（<code>Managed Templates / Dynamic Templates</code>）。
