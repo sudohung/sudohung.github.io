@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M4 + M4.5 逻辑架构与交互</title>
+<style>
+  :root{--bg:#0b1220;--panel:#111a2e;--line:#243049;--ink:#e5e7eb;--muted:#94a3b8;--brand:#60a5fa;--green:#34d399;--amber:#fbbf24;--red:#f87171;--purple:#a78bfa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  h1{margin:0 0 6px;font-size:24px}
+  .sub{margin:0;color:var(--muted);font-size:13px}
+  h2{margin:32px 0 10px;font-size:17px;border-left:3px solid var(--brand);padding-left:10px}
+  h3{margin:18px 0 8px;font-size:14px;color:#cbd5e1}
+  .note{color:var(--muted);font-size:12px;margin:0 0 10px}
+  .card{background:#fff;border-radius:12px;padding:10px;overflow:auto}
+  .card svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;margin-top:8px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#0a1322;color:#cbd5e1;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  code{background:#0a1322;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:11px;color:#bfdbfe}
+  .pill{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:4px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>M4 触发器 + M4.5 任务流编排 · 逻辑架构与交互</h1>
+  <p class="sub">分层架构、模块职责与依赖方向、正常/异常/重复事件时序。逻辑架构（q1），不重复 PRD 功能条目、不画原型界面。</p>
+
+  <h2>1. 分层架构图</h2>
+  <p class="note">四层：触发器侧（M4）/ 编排侧（M4.5）/ 执行侧 / 数据与观测侧；箭头标注事件、调用或数据。模块名与状态名沿用子目标 2/3 定义。</p>
+  <div class="card" id="arch"><pre class="mermaid">
+flowchart TB
+  subgraph T["触发器侧 M4"]
+    EG["触发器侧 · Trigger Service（接入）<br/>事件接入/校验/event_id 去重"]
+    TS["触发器侧 · Trigger Service（入流）<br/>过滤/入流策略/产出 Enrollment"]
+    EG -->|事件| TS
+  end
+  subgraph O["编排侧 M4.5"]
+    FD["编排侧 · 流程定义<br/>Flow/FlowVersion/Node/Edge"]
+    OR["编排侧 · Orchestrator<br/>Instance 状态机/推进"]
+    SC["编排侧 · Scheduler<br/>延迟/重试/超时"]
+    WK["编排侧 · 节点执行器<br/>按 node 执行"]
+    FD -->|FlowVersion| OR
+    OR -->|调度| SC
+    OR -->|节点执行| WK
+  end
+  subgraph X["执行侧"]
+    AL["执行侧 · 动作库<br/>邮件/短信/Webhook/标签"]
+    RS["执行侧 · Render Service<br/>token_html+values→rendered_html"]
+    SA["执行侧 · Sender Adapter<br/>RenderedEmail→provider"]
+    PR["执行侧 · Provider<br/>MTA 投递"]
+    AL -->|渲染| RS
+    RS -->|RenderedEmail| SA
+    SA -->|发送| PR
+  end
+  subgraph D["数据与观测侧"]
+    ST[("数据与观测侧 · State Store<br/>flow/instance/step/send")]
+    NW["数据与观测侧 · 事件归一化<br/>webhook→email_event"]
+    OB["数据与观测侧 · 可观测<br/>指标/日志/链路/审计"]
+    NW -->|email_event| ST
+    ST -->|指标| OB
+  end
+  TS -->|Enrollment| OR
+  WK -->|ACTION 调用| AL
+  OR -->|状态/StepLog| ST
+  SC -->|next_run_at| ST
+  PR -->|webhook| NW
+  NW -->|唤醒 WAITING| OR
+</pre></div>
+
+  <h2>2. 模块职责与依赖方向</h2>
+  <table>
+    <thead><tr><th>层</th><th>模块</th><th>职责（一句话）</th><th>依赖方向</th></tr></thead>
+    <tbody>
+      <tr><td>触发器侧</td><td>M4 Trigger Service（接入）</td><td>事件接入、签名/schema 校验、<code>event_id</code> 去重</td><td>无上游；→ Trigger Service（入流）</td></tr>
+      <tr><td>触发器侧</td><td>M4 Trigger Service（入流）</td><td>订阅事件、过滤、入流策略、产出 <code>Enrollment</code></td><td>依赖 Trigger Service（接入）；→ M4.5 Orchestrator</td></tr>
+      <tr><td>编排侧</td><td>流程定义</td><td>维护 <code>Flow</code>/<code>FlowVersion</code>/<code>Node</code>/<code>Edge</code>，发布不可变版本</td><td>无上游；→ Orchestrator</td></tr>
+      <tr><td>编排侧</td><td>Orchestrator</td><td>创建 <code>Instance</code>、推进状态机、分支求值、退出/终止</td><td>依赖流程定义、State Store、Scheduler、节点执行器</td></tr>
+      <tr><td>编排侧</td><td>Scheduler</td><td>DELAY/WAIT/重试退避/超时的定时唤醒</td><td>依赖 State Store；→ Orchestrator</td></tr>
+      <tr><td>编排侧</td><td>节点执行器</td><td>按 <code>node_id</code> 执行 START/ACTION/CONDITION/PARALLEL/WAIT/SUBFLOW/END（PARALLEL 含汇合点 JOIN）</td><td>依赖动作库；→ Orchestrator</td></tr>
+      <tr><td>执行侧</td><td>动作库</td><td>执行既有动作（邮件/短信/Webhook/标签），声明可重试策略</td><td>依赖 Render/Sender；→ 节点执行器</td></tr>
+      <tr><td>执行侧</td><td>Render Service</td><td><code>token_html + values → rendered_html</code></td><td>依赖模板/变量；→ 动作库</td></tr>
+      <tr><td>执行侧</td><td>Sender Adapter</td><td><code>RenderedEmail → provider_message_id</code>，限流/错误映射</td><td>依赖 Provider；→ 动作库</td></tr>
+      <tr><td>执行侧</td><td>Provider</td><td>MTA 投递与基础投递事件</td><td>→ 事件归一化</td></tr>
+      <tr><td>数据与观测侧</td><td>State Store</td><td><code>flow_def/flow_version/journey_instance/journey_step_log/send_record</code></td><td>被 Orchestrator/Scheduler/节点执行器 读写</td></tr>
+      <tr><td>数据与观测侧</td><td>事件归一化</td><td>Provider webhook → <code>email_event</code>，唤醒 WAITING 实例</td><td>依赖 State Store/Orchestrator</td></tr>
+      <tr><td>数据与观测侧</td><td>可观测</td><td>指标、日志、链路、审计</td><td>读 State Store/事件</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">模块名出处：Trigger Service、Orchestrator 见 <code>00-BACKGROUND-AND-SCOPE.md</code> §5.1 L170/L172；Scheduler、节点执行器见 <code>00</code> S11（L234–239）与 S18（L376–387）；动作库、Render Service、Sender Adapter 见 <code>02-PRD.md</code> L26 与 <code>00</code> S5b；State Store（DB 事实源）见 <code>00</code> S13 L264；事件归一化对应 S18「email_event 归一化」。均为已定义词，无新增术语。</p>
+  <h2>3. 正常路径时序</h2>
+  <p class="note">事件触发 → 编排实例创建 → 节点调度 → 执行回调 → 状态回写 → 触发器侧可见结果。</p>
+  <div class="card" id="seqNormal"><pre class="mermaid">
+sequenceDiagram
+  participant BIZ as 业务系统
+  participant M4 as M4 触发器
+  participant M45 as M4.5 编排
+  participant ST as State Store
+  participant W as 节点执行器
+  participant A as 动作库
+  participant R as Render Service
+  participant S as Sender Adapter
+  participant P as Provider
+  participant N as 事件归一化
+  BIZ->>M4: event(event_id, objectType, objectId, payload)
+  M4->>M4: 校验 + event_id 去重
+  M4->>M45: Enrollment(contact_key, flow_id, entry_node)
+  M45->>ST: 创建 Instance(ENROLLED) [instance key]
+  M45->>ST: Instance → RUNNING
+  M45->>W: 调度 node_id
+  W->>A: ACTION(action_code, params)
+  A->>R: token_html + values
+  R-->>A: rendered_html
+  A->>S: RenderedEmail(send_id)
+  S->>P: 发送
+  P-->>S: provider_message_id
+  S->>ST: send_record
+  P->>N: webhook(delivered/open/click/bounce)
+  N->>ST: email_event
+  N->>M45: 唤醒 WAITING 实例
+  M45->>ST: Instance → SUCCEEDED
+  M4->>M45: 只读查询实例状态
+  M45-->>M4: SUCCEEDED
+</pre></div>
+
+  <h2>4. 异常路径时序（失败重试 / 超时 / 终止）</h2>
+  <p class="note">ACTION 可重试错误按动作库策略退避；超时或重试耗尽 → FAILED；人工终止 → TERMINATED；状态回写后可被 M4 只读查询。</p>
+  <div class="card" id="seqError"><pre class="mermaid">
+sequenceDiagram
+  participant BIZ as 业务系统
+  participant M4 as M4 触发器
+  participant M45 as M4.5 编排
+  participant ST as State Store
+  participant W as 节点执行器
+  participant A as 动作库
+  participant P as Provider
+  BIZ->>M4: event
+  M4->>M45: Enrollment
+  M45->>ST: Instance → RUNNING
+  M45->>W: 调度 ACTION node
+  W->>A: 调用动作
+  A-->>W: timeout / 5xx（可重试）
+  loop attempt 1..max（退避）
+    W->>ST: StepLog FAILED(attempt)
+    W->>ST: Instance → WAITING(next_run_at)
+    W->>A: 重试 attempt+1
+  end
+  alt 重试耗尽 / 节点超时
+    W->>ST: Instance → FAILED(error_code)
+  else 人工终止
+    M45->>ST: Instance → TERMINATED(reason)
+  end
+  M4->>M45: 只读查询实例状态
+  M45-->>M4: FAILED / TERMINATED
+</pre></div>
+
+  <h2>5. 重复触发事件的幂等处理</h2>
+  <p class="note">两层幂等：M4 <code>event_id</code> 去重；若并发/重投穿透，M4.5 用 Instance 幂等键查重并返回既有实例。</p>
+  <div class="card" id="seqDup"><pre class="mermaid">
+sequenceDiagram
+  participant BIZ as 业务系统
+  participant M4 as M4 触发器
+  participant M45 as M4.5 编排
+  participant ST as State Store
+  BIZ->>M4: 同一 event_id 再次上报
+  alt M4 已见 event_id
+    M4-->>BIZ: dedup=true，不再入流
+  else 并发/重投穿透
+    M4->>M45: Enrollment
+    M45->>ST: 按 instance key 查重
+    ST-->>M45: 既有 Instance
+    M45-->>M4: 返回既有实例状态
+  end
+</pre></div>
+  <table>
+    <thead><tr><th>层级</th><th>幂等键</th><th>来源</th><th>定义出处</th></tr></thead>
+    <tbody>
+      <tr><td>事件</td><td><code>event_id</code></td><td>M4 Trigger Service（接入）/ 事件信封</td><td>01-DOMAIN-MODEL.md L131</td></tr>
+      <tr><td>实例</td><td><code>(tenant_id, flow_id, flow_version, contact_key, entry_key)</code></td><td>M4.5 Orchestrator（Enrollment 入流）</td><td>L128</td></tr>
+      <tr><td>节点</td><td><code>(instance_id, node_id, attempt)</code></td><td>节点执行器 / StepLog</td><td>L129；attempt 见 L22/L102</td></tr>
+      <tr><td>发送</td><td><code>send_id = H(instance_id, node_id, attempt)</code></td><td>动作库 / Sender Adapter</td><td>L130</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. 术语与状态一致性</h2>
+  <table>
+    <thead><tr><th>类别</th><th>取值（与子目标 2/3 一致）</th><th>出处（docs/m4.5/01-DOMAIN-MODEL.md）</th></tr></thead>
+    <tbody>
+      <tr><td>流程状态</td><td><code>DRAFT</code> / <code>ENABLED</code> / <code>DISABLED</code> / <code>ARCHIVED</code></td><td>L65–L69 迁移图；L74–L77 状态表</td></tr>
+      <tr><td>实例状态</td><td><code>ENROLLED</code> / <code>RUNNING</code> / <code>WAITING</code> / <code>SUCCEEDED</code> / <code>FAILED</code> / <code>TERMINATED</code></td><td>L82–L89 迁移图；L94–L99 迁移表</td></tr>
+      <tr><td>节点类型</td><td><code>START</code> / <code>ACTION</code> / <code>CONDITION</code> / <code>PARALLEL</code> / <code>WAIT</code> / <code>SUBFLOW</code> / <code>END</code>；<code>JOIN</code> 为 PARALLEL 的汇合点表示，不是独立执行类型</td></tr>
+      <tr><td>核心对象</td><td><code>Flow</code> / <code>FlowVersion</code> / <code>Node</code> / <code>Edge</code> / <code>Instance</code> / <code>StepLog</code> / <code>Enrollment</code> / <code>email_event</code></td><td>L22 StepLog 等；02-PRD §5 L93–L98</td></tr>
+    </tbody>
+  </table>
+  <p class="note">M4 侧结果可见性：M4 只读查询 M4.5 实例状态（对应 PRD FR-11 见 <code>02-PRD.md</code> L60/L83，接口 <code>GET /instances</code> 见 L118），不改变子目标 1 的触发/编排/状态回写责任分界。</p>
+</div>
+
+<script src="./vendor/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: { fontFamily: 'PingFang SC, Microsoft YaHei, sans-serif', primaryColor:'#eef2ff', primaryBorderColor:'#6366f1', primaryTextColor:'#0f172a', lineColor:'#64748b', fontSize:'12px' },
+    flowchart: { curve:'basis' },
+    sequence: { showSequenceNumbers:false, wrap:true }
+  });
+</script>
+
+<style id="html-download-widget-style">
+#html-download-widget{position:fixed;right:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:1px solid #bfdbfe;border-radius:999px;background:#fff;color:#1d4ed8;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(15,23,42,.18);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+#html-download-widget:hover{background:#eff6ff;border-color:#60a5fa;transform:translateY(-1px)}
+#html-download-widget:active{transform:none}
+#html-download-widget svg{width:14px;height:14px;display:block}
+</style>
+<button id="html-download-widget" type="button" title="下载当前页面 HTML">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+  <span>下载 HTML</span>
+</button>
+<script>
+(function(){
+  var btn=document.getElementById('html-download-widget');
+  if(!btn) return;
+  btn.addEventListener('click', async function(){
+    var rawUrl=location.href;
+    if(location.hostname==='htmlpreview.github.io' && location.search.length>1){
+      var q=location.search.slice(1);
+      try{ q=decodeURIComponent(q); }catch(e){}
+      if(/^https?:\/\//.test(q)) rawUrl=q;
+    }
+    var source='';
+    try{
+      var r=await fetch(rawUrl,{cache:'no-store'});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      source=await r.text();
+    }catch(e){
+      source='<!doctype html>\n'+document.documentElement.outerHTML;
+    }
+    var name='';
+    try{ name=new URL(rawUrl).pathname.split('/').pop()||''; }catch(e){}
+    if(!name || name.indexOf('.')<0) name='page.html';
+    var blob=new Blob([source],{type:'text/html;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+    var label=btn.querySelector('span');
+    var old=label?label.textContent:'';
+    if(label){ label.textContent='已下载'; setTimeout(function(){ label.textContent=old; },1200); }
+  });
+})();
+</script>
+</body>
+</html>

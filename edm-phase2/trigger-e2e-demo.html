@@ -218,5 +218,52 @@
 </script>
 
 <script src="ui-shell.js"></script>
+
+<style id="html-download-widget-style">
+#html-download-widget{position:fixed;right:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:1px solid #bfdbfe;border-radius:999px;background:#fff;color:#1d4ed8;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(15,23,42,.18);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+#html-download-widget:hover{background:#eff6ff;border-color:#60a5fa;transform:translateY(-1px)}
+#html-download-widget:active{transform:none}
+#html-download-widget svg{width:14px;height:14px;display:block}
+</style>
+<button id="html-download-widget" type="button" title="下载当前页面 HTML">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+  <span>下载 HTML</span>
+</button>
+<script>
+(function(){
+  var btn=document.getElementById('html-download-widget');
+  if(!btn) return;
+  btn.addEventListener('click', async function(){
+    var rawUrl=location.href;
+    if(location.hostname==='htmlpreview.github.io' && location.search.length>1){
+      var q=location.search.slice(1);
+      try{ q=decodeURIComponent(q); }catch(e){}
+      if(/^https?:\/\//.test(q)) rawUrl=q;
+    }
+    var source='';
+    try{
+      var r=await fetch(rawUrl,{cache:'no-store'});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      source=await r.text();
+    }catch(e){
+      source='<!doctype html>\n'+document.documentElement.outerHTML;
+    }
+    var name='';
+    try{ name=new URL(rawUrl).pathname.split('/').pop()||''; }catch(e){}
+    if(!name || name.indexOf('.')<0) name='page.html';
+    var blob=new Blob([source],{type:'text/html;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+    var label=btn.querySelector('span');
+    var old=label?label.textContent:'';
+    if(label){ label.textContent='已下载'; setTimeout(function(){ label.textContent=old; },1200); }
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M4.5 任务流编排 · 原型</title>
+<style>
+  :root{
+    --bg:#0b1220;--panel:#111a2e;--panel2:#0f172a;--line:#243049;--ink:#e5e7eb;--muted:#94a3b8;
+    --brand:#60a5fa;--green:#34d399;--amber:#fbbf24;--red:#f87171;--purple:#a78bfa;--cyan:#22d3ee;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px}
+  .app{display:flex;height:100vh;overflow:hidden}
+  aside.rail{width:208px;flex:0 0 208px;background:#070f1d;border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
+  .logo{display:flex;align-items:center;gap:8px;padding:6px 8px 14px}
+  .logo .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;font-weight:800;font-size:12px;color:#06101f}
+  .logo b{font-size:14px}
+  .group{font-size:10px;letter-spacing:.12em;color:#64748b;margin:14px 8px 6px}
+  .rail a{display:block;padding:7px 9px;border-radius:7px;color:#cbd5e1;text-decoration:none;font-size:12.5px;margin-bottom:2px}
+  .rail a:hover{background:#0f1b31}
+  .rail a.active{background:#12244a;color:#fff;border:1px solid #2563eb55}
+  .foot{margin-top:18px;padding:8px;border-top:1px solid var(--line);color:#475569;font-size:10.5px}
+  main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .topbar{height:54px;flex:0 0 54px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--panel2);border-bottom:1px solid var(--line)}
+  .crumb{color:var(--muted);font-size:11.5px}
+  .crumb b{color:#e2e8f0}
+  .spacer{flex:1}
+  .btn{height:30px;padding:0 11px;border-radius:7px;border:1px solid var(--line);background:#0f1b31;color:#cbd5e1;font-size:12px;cursor:pointer;white-space:nowrap}
+  .btn:hover{border-color:#3b82f6aa}
+  .btn.primary{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
+  .btn.danger{background:#7f1d1d;border-color:#991b1b;color:#fecaca}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .content{flex:1;min-height:0;overflow:auto;padding:16px}
+  .view{display:none}
+  .view.on{display:block}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:12px;margin:0 0 14px}
+  .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .field{height:30px;border:1px solid var(--line);border-radius:7px;background:#0a1322;color:#e2e8f0;padding:0 9px;font-size:12px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{background:#0a1322;color:#cbd5e1;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#0f1b31}
+  code{background:#0a1322;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:11px;color:#bfdbfe}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .pill.ok{color:#bbf7d0;border-color:#166534;background:#052e16}
+  .pill.run{color:#bfdbfe;border-color:#1d4ed8;background:#0b1a3a}
+  .pill.fail{color:#fecaca;border-color:#991b1b;background:#2a0b0b}
+  .pill.warn{color:#fde68a;border-color:#92400e;background:#2a1a06}
+  .pill.skip{color:#cbd5e1;border-color:#334155;background:#0f172a}
+  .pill.draft{color:#e9d5ff;border-color:#6d28d9;background:#1e1033}
+  /* canvas */
+  .canvas-wrap{display:grid;grid-template-columns:1fr 320px;gap:12px;align-items:start}
+  @media(max-width:1100px){.canvas-wrap{grid-template-columns:1fr}}
+  .canvas{position:relative;height:560px;background:
+      linear-gradient(#0e1728 1px,transparent 1px),linear-gradient(90deg,#0e1728 1px,transparent 1px);
+    background-size:24px 24px;background-color:#0a1322;border:1px solid var(--line);border-radius:12px;overflow:auto}
+  .canvas svg.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .node{position:absolute;width:150px;min-height:58px;background:linear-gradient(180deg,#13223c,#0f1a2e);border:1px solid #2b3b5a;border-radius:10px;padding:8px 10px;cursor:grab;user-select:none;box-shadow:0 6px 18px #0005}
+  .node:hover{border-color:#3b82f6aa}
+  .node.sel{border-color:#22d3ee;box-shadow:0 0 0 1px #22d3ee66,0 8px 24px #0007}
+  .node .t{font-size:10px;color:#93c5fd;letter-spacing:.08em;margin-bottom:3px}
+  .node .n{font-size:12.5px;font-weight:600;line-height:1.35}
+  .node .meta{font-size:10.5px;color:#94a3b8;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .node.cond{border-left:3px solid #fbbf24}
+  .node.par{border-left:3px solid #a78bfa}
+  .node.end{border-left:3px solid #34d399}
+  .node.start{border-left:3px solid #22d3ee}
+  .edge-label{font-size:10px;fill:#94a3b8}
+  /* side panel */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .panel h3{margin:0 0 8px;font-size:13px;color:#e2e8f0}
+  .panel .hint{color:var(--muted);font-size:11px;line-height:1.6}
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:6px 8px;font-size:11.5px}
+  .kv .k{color:var(--muted)}
+  .form-row{margin-bottom:9px}
+  .form-row label{display:block;font-size:11px;color:#94a3b8;margin-bottom:4px}
+  .form-row input,.form-row select,.form-row textarea{width:100%;height:30px;border:1px solid var(--line);border-radius:7px;background:#0a1322;color:#e2e8f0;padding:0 8px;font-size:12px}
+  .form-row textarea{height:64px;padding:6px 8px;resize:vertical}
+  .maprow{display:grid;grid-template-columns:1fr 90px 1fr;gap:6px;align-items:center;margin-bottom:6px}
+  .maprow input,.maprow select{height:28px;border:1px solid var(--line);border-radius:6px;background:#0a1322;color:#e2e8f0;font-size:11px;padding:0 6px;width:100%}
+  .issues{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .issue{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #1e293b;font-size:11.5px}
+  .issue:last-child{border-bottom:0}
+  .issue .lvl{flex:0 0 auto;font-size:10px;padding:1px 6px;border-radius:999px}
+  .issue.pass .lvl{background:#052e16;color:#bbf7d0;border:1px solid #166534}
+  .issue.warn .lvl{background:#2a1a06;color:#fde68a;border:1px solid #92400e}
+  .issue.err .lvl{background:#2a0b0b;color:#fecaca;border:1px solid #991b1b}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .tab{padding:6px 10px;border:1px solid var(--line);border-radius:7px;color:#94a3b8;cursor:pointer;font-size:11.5px}
+  .tab.on{background:#12244a;color:#fff;border-color:#2563eb88}
+  .toast{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:8px}
+  .toast div{background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:9px 12px;border-radius:8px;font-size:12px;box-shadow:0 10px 30px #0007}
+  .toast div.ok{background:#052e16;border-color:#166534}
+  .toast div.warn{background:#2a1a06;border-color:#92400e}
+  .toast div.err{background:#2a0b0b;border-color:#991b1b}
+  .drawer{position:fixed;right:0;top:54px;bottom:0;width:380px;background:#0b1424;border-left:1px solid var(--line);transform:translateX(100%);transition:.18s;z-index:30;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer .dh{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line)}
+  .drawer .db{flex:1;overflow:auto;padding:12px}
+  .drawer .df{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+  .modal-back{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-back.open{display:flex}
+  .modal{width:min(520px,100%);background:#0f1a2e;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .modal h3{margin:0 0 10px;font-size:14px}
+  .steps td{font-size:11.5px}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:11px}
+  .readonly{border-color:#92400e;color:#fde68a;background:#2a1a06}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="logo"><span class="mark">M4.5</span><b>任务流编排</b></div>
+    <div class="group">编排</div>
+    <a href="#" data-view="flows" class="active">流程列表</a>
+    <a href="#" data-view="canvas">编排画布</a>
+    <div class="group">运行</div>
+    <a href="#" data-view="runs">运行实例</a>
+    <a href="#" data-view="trial">试跑调试</a>
+    <div class="group">说明</div>
+    <a href="#" data-view="map">MVP 映射</a>
+    <div class="foot">静态原型 · 不接后端<br>字段对齐 PRD v0.1</div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="crumb"><b>营销二期</b> / 触发器域 / <b id="crumbPage">M4.5 流程列表</b></div>
+      <span class="spacer"></span>
+      <button class="btn" id="btnReadonly">只读模式：关</button>
+      <button class="btn" id="btnAudit">操作审计</button>
+    </div>
+
+    <div class="content">
+      <!-- 流程列表 -->
+      <section class="view on" id="view-flows">
+        <h1>流程列表</h1>
+        <p class="sub">字段：<code>flow_id</code> / <code>name</code> / <code>status</code> / <code>current_version</code> / <code>owner</code>。对应接口草案 <code>GET /flows</code>。</p>
+        <div class="toolbar">
+          <input class="field" id="qFlow" placeholder="搜索 flow_id / 名称" />
+          <select class="field" id="fStatus"><option value="">全部状态</option><option>DRAFT</option><option>ENABLED</option><option>DISABLED</option><option>ARCHIVED</option></select>
+          <button class="btn" id="btnSearch">查询</button>
+          <span class="spacer"></span>
+          <button class="btn primary" id="btnNewFlow">+ 新建流程</button>
+        </div>
+        <table>
+          <thead><tr><th>flow_id</th><th>tenant_id</th><th>name</th><th>status</th><th>current_version</th><th>owner</th><th>更新时间</th><th style="text-align:right">操作</th></tr></thead>
+          <tbody id="flowRows"></tbody>
+        </table>
+        <div class="legend"><span>● ENABLED 可入流</span><span>● DRAFT 可编辑</span><span>● DISABLED 暂停入流</span><span>● ARCHIVED 只读</span></div>
+      </section>
+
+      <!-- 画布 -->
+      <section class="view" id="view-canvas">
+        <h1>编排画布 <span class="pill run" id="canvasFlowId">FLW-1001</span></h1>
+        <p class="sub">点击节点 → 右侧配置；拖拽节点可移动示意；校验结果在右侧底部。对应 <code>PUT /flows/{id}/draft</code>、<code>POST /flows/{id}/validate</code>。</p>
+        <div class="toolbar">
+          <button class="btn" id="btnSaveDraft">保存草稿</button>
+          <button class="btn" id="btnValidate">校验</button>
+          <button class="btn primary" id="btnPublish">发布</button>
+          <button class="btn" id="btnVersion">版本 / 回滚</button>
+          <span class="spacer"></span>
+          <span class="hint" style="color:#94a3b8;font-size:11px">节点库</span>
+          <button class="btn" data-add="ACTION">+ ACTION</button>
+          <button class="btn" data-add="CONDITION">+ CONDITION</button>
+          <button class="btn" data-add="PARALLEL">+ PARALLEL</button>
+          <button class="btn" id="btnLinkMode">连线：关</button>
+          <button class="btn" id="btnDelNode">删除选中节点</button>
+          <label style="color:#94a3b8;font-size:11.5px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="chkBreakFalse"/> 模拟缺 FALSE 边</label>
+          <span class="spacer"></span>
+          <span class="hint" style="color:#94a3b8;font-size:11px">当前 DSL：<code>dsl_json</code></span>
+        </div>
+        <div class="canvas-wrap">
+          <div class="canvas" id="canvas">
+            <svg class="edges" id="edges"></svg>
+          </div>
+          <div class="panel" id="nodePanel">
+            <h3 id="pTitle">节点配置</h3>
+            <div class="hint" id="pHint">点击画布中的节点查看配置</div>
+            <div id="pForm"></div>
+            <div class="issues" id="issues"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 运行实例 -->
+      <section class="view" id="view-runs">
+        <h1>运行实例</h1>
+        <p class="sub">字段：<code>instance_id</code> / <code>flow_version</code> / <code>contact_key</code> / <code>status</code> / <code>current_node</code> / <code>next_run_at</code>。对应 <code>GET /instances</code>。</p>
+        <div class="toolbar">
+          <select class="field" id="fRunStatus"><option value="">全部状态</option><option>RUNNING</option><option>SUCCEEDED</option><option>FAILED</option><option>TERMINATED</option></select>
+          <button class="btn" id="btnRunFilter">筛选</button>
+          <span class="spacer"></span>
+          <span class="hint" style="color:#94a3b8;font-size:11px">点击行查看节点级监控</span>
+        </div>
+        <table>
+          <thead><tr><th>instance_id</th><th>flow_version</th><th>contact_key</th><th>status</th><th>current_node</th><th>next_run_at</th></tr></thead>
+          <tbody id="runRows"></tbody>
+        </table>
+      </section>
+
+      <!-- 试跑 -->
+      <section class="view" id="view-trial">
+        <h1>试跑调试 <span class="pill warn">FR-14 后续占位</span></h1>
+        <p class="sub">静态模拟：输入样例 <code>context_json</code>，输出节点级执行结果。真实 Dry Run（mock clock）在后续迭代。</p>
+        <div class="panel" style="max-width:760px">
+          <div class="form-row"><label>flow_id</label><select id="trialFlow"><option>FLW-1001</option><option>FLW-1002</option></select></div>
+          <div class="form-row"><label>context_json（样例）</label><textarea id="trialCtx">{"contact_key":"alex@example.com","vars":{"segment":"HIGH"}}</textarea></div>
+          <button class="btn primary" id="btnTrial">运行试跑</button>
+          <div id="trialOut" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- 映射 -->
+      <section class="view" id="view-map">
+        <h1>MVP 映射表</h1>
+        <p class="sub">PRD MVP 功能 → 原型页面/面板；字段与 PRD 数据模型一致。</p>
+        <table>
+          <thead><tr><th>FR</th><th>MVP</th><th>原型入口</th><th>字段/接口</th></tr></thead>
+          <tbody>
+            <tr><td>FR-01</td><td>是</td><td>流程列表 + 检索</td><td>flow_id/name/status/current_version；GET /flows</td></tr>
+            <tr><td>FR-02</td><td>是</td><td>新建流程弹窗</td><td>name → DRAFT + v1；POST /flows</td></tr>
+            <tr><td>FR-03</td><td>是</td><td>编排画布（节点/连线/拖拽）</td><td>node_id/type/config/next；dsl_json</td></tr>
+            <tr><td>FR-04</td><td>是</td><td>节点配置：ACTION</td><td>action_code/params/timeout</td></tr>
+            <tr><td>FR-05</td><td>是</td><td>节点配置：CONDITION</td><td>expression + TRUE/FALSE 边</td></tr>
+            <tr><td>FR-06</td><td>是</td><td>节点配置：PARALLEL / JOIN</td><td>branches/join_mode/output_map</td></tr>
+            <tr><td>FR-07</td><td>是</td><td>节点配置：变量映射</td><td>${flow_input.x}/${vars.x}/${nodes.id.output.x}/${system.x}</td></tr>
+            <tr><td>FR-08</td><td>是</td><td>校验按钮 + 问题列表</td><td>MISSING_FALSE_EDGE/CYCLE 等</td></tr>
+            <tr><td>FR-09</td><td>是</td><td>保存/发布/暂停/恢复/归档</td><td>DRAFT/ENABLED/DISABLED/ARCHIVED</td></tr>
+            <tr><td>FR-10</td><td>是</td><td>版本 / 回滚抽屉</td><td>version/published_at/rollback</td></tr>
+            <tr><td>FR-11</td><td>是</td><td>运行实例 + 详情抽屉</td><td>instance_id/status/current_node</td></tr>
+            <tr><td>FR-12</td><td>是</td><td>详情：重放/终止</td><td>attempt/error_code；replay/terminate</td></tr>
+            <tr><td>FR-13</td><td>是</td><td>只读模式 + 操作审计</td><td>403 提示；operator/action/at</td></tr>
+            <tr><td>FR-14</td><td>否（后续）</td><td>试跑调试</td><td>context_json；占位</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-back" id="newModal">
+  <div class="modal">
+    <h3>新建流程</h3>
+    <div class="form-row"><label>name</label><input id="newName" placeholder="如：高价值客户培育" /></div>
+    <div class="form-row"><label>owner</label><input id="newOwner" value="运营A" /></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" id="btnCancelNew">取消</button>
+      <button class="btn primary" id="btnCreateNew">创建草稿</button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="dh"><b id="drawerTitle">详情</b><span class="spacer"></span><button class="btn ghost" id="drawerClose">×</button></div>
+  <div class="db" id="drawerBody"></div>
+  <div class="df" id="drawerFoot"></div>
+</div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const toast = (text, kind) => {
+    const box = $('#toast'); const el = document.createElement('div');
+    if (kind) el.className = kind; el.textContent = text; box.appendChild(el);
+    setTimeout(() => el.remove(), 2400);
+  };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const state = {
+    view: 'flows',
+    readonly: false,
+    flows: [
+      {flow_id:'FLW-1001', tenant_id:'TENANT-EU', name:'试驾完成关怀', status:'ENABLED', current_version:'v3', owner:'运营A', updated:'2026-12-09 10:12'},
+      {flow_id:'FLW-1002', tenant_id:'TENANT-EU', name:'高价值客户培育', status:'DRAFT', current_version:'v1', owner:'运营B', updated:'2026-12-09 09:40'},
+      {flow_id:'FLW-1003', tenant_id:'TENANT-EU', name:'活动报名提醒', status:'DISABLED', current_version:'v2', owner:'运营A', updated:'2026-12-08 18:20'},
+      {flow_id:'FLW-1004', tenant_id:'TENANT-EU', name:'沉默客户唤醒', status:'ARCHIVED', current_version:'v5', owner:'运营C', updated:'2026-11-30 16:05'}
+    ],
+    instances: [
+      {instance_id:'INS-9001', flow_id:'FLW-1001', flow_version:'v3', contact_key:'alex@example.com', status:'RUNNING', current_node:'N4', next_run_at:'2026-12-09 10:30', entered_at:'2026-12-09 10:20', exit_reason:''},
+      {instance_id:'INS-9002', flow_id:'FLW-1001', flow_version:'v3', contact_key:'m.chen@example.com', status:'FAILED', current_node:'N4', next_run_at:'—', entered_at:'2026-12-09 09:01', exit_reason:'NODE_TIMEOUT'},
+      {instance_id:'INS-9003', flow_id:'FLW-1001', flow_version:'v2', contact_key:'l.wang@example.com', status:'SUCCEEDED', current_node:'N7', next_run_at:'—', entered_at:'2026-12-09 08:00', exit_reason:'SUCCESS'},
+      {instance_id:'INS-9004', flow_id:'FLW-1003', flow_version:'v2', contact_key:'s.li@example.com', status:'TERMINATED', current_node:'N3', next_run_at:'—', entered_at:'2026-12-08 18:00', exit_reason:'MANUAL_TERMINATE'}
+    ],
+    audit: [
+      {at:'2026-12-09 10:12', operator:'运营A', action:'publish', object:'FLW-1001 / v3', result:'200'},
+      {at:'2026-12-09 09:40', operator:'运营B', action:'create', object:'FLW-1002 / v1', result:'200'},
+      {at:'2026-12-08 18:20', operator:'运营A', action:'pause', object:'FLW-1003 / v2', result:'200'}
+    ]
+  };
+
+  // ---------------- canvas model ----------------
+  const nodes = {
+    N1:{node_id:'N1', type:'START', title:'开始', x:20, y:210, w:140, h:58},
+    N2:{node_id:'N2', type:'ACTION', title:'发送欢迎邮件', action_code:'SEND_EMAIL', x:175, y:210, w:140, h:58, timeout:'60s'},
+    N3:{node_id:'N3', type:'CONDITION', title:'是否高价值', expression:'${vars.segment} == "HIGH"', x:330, y:210, w:140, h:58},
+    N4:{node_id:'N4', type:'ACTION', title:'发送优惠券', action_code:'SEND_EMAIL', x:500, y:80, w:140, h:58, timeout:'60s'},
+    N5:{node_id:'N5', type:'PARALLEL', title:'并行触达', branches:['SEND_SMS','TAG'], join_mode:'ALL', x:500, y:330, w:140, h:58},
+    N6:{node_id:'N6', point:'JOIN', title:'汇合点', join_mode:'ALL', x:650, y:210, w:120, h:58},
+    N7:{node_id:'N7', type:'END', title:'结束', result:'SUCCESS', x:800, y:210, w:110, h:58}
+  };
+  const edges = [
+    {from:'N1', to:'N2', kind:'NORMAL'},
+    {from:'N2', to:'N3', kind:'NORMAL'},
+    {from:'N3', to:'N4', kind:'TRUE', label:'TRUE'},
+    {from:'N3', to:'N5', kind:'FALSE', label:'FALSE'},
+    {from:'N4', to:'N6', kind:'JOIN'},
+    {from:'N5', to:'N6', kind:'JOIN'},
+    {from:'N6', to:'N7', kind:'NORMAL'}
+  ];
+  let selected = 'N2';
+  let falseBroken = false;
+  let linkMode = false;
+  let linkFrom = null;
+  const TYPE_TITLES = {ACTION:'新动作', CONDITION:'新条件', PARALLEL:'新并行'};
+  const TYPE_DEFAULTS = {
+    ACTION:{action_code:'SEND_EMAIL',timeout:'60s'},
+    CONDITION:{expression:'true'},
+    PARALLEL:{branches:['SEND_SMS'],join_mode:'ALL'}
+  };
+
+  function maxNodeNum() {
+    return Math.max(...Object.keys(nodes).map(k => parseInt(k.slice(1), 10)));
+  }
+  function addNode(type) {
+    if (state.readonly) { toast('403 无编辑权限（只读模式）', 'err'); return; }
+    const id = 'N' + (maxNodeNum() + 1);
+    const x = 40 + ((maxNodeNum()) % 4) * 175;
+    nodes[id] = Object.assign({node_id:id, type, title:TYPE_TITLES[type], x, y:430, w:140, h:58}, TYPE_DEFAULTS[type]);
+    selected = id; renderCanvas(); toast('已添加节点 ' + id + '（' + type + '）', 'ok');
+  }
+  function deleteNode() {
+    const n = nodes[selected];
+    if (!n) return;
+    if (n.type === 'START' || n.type === 'END' || n.point === 'JOIN') {
+      toast('START / END / JOIN 不允许删除', 'warn'); return;
+    }
+    if (state.readonly) { toast('403 无编辑权限（只读模式）', 'err'); return; }
+    delete nodes[selected];
+    for (let i = edges.length - 1; i >= 0; i--) {
+      if (edges[i].from === selected || edges[i].to === selected) edges.splice(i, 1);
+    }
+    selected = Object.keys(nodes)[0];
+    renderCanvas(); toast('节点 ' + n.node_id + ' 及其关联边已删除', 'ok');
+  }
+  function toggleLinkMode() {
+    linkMode = !linkMode; linkFrom = null;
+    $('#btnLinkMode').textContent = '连线：' + (linkMode ? '开' : '关');
+    toast(linkMode ? '连线模式：先点起点，再点终点' : '已退出连线模式', 'ok');
+  }
+  function onNodeClick(id) {
+    if (!linkMode) { selectNode(id); return; }
+    if (!linkFrom) { linkFrom = id; toast('起点 ' + id + '，请点击目标节点', 'ok'); return; }
+    if (linkFrom === id) { linkFrom = null; toast('已取消起点', 'warn'); return; }
+    addEdge(linkFrom, id); linkFrom = null;
+  }
+  function addEdge(from, to) {
+    if (state.readonly) { toast('403 无编辑权限（只读模式）', 'err'); return; }
+    const src = nodes[from];
+    const kind = src.type === 'CONDITION'
+      ? (edges.some(e => e.from === from && e.kind === 'TRUE') ? 'FALSE' : 'TRUE')
+      : ((nodes[to] && nodes[to].point === 'JOIN') ? 'JOIN' : 'NORMAL');
+    if (edges.some(e => e.from === from && e.to === to && e.kind === kind)) {
+      toast('边已存在：' + from + '→' + to + '（' + kind + '）', 'warn'); return;
+    }
+    edges.push({from, to, kind, label: (kind === 'TRUE' || kind === 'FALSE') ? kind : undefined});
+    renderCanvas(); toast('已新增 ' + from + '→' + to + '（' + kind + '）', 'ok');
+  }
+  function hasCycle() {
+    const adj = {}; Object.keys(nodes).forEach(k => adj[k] = []);
+    edges.forEach(e => { if (adj[e.from] && nodes[e.to]) adj[e.from].push(e.to); });
+    const color = {};
+    function dfs(u) {
+      color[u] = 1;
+      for (const v of adj[u] || []) {
+        if (color[v] === 1) return true;
+        if (!color[v] && dfs(v)) return true;
+      }
+      color[u] = 2; return false;
+    }
+    return Object.keys(nodes).some(k => !color[k] && dfs(k));
+  }
+
+  function nodeEl(n) {
+    const el = document.createElement('div');
+    const t = n.type || n.point;
+    el.className = 'node ' + (t === 'CONDITION' ? 'cond' : (t === 'PARALLEL' || t === 'JOIN') ? 'par' : t === 'END' ? 'end' : t === 'START' ? 'start' : '');
+    el.dataset.id = n.node_id;
+    el.style.left = n.x + 'px'; el.style.top = n.y + 'px'; el.style.width = n.w + 'px';
+    el.innerHTML = '<div class="t">' + (n.type || 'JOIN') + ' · ' + n.node_id + '</div><div class="n">' + esc(n.title) + '</div>' +
+      '<div class="meta">' + (n.action_code || n.expression || (n.branches ? n.branches.join(' + ') : n.result || n.join_mode || '')) + '</div>';
+    el.addEventListener('click', (e) => { e.stopPropagation(); onNodeClick(n.node_id); });
+    el.addEventListener('mousedown', (e) => startDrag(e, n));
+    if (n.node_id === selected) el.classList.add('sel');
+    return el;
+  }
+
+  function renderCanvas() {
+    const c = $('#canvas');
+    [...c.querySelectorAll('.node')].forEach(x => x.remove());
+    Object.values(nodes).forEach(n => c.appendChild(nodeEl(n)));
+    drawEdges();
+    renderPanel();
+    renderIssues();
+  }
+
+  function center(n) { return {x: n.x + n.w / 2, y: n.y + 29}; }
+  function drawEdges() {
+    const svg = $('#edges');
+    svg.innerHTML = '';
+    const activeEdges = edges.filter(e => !(falseBroken && e.kind === 'FALSE'));
+    activeEdges.forEach(e => {
+      const a = center(nodes[e.from]), b = center(nodes[e.to]);
+      const dx = Math.max(30, Math.abs(b.x - a.x) * 0.45);
+      const d = e.kind === 'TRUE' || e.kind === 'FALSE'
+        ? `M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}`
+        : `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', d); p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', e.kind === 'TRUE' ? '#34d399' : e.kind === 'FALSE' ? '#f87171' : '#475569');
+      p.setAttribute('stroke-width', '1.5');
+      p.setAttribute('marker-end', 'url(#arrow)');
+      svg.appendChild(p);
+      if (e.label) {
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', (a.x + b.x) / 2); t.setAttribute('y', (a.y + b.y) / 2 - 4);
+        t.setAttribute('class', 'edge-label'); t.setAttribute('text-anchor', 'middle');
+        t.textContent = e.label; svg.appendChild(t);
+      }
+    });
+    let defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    defs.innerHTML = '<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker>';
+    svg.appendChild(defs);
+  }
+
+  function selectNode(id) {
+    selected = id;
+    $$('.node').forEach(el => el.classList.toggle('sel', el.dataset.id === id));
+    renderPanel();
+  }
+
+  function renderPanel() {
+    const n = nodes[selected];
+    const p = $('#pForm');
+    const t = n.type || n.point;
+    $('#pTitle').textContent = t + ' · ' + n.node_id;
+    $('#pHint').textContent = n.point === 'JOIN'
+      ? 'node_id=' + n.node_id + ' · JOIN 汇合点（非节点类型，仅可视化）'
+      : 'node_id=' + n.node_id + ' · type=' + n.type;
+    let html = `<div class="kv" style="margin-bottom:10px"><span class="k">node_id</span><code>${n.node_id}</code><span class="k">${n.point === 'JOIN' ? 'point' : 'type'}</span><code>${t}</code></div>`;
+    if (n.type === 'START') {
+      html += `<div class="form-row"><label>flow_input.contact_key</label><input value="${esc(n.contact_key || '\${enrollment.contact_key}')}" /></div>
+      <div class="form-row"><label>flow_input.entry_key</label><input value="${esc(n.entry_key || '\${enrollment.entry_key}')}" /></div>`;
+    } else if (n.type === 'ACTION') {
+      html += `<div class="form-row"><label>action_code（既有动作库）</label><select id="cfgAction">
+        ${['SEND_EMAIL','SEND_SMS','WEBHOOK','TAG'].map(x => `<option ${x===n.action_code?'selected':''}>${x}</option>`).join('')}
+      </select></div>
+      <div class="form-row"><label>timeout</label><input id="cfgTimeout" value="${esc(n.timeout || '60s')}" /></div>
+      <div class="form-row"><label>params 映射</label>
+        <div class="maprow"><input value="customer.firstName" readonly/><span style="text-align:center;color:#64748b">←</span><input value="\${nodes.N1.output.firstName}" readonly/></div>
+        <div class="maprow"><input value="links.reportUrl" readonly/><span style="text-align:center;color:#64748b">←</span><input value="\${vars.reportUrl}" readonly/></div>
+      </div>`;
+    } else if (n.type === 'CONDITION') {
+      html += `<div class="form-row"><label>expression（必须返回 boolean）</label><input id="cfgExpr" value="${esc(n.expression)}" /></div>
+      <div class="hint">TRUE → ${edges.find(e=>e.from===n.node_id&&e.kind==='TRUE')?.to || '未配置'}；FALSE → ${edges.find(e=>e.from===n.node_id&&e.kind==='FALSE')?.to || '未配置'}</div>`;
+    } else if (n.type === 'PARALLEL') {
+      html += `<div class="form-row"><label>branches（1–10）</label><input id="cfgBranches" value="${esc((n.branches||[]).join(','))}" /></div>
+      <div class="form-row"><label>join_mode</label><select id="cfgJoin"><option>ALL</option></select></div>
+      <div class="form-row"><label>output_map</label><input id="cfgOut" value="${esc(n.output_map || '')}" placeholder="branch.x → vars.x" /></div>`;
+    } else if (n.point === 'JOIN') {
+      html += `<div class="form-row"><label>join_mode</label><select><option>ALL</option></select></div><div class="hint">入边数 = 分支数；JOIN 为 PARALLEL 汇合点，不是独立节点类型</div>`;
+    } else if (n.type === 'END') {
+      html += `<div class="form-row"><label>result</label><select id="cfgResult"><option ${n.result==='SUCCESS'?'selected':''}>SUCCESS</option><option ${n.result==='TERMINATED'?'selected':''}>TERMINATED</option></select></div>`;
+    }
+    const outs = edges.map((e, i) => ({e, i})).filter(x => x.e.from === n.node_id);
+    if (outs.length) {
+      html += `<div style="margin-top:10px"><div class="hint">出边（可删除）</div>` +
+        outs.map(x => `<div class="kv"><span class="k">${x.e.kind}</span><code>${x.e.from}→${x.e.to}</code><button class="btn" data-del-edge="${x.i}" style="margin-left:auto">删除</button></div>`).join('') +
+        `</div>`;
+    }
+    html += `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn primary" id="btnSaveNode">保存节点</button></div>`;
+    p.innerHTML = html;
+    $$('[data-del-edge]').forEach(b => b.onclick = () => {
+      if (state.readonly) { toast('403 无编辑权限（只读模式）', 'err'); return; }
+      const idx = Number(b.dataset.delEdge);
+      const e = edges[idx];
+      edges.splice(idx, 1);
+      renderCanvas(); toast('已删除边 ' + e.from + '→' + e.to, 'ok');
+    });
+    const save = $('#btnSaveNode');
+    if (save) save.onclick = () => {
+      if (state.readonly) { toast('403 无编辑权限（只读模式）', 'err'); return; }
+      if (n.type === 'ACTION') { n.action_code = $('#cfgAction').value; n.timeout = $('#cfgTimeout').value; }
+      if (n.type === 'CONDITION') { n.expression = $('#cfgExpr').value; }
+      if (n.type === 'PARALLEL') { n.branches = $('#cfgBranches').value.split(',').map(s=>s.trim()).filter(Boolean); n.output_map = $('#cfgOut').value; }
+      if (n.type === 'END') { n.result = $('#cfgResult').value; }
+      toast('节点 ' + n.node_id + ' 已保存到草稿', 'ok'); renderCanvas();
+    };
+  }
+
+  function renderIssues() {
+    const issues = [];
+    const startCount = Object.values(nodes).filter(n => n.type === 'START').length;
+    const endCount = Object.values(nodes).filter(n => n.type === 'END').length;
+    if (startCount === 1 && endCount >= 1) issues.push({lv:'pass', text:'单 START / 至少一个 END'});
+    else issues.push({lv:'err', text:'START/END 数量不满足：START=' + startCount + '，END=' + endCount, code:'BAD_START_END'});
+    if (hasCycle()) issues.push({lv:'err', text:'CYCLE：存在有向环', code:'CYCLE'});
+    else issues.push({lv:'pass', text:'DAG 无环'});
+    if (falseBroken || !edges.some(e => e.from === 'N3' && e.kind === 'FALSE')) {
+      issues.push({lv:'err', text:'MISSING_FALSE_EDGE：N3 CONDITION 缺 FALSE 出边', code:'MISSING_FALSE_EDGE'});
+    } else {
+      issues.push({lv:'pass', text:'CONDITION N3 的 TRUE/FALSE 出边完整'});
+    }
+    const par = nodes.N5;
+    if (!par.output_map) issues.push({lv:'warn', text:'PARALLEL_WRITE：N5 并行分支写 vars 未配置 output_map', code:'PARALLEL_WRITE'});
+    else issues.push({lv:'pass', text:'PARALLEL N5 output_map 已配置'});
+    issues.push({lv:'pass', text:'ACTION 均在动作库注册（SEND_EMAIL/SEND_SMS/WEBHOOK/TAG）'});
+    $('#issues').innerHTML = '<h3 style="margin:4px 0 6px;font-size:12px">校验结果</h3>' + issues.map(i =>
+      `<div class="issue ${i.lv}"><span class="lvl">${i.lv==='pass'?'PASS':i.lv==='warn'?'WARN':'ERROR'}</span><span>${esc(i.text)}${i.code?' · <code>'+i.code+'</code>':''}</span></div>`
+    ).join('');
+  }
+
+  // drag
+  let drag = null;
+  function startDrag(e, n) {
+    if (state.readonly) { toast('403 无编辑权限（只读模式）', 'err'); return; }
+    drag = {n, sx:e.clientX, sy:e.clientY, ox:n.x, oy:n.y};
+    e.preventDefault();
+  }
+  document.addEventListener('mousemove', (e) => {
+    if (!drag) return;
+    drag.n.x = Math.max(10, drag.ox + e.clientX - drag.sx);
+    drag.n.y = Math.max(10, drag.oy + e.clientY - drag.sy);
+    const el = document.querySelector('.node[data-id="'+drag.n.node_id+'"]');
+    if (el) { el.style.left = drag.n.x + 'px'; el.style.top = drag.n.y + 'px'; }
+    drawEdges();
+  });
+  document.addEventListener('mouseup', () => { drag = null; });
+
+  // ---------------- views ----------------
+  function showView(v) {
+    state.view = v;
+    $$('.view').forEach(el => el.classList.toggle('on', el.id === 'view-' + v));
+    $$('.rail a[data-view]').forEach(a => a.classList.toggle('active', a.dataset.view === v));
+    const titles = {flows:'流程列表', canvas:'编排画布', runs:'运行实例', trial:'试跑调试', map:'MVP 映射'};
+    $('#crumbPage').textContent = 'M4.5 ' + (titles[v] || '');
+    if (v === 'canvas') renderCanvas();
+    if (v === 'runs') renderRuns();
+  }
+  $$('.rail a[data-view]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); showView(a.dataset.view); }));
+
+  // flows
+  function renderFlows() {
+    const q = ($('#qFlow').value || '').toLowerCase();
+    const st = $('#fStatus').value;
+    const list = state.flows.filter(f => (!q || f.flow_id.toLowerCase().includes(q) || f.name.toLowerCase().includes(q)) && (!st || f.status === st));
+    $('#flowRows').innerHTML = list.map(f => `<tr data-id="${f.flow_id}">
+      <td><code>${f.flow_id}</code></td><td><code>${f.tenant_id}</code></td><td>${esc(f.name)}</td>
+      <td>${flowPill(f.status)}</td><td>${f.current_version}</td><td>${esc(f.owner)}</td><td>${f.updated}</td>
+      <td style="text-align:right"><button class="btn" data-act="edit">编辑</button>
+        <button class="btn" data-act="toggle">${f.status==='ENABLED'?'暂停':'启用'}</button>
+        <button class="btn" data-act="archive">归档</button></td></tr>`).join('');
+    $$('#flowRows tr').forEach(tr => {
+      const f = state.flows.find(x => x.flow_id === tr.dataset.id);
+      tr.onclick = (e) => {
+        const act = e.target.dataset.act;
+        if (act === 'edit') { $('#canvasFlowId').textContent = f.flow_id; showView('canvas'); }
+        else if (act === 'toggle') {
+          if (state.readonly) return toast('403 无操作权限（只读模式）', 'err');
+          f.status = f.status === 'ENABLED' ? 'DISABLED' : 'ENABLED'; toast('已' + (f.status==='ENABLED'?'启用':'暂停'), 'ok'); renderFlows();
+        } else if (act === 'archive') {
+          if (state.readonly) return toast('403 无操作权限（只读模式）', 'err');
+          const inFlight = state.instances.some(i => i.flow_id === f.flow_id && ['RUNNING','WAITING','FAILED'].includes(i.status));
+          if (inFlight) return toast('409 有在途实例，禁止归档', 'err');
+          f.status = 'ARCHIVED'; toast('已归档（无在途实例）', 'ok'); renderFlows();
+        } else { $('#canvasFlowId').textContent = f.flow_id; showView('canvas'); }
+      };
+    });
+  }
+  function flowPill(s) {
+    const cls = s==='ENABLED'?'ok':s==='DRAFT'?'draft':s==='DISABLED'?'warn':'skip';
+    return `<span class="pill ${cls}">${s}</span>`;
+  }
+
+  // runs
+  function renderRuns() {
+    const st = $('#fRunStatus').value;
+    const list = state.instances.filter(i => !st || i.status === st);
+    $('#runRows').innerHTML = list.map(i => `<tr data-id="${i.instance_id}">
+      <td><code>${i.instance_id}</code></td><td>${i.flow_version}</td><td>${esc(i.contact_key)}</td>
+      <td>${runPill(i.status)}</td><td><code>${i.current_node}</code></td><td>${i.next_run_at}</td></tr>`).join('');
+    $$('#runRows tr').forEach(tr => tr.onclick = () => openInstance(tr.dataset.id));
+  }
+  function runPill(s) {
+    const cls = s==='SUCCEEDED'?'ok':s==='FAILED'?'fail':s==='RUNNING'?'run':s==='TERMINATED'?'skip':'warn';
+    return `<span class="pill ${cls}">${s}</span>`;
+  }
+
+  const stepsByInstance = {
+    'INS-9001': [
+      {node_id:'N1', attempt:1, status:'SUCCEEDED', error_code:'', started:'10:20:01', finished:'10:20:01'},
+      {node_id:'N2', attempt:1, status:'SUCCEEDED', error_code:'', started:'10:20:02', finished:'10:20:03'},
+      {node_id:'N3', attempt:1, status:'SUCCEEDED', error_code:'', started:'10:20:03', finished:'10:20:03'},
+      {node_id:'N4', attempt:1, status:'RUNNING', error_code:'', started:'10:20:04', finished:'—'},
+      {node_id:'N5', attempt:0, status:'SKIPPED', error_code:'', started:'—', finished:'—'},
+      {node_id:'N6', attempt:0, status:'SKIPPED', error_code:'', started:'—', finished:'—'},
+      {node_id:'N7', attempt:0, status:'SKIPPED', error_code:'', started:'—', finished:'—'}
+    ],
+    'INS-9002': [
+      {node_id:'N1', attempt:1, status:'SUCCEEDED', error_code:'', started:'09:01:00', finished:'09:01:00'},
+      {node_id:'N2', attempt:1, status:'SUCCEEDED', error_code:'', started:'09:01:01', finished:'09:01:02'},
+      {node_id:'N3', attempt:1, status:'SUCCEEDED', error_code:'', started:'09:01:02', finished:'09:01:02'},
+      {node_id:'N4', attempt:3, status:'FAILED', error_code:'NODE_TIMEOUT', started:'09:01:03', finished:'09:06:03'},
+      {node_id:'N5', attempt:0, status:'SKIPPED', error_code:'', started:'—', finished:'—'},
+      {node_id:'N6', attempt:0, status:'SKIPPED', error_code:'', started:'—', finished:'—'},
+      {node_id:'N7', attempt:0, status:'SKIPPED', error_code:'', started:'—', finished:'—'}
+    ],
+    'INS-9003': [
+      {node_id:'N1', attempt:1, status:'SUCCEEDED', error_code:'', started:'08:00:00', finished:'08:00:00'},
+      {node_id:'N2', attempt:1, status:'SUCCEEDED', error_code:'', started:'08:00:01', finished:'08:00:02'},
+      {node_id:'N3', attempt:1, status:'SUCCEEDED', error_code:'', started:'08:00:02', finished:'08:00:02'},
+      {node_id:'N4', attempt:1, status:'SUCCEEDED', error_code:'', started:'08:00:03', finished:'08:00:05'},
+      {node_id:'N5', attempt:0, status:'SKIPPED', error_code:'', started:'—', finished:'—'},
+      {node_id:'N6', attempt:1, status:'SUCCEEDED', error_code:'', started:'08:00:05', finished:'08:00:05'},
+      {node_id:'N7', attempt:1, status:'SUCCEEDED', error_code:'', started:'08:00:05', finished:'08:00:05'}
+    ],
+    'INS-9004': [
+      {node_id:'N1', attempt:1, status:'SUCCEEDED', error_code:'', started:'18:00:00', finished:'18:00:00'},
+      {node_id:'N2', attempt:1, status:'SUCCEEDED', error_code:'', started:'18:00:01', finished:'18:00:02'},
+      {node_id:'N3', attempt:1, status:'TERMINATED', error_code:'MANUAL_TERMINATE', started:'18:00:02', finished:'18:00:10'}
+    ]
+  };
+
+  function stepPill(s) {
+    const cls = s==='SUCCEEDED'?'ok':s==='FAILED'?'fail':s==='RUNNING'?'run':s==='TERMINATED'?'skip':'skip';
+    return `<span class="pill ${cls}">${s}</span>`;
+  }
+
+  function openInstance(id) {
+    const ins = state.instances.find(x => x.instance_id === id);
+    const steps = stepsByInstance[id] || [];
+    $('#drawerTitle').textContent = '实例详情 · ' + id;
+    $('#drawerBody').innerHTML = `<div class="kv" style="margin-bottom:10px">
+      <span class="k">instance_id</span><code>${ins.instance_id}</code>
+      <span class="k">flow_version</span><code>${ins.flow_version}</code>
+      <span class="k">contact_key</span><span>${esc(ins.contact_key)}</span>
+      <span class="k">status</span><span>${runPill(ins.status)}</span>
+      <span class="k">current_node</span><code>${ins.current_node}</code>
+      <span class="k">next_run_at</span><span>${ins.next_run_at}</span>
+      <span class="k">entered_at</span><span>${ins.entered_at}</span>
+      <span class="k">exit_reason</span><span>${ins.exit_reason||'—'}</span>
+      <span class="k">context_json</span><code>{"segment":"HIGH"}</code>
+    </div>
+    <h3 style="font-size:12px;margin:10px 0 6px">节点级监控（step_log）</h3>
+    <table class="steps"><thead><tr><th>node_id</th><th>attempt</th><th>status</th><th>error_code</th><th>started_at</th><th>finished_at</th></tr></thead>
+    <tbody>${steps.map(s => `<tr><td><code>${s.node_id}</code></td><td>${s.attempt}</td><td>${stepPill(s.status)}</td><td>${s.error_code||'—'}</td><td>${s.started}</td><td>${s.finished}</td></tr>`).join('')}</tbody></table>`;
+    const canReplay = ins.status === 'FAILED';
+    const canTerm = ['RUNNING','FAILED','WAITING'].includes(ins.status);
+    $('#drawerFoot').innerHTML = `<button class="btn" id="dRetry" ${canReplay?'':'disabled'}>重放（replay）</button>
+      <button class="btn danger" id="dTerm" ${canTerm?'':'disabled'}>终止（terminate）</button>`;
+    $('#dRetry').onclick = () => {
+      if (state.readonly) return toast('403 无操作权限（只读模式）', 'err');
+      if (!canReplay) return;
+      ins.status = 'RUNNING'; ins.current_node = 'N4';
+      const last = steps[3] || steps[0]; if (last) last.status = 'RUNNING';
+      toast('INS-9002 已重放，attempt 链递增', 'ok'); openInstance(id); renderRuns();
+      state.audit.unshift({at:now(), operator:'运营A', action:'replay', object:id, result:'200'});
+    };
+    $('#dTerm').onclick = () => {
+      if (state.readonly) return toast('403 无操作权限（只读模式）', 'err');
+      ins.status = 'TERMINATED'; ins.next_run_at = '—';
+      toast(id + ' 已终止（reason=MANUAL_TERMINATE）', 'warn'); openInstance(id); renderRuns();
+      state.audit.unshift({at:now(), operator:'运营A', action:'terminate', object:id, result:'200'});
+    };
+    $('#drawer').classList.add('open');
+  }
+
+  function now() {
+    const d = new Date(), p = n => String(n).padStart(2,'0');
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+
+  // trial
+  function runTrial() {
+    const flow = $('#trialFlow').value;
+    const ctx = $('#trialCtx').value;
+    let parsed = null;
+    try { parsed = JSON.parse(ctx); } catch (e) { $('#trialOut').innerHTML = '<div class="issue err"><span class="lvl">ERROR</span><span>context_json 解析失败：'+esc(e.message)+'</span></div>'; return; }
+    const segment = parsed.vars && parsed.vars.segment;
+    const branch = segment === 'HIGH' ? 'N4' : 'N5';
+    const rows = [
+      {node:'N1 START', status:'SUCCEEDED'},
+      {node:'N2 ACTION SEND_EMAIL', status:'SUCCEEDED'},
+      {node:'N3 CONDITION', status:'SUCCEEDED', note:'segment=' + segment + ' → ' + (branch==='N4'?'TRUE':'FALSE')},
+      {node:branch==='N4'?'N4 ACTION 优惠券':'N5 PARALLEL 短信+标签', status:'SUCCEEDED'},
+      {node:(branch==='N4'?'N5 PARALLEL':'N4 ACTION'), status:'SKIPPED'},
+      {node:'N6 JOIN', status:'SUCCEEDED'},
+      {node:'N7 END', status:'SUCCEEDED'}
+    ];
+    $('#trialOut').innerHTML = '<h3 style="font-size:12px;margin:0 0 8px">试跑结果 · ' + esc(flow) + '（FR-14 占位）</h3>' +
+      '<table class="steps"><thead><tr><th>节点</th><th>状态</th><th>说明</th></tr></thead><tbody>' +
+      rows.map(r => `<tr><td>${esc(r.node)}</td><td>${stepPill(r.status)}</td><td>${esc(r.note||'')}</td></tr>`).join('') +
+      '</tbody></table><p class="hint" style="margin-top:8px">静态模拟，不执行真实动作；mock clock 后续实现。</p>';
+  }
+
+  // drawer/modal
+  $('#drawerClose').onclick = () => $('#drawer').classList.remove('open');
+  $('#btnAudit').onclick = () => {
+    $('#drawerTitle').textContent = '操作审计（OperationLog）';
+    $('#drawerBody').innerHTML = '<table class="steps"><thead><tr><th>at</th><th>operator</th><th>action</th><th>object</th><th>result</th></tr></thead><tbody>' +
+      state.audit.map(a => `<tr><td>${a.at}</td><td>${a.operator}</td><td>${a.action}</td><td>${a.object}</td><td>${a.result}</td></tr>`).join('') + '</tbody></table>';
+    $('#drawerFoot').innerHTML = '';
+    $('#drawer').classList.add('open');
+  };
+  $('#btnReadonly').onclick = () => {
+    state.readonly = !state.readonly;
+    $('#btnReadonly').textContent = '只读模式：' + (state.readonly ? '开' : '关');
+    $('#btnReadonly').classList.toggle('readonly', state.readonly);
+    toast(state.readonly ? '已进入只读模式（发布/保存/重放/终止将返回 403）' : '已退出只读模式', state.readonly ? 'warn' : 'ok');
+  };
+
+  // buttons
+  $('#btnSearch').onclick = renderFlows;
+  $('#qFlow').oninput = renderFlows;
+  $('#fStatus').onchange = renderFlows;
+  $('#btnNewFlow').onclick = () => $('#newModal').classList.add('open');
+  $('#btnCancelNew').onclick = () => $('#newModal').classList.remove('open');
+  $('#btnCreateNew').onclick = () => {
+    if (state.readonly) return toast('403 无权限（只读模式）', 'err');
+    const name = $('#newName').value.trim();
+    if (!name) return toast('422 名称为必填', 'err');
+    const id = 'FLW-' + (1005 + state.flows.length);
+    state.flows.unshift({flow_id:id, name, status:'DRAFT', current_version:'v1', owner:$('#newOwner').value || '运营A', updated:now()});
+    $('#newModal').classList.remove('open'); $('#newName').value='';
+    renderFlows(); toast('已创建 ' + id + ' / DRAFT / v1', 'ok');
+  };
+  $('#btnSaveDraft').onclick = () => {
+    if (state.readonly) return toast('403 无编辑权限（只读模式）', 'err');
+    toast('草稿已保存（PUT /flows/{id}/draft）', 'ok');
+  };
+  $('#btnValidate').onclick = () => { renderIssues(); toast('校验完成，见右侧问题列表', 'ok'); };
+  $('#btnPublish').onclick = () => {
+    if (state.readonly) { state.audit.unshift({at:now(), operator:'运营A', action:'publish', object:$('#canvasFlowId').textContent, result:'403'}); return toast('403 无发布权限（只读模式）', 'err'); }
+    if (falseBroken) return toast('发布阻断：MISSING_FALSE_EDGE', 'err');
+    const f = state.flows.find(x => x.flow_id === $('#canvasFlowId').textContent) || state.flows[0];
+    f.status = 'ENABLED'; f.current_version = 'v' + (parseInt(f.current_version.slice(1),10)+1);
+    toast('发布成功：' + f.flow_id + ' → ' + f.current_version + '（ENABLED）', 'ok');
+    renderFlows();
+  };
+  $('#btnVersion').onclick = () => {
+    $('#drawerTitle').textContent = '版本 / 回滚';
+    $('#drawerBody').innerHTML = `<table class="steps"><thead><tr><th>version</th><th>status</th><th>published_at</th><th>published_by</th><th>操作</th></tr></thead><tbody>
+      <tr><td>v3</td><td><span class="pill ok">ENABLED</span></td><td>2026-12-09 10:12</td><td>运营A</td><td>当前</td></tr>
+      <tr><td>v2</td><td><span class="pill skip">ARCHIVED</span></td><td>2026-11-28 16:40</td><td>运营A</td><td><button class="btn" data-rb="v2">回滚</button></td></tr>
+      <tr><td>v1</td><td><span class="pill skip">ARCHIVED</span></td><td>2026-11-20 09:05</td><td>运营B</td><td><button class="btn" data-rb="v1">回滚</button></td></tr>
+    </tbody></table><p class="hint" style="margin-top:8px">回滚会生成新版本号，旧版本不可编辑；在途实例仍锁原版本。</p>`;
+    $('#drawerFoot').innerHTML = '';
+    $$('#drawerBody [data-rb]').forEach(b => b.onclick = () => {
+      if (state.readonly) return toast('403 无权限（只读模式）', 'err');
+      toast('已回滚到 ' + b.dataset.rb + '，生成新版本 v' + (parseInt(b.dataset.rb.slice(1),10)+3), 'ok');
+      $('#drawer').classList.remove('open');
+    });
+    $('#drawer').classList.add('open');
+  };
+  $('#chkBreakFalse').onchange = (e) => { falseBroken = e.target.checked; $('#btnPublish').disabled = falseBroken; renderCanvas(); };
+  $$('[data-add]').forEach(b => b.onclick = () => addNode(b.dataset.add));
+  $('#btnLinkMode').onclick = toggleLinkMode;
+  $('#btnDelNode').onclick = deleteNode;
+  $('#btnRunFilter').onclick = renderRuns;
+  $('#fRunStatus').onchange = renderRuns;
+  $('#btnTrial').onclick = runTrial;
+
+  // init
+  renderFlows(); renderRuns();
+  showView('flows');
+})();
+</script>
+
+<style id="html-download-widget-style">
+#html-download-widget{position:fixed;right:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:1px solid #bfdbfe;border-radius:999px;background:#fff;color:#1d4ed8;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;box-shadow:0 6px 18px rgba(15,23,42,.18);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+#html-download-widget:hover{background:#eff6ff;border-color:#60a5fa;transform:translateY(-1px)}
+#html-download-widget:active{transform:none}
+#html-download-widget svg{width:14px;height:14px;display:block}
+</style>
+<button id="html-download-widget" type="button" title="下载当前页面 HTML">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+  <span>下载 HTML</span>
+</button>
+<script>
+(function(){
+  var btn=document.getElementById('html-download-widget');
+  if(!btn) return;
+  btn.addEventListener('click', async function(){
+    var rawUrl=location.href;
+    if(location.hostname==='htmlpreview.github.io' && location.search.length>1){
+      var q=location.search.slice(1);
+      try{ q=decodeURIComponent(q); }catch(e){}
+      if(/^https?:\/\//.test(q)) rawUrl=q;
+    }
+    var source='';
+    try{
+      var r=await fetch(rawUrl,{cache:'no-store'});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      source=await r.text();
+    }catch(e){
+      source='<!doctype html>\n'+document.documentElement.outerHTML;
+    }
+    var name='';
+    try{ name=new URL(rawUrl).pathname.split('/').pop()||''; }catch(e){}
+    if(!name || name.indexOf('.')<0) name='page.html';
+    var blob=new Blob([source],{type:'text/html;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+    var label=btn.querySelector('span');
+    var old=label?label.textContent:'';
+    if(label){ label.textContent='已下载'; setTimeout(function(){ label.textContent=old; },1200); }
+  });
+})();
+</script>
+</body>
+</html>
