@@ -101,5 +101,10 @@
     "react-dom": "^18.2.0",
     "react-final-form": "^6.5.7"
   },
-  "gitHead": "bb5757eb3146f55c31d4354f1480939c3af8efe1"
+  "gitHead": "bb5757eb3146f55c31d4354f1480939c3af8efe1",
+  "pnpm": {
+    "overrides": {
+      "handlebars": "4.7.10"
+    }
+  }
 }
